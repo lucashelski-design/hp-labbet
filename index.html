@@ -110,6 +110,27 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="words.js"></script>
+  <script src="words_2.js"></script>
+  <script src="words_3.js"></script>
+  <script src="words_4.js"></script>
+  <script src="mek_extra.js"></script>
+  <script src="mek_extra_2.js"></script>
+  <script src="mek_extra_3.js"></script>
+  <script src="mek_extra_4.js"></script>
+  <script src="las_extra_1.js"></script>
+  <script src="las_extra_2.js"></script>
+  <script src="las_extra_3.js"></script>
+  <script src="las_extra_4.js"></script>
+  <script src="las_extra_5.js"></script>
+  <script src="elf_extra_1.js"></script>
+  <script src="elf_extra_2.js"></script>
+  <script src="elf_extra_3.js"></script>
+  <script src="elf_extra_4.js"></script>
+  <script src="elf_extra_5.js"></script>
+  <script src="nog_extra_1.js"></script>
+  <script src="nog_extra_2.js"></script>
+  <script src="nog_extra_3.js"></script>
+  <script src="nog_extra_4.js"></script>
   <script>
   (() => {
     "use strict";
@@ -340,7 +361,7 @@
       {q:"Är det udda heltalet n delbart med 3?",s1:"10 < n < 20",s2:"n slutar på siffran 5.",ans:2,exp:"(1) ger 11,13,15,17,19; (2) ger 5,15,25… Tillsammans: bara 15 (delbart med 3). Svar: C."},
       {q:"Vilket värde har uttrycket 2x − y?",s1:"x − y/2 = 7",s2:"x = 10",ans:0,exp:"(1) multipliceras med 2 ⇒ 2x−y=14 (räcker!). (2) saknar y. Svar: A."},
       {q:"Hur många procent av eleverna i en klass valde franska?",s1:"12 elever valde franska.",s2:"Dubbelt så många valde spanska som franska.",ans:4,exp:"Totala antalet elever i klassen saknas helt. Svar: E."},
-      {q:"Vad är medianen av tre tal a, b och c?",s1:"a + b + c = 30",s2:"a = 10 och b ≤ c",ans:2,exp:"Wait: om a=10, b=5, c=15 är medianen 10; om a=10, b=10, c=10 är medianen 10; om a=10, b=1, c=19 är medianen 10! Vänta: om a=10, b=0, c=20 => 10; men om a=10, b=11, c=9? Ej tillåtet (b≤c)! Faktiskt b+c=20 med b≤c ger ALLTID b ≤ 10 ≤ c ⇒ medianen = 10! Svar: C."},
+      {q:"Vad är medianen av tre tal a, b och c?",s1:"a + b + c = 30",s2:"a = 10 och b ≤ c",ans:2,exp:"Tillsammans: b + c = 20 och b ≤ c ⇒ b ≤ 10 ≤ c. Eftersom a = 10 hamnar 10 alltid i mitten, så medianen = 10. Svar: C."},
       {q:"Är fyrhörningen ABCD en kvadrat?",s1:"Alla fyra sidor är lika långa.",s2:"Alla fyra vinklar är 90°.",ans:2,exp:"(1) kan vara romb; (2) kan vara rektangel. Tillsammans = kvadrat! Svar: C."},
       {q:"Är heltalet m jämnt?",s1:"m + 3 är udda.",s2:"2m är jämnt.",ans:0,exp:"(1) m + udda = udda ⇒ m är jämnt (räcker). (2) gäller alla heltal. Svar: A."},
       {q:"Vilket tal är större: p eller q?",s1:"p/q = 1,5",s2:"q > 0",ans:2,exp:"(1) om q < 0 är p < q. Tillsammans med q > 0 blir p = 1,5q > q. Svar: C."},
@@ -352,8 +373,10 @@
       {q:"Hur lång är den kortaste sidan i en likbent triangel?",s1:"Omkretsen är 24 cm.",s2:"En av sidorna är 10 cm.",ans:4,exp:"Fall 1: (10,10,4) → kortast 4 cm. Fall 2: (10,7,7) → kortast 7 cm. Ej entydigt! Svar: E."},
       {q:"Vad blir resten när heltalet k delas med 4?",s1:"k = 8m + 3 (där m är heltal).",s2:"k är ett udda tal.",ans:0,exp:"(1) 8m är delbart med 4, så resten är alltid 3. (2) ger rest 1 eller 3. Svar: A."}
     ];
-    // städa förklaringen i NOG 6 (ingen "Wait:")
-    NOG_BANK[5].exp = "Tillsammans: b + c = 20 och b ≤ c ⇒ b ≤ 10 ≤ c. Eftersom a = 10 hamnar 10 alltid i mitten, så medianen = 10. Svar: C.";
+    if (Array.isArray(window.HP_EXTRA_MEK)) window.HP_EXTRA_MEK.forEach(x => MEK_BANK.push({p:x[0],o:x[1],a:x[2],e:x[3]}));
+    if (Array.isArray(window.HP_EXTRA_LAS)) window.HP_EXTRA_LAS.forEach(x => LAS_PASSAGES.push(x));
+    if (Array.isArray(window.HP_EXTRA_ELF)) window.HP_EXTRA_ELF.forEach(x => ELF_PASSAGES.push(x));
+    if (Array.isArray(window.HP_EXTRA_NOG)) window.HP_EXTRA_NOG.forEach(x => NOG_BANK.push({q:x[0],s1:x[1],s2:x[2],ans:x[3],exp:x[4]}));
 
     // ======== FORMELBLAD ========
     const FORMULAS = [
@@ -800,7 +823,7 @@
       const wc=allWords(p).length;
 
       v.innerHTML=`
-        <div class="notice"><strong>Innehåll laddat just nu:</strong> <strong>${wc} ord</strong> (${EXTERNAL_WORDS.length} från <code>words.js</code>/bas + ${(p.customWords||[]).length} egna/importerade), <strong>${MEK_BANK.length} MEK</strong>, <strong>${LAS_PASSAGES.length*2} LÄS</strong>, <strong>${ELF_PASSAGES.length*2} ELF</strong> + <strong>oändligt</strong> med procedurella frågor i <strong>XYZ (16 mallar), KVA (12 mallar), NOG (12 mallar + 16 fasta) och DTK (5 diagramtyper)</strong>!</div>
+        <div class="notice"><strong>Innehåll laddat just nu:</strong> <strong>${wc} ord</strong> (${EXTERNAL_WORDS.length} från <code>words.js</code>/bas + ${(p.customWords||[]).length} egna/importerade), <strong>${MEK_BANK.length} MEK</strong>, <strong>${LAS_PASSAGES.reduce((s,x)=>s+x.qs.length,0)} LÄS</strong>, <strong>${ELF_PASSAGES.reduce((s,x)=>s+x.qs.length,0)} ELF</strong> + <strong>oändligt</strong> med procedurella frågor i <strong>XYZ (16 mallar), KVA (12 mallar), NOG (12 mallar + ${NOG_BANK.length} fasta) och DTK (5 diagramtyper)</strong>!</div>
         <div class="grid-4" style="margin-bottom:14px;">
           <div class="kpi"><div class="kpi-label">Besvarade frågor</div><div class="kpi-val">${totQ}</div><div class="kpi-sub">Träffsäkerhet: ${totQ?acc+" %":"–"}</div></div>
           <div class="kpi"><div class="kpi-label">Streak & Nivå</div><div class="kpi-val">${p.streak} dgr</div><div class="kpi-sub">Nivå ${getLevel(p.xp)} · ${p.xp} XP</div></div>
