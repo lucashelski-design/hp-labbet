@@ -109,7 +109,6 @@
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="words.js"></script>
   <script src="words_2.js"></script>
   <script src="words_3.js"></script>
   <script src="words_4.js"></script>
@@ -376,8 +375,7 @@
     if (Array.isArray(window.HP_EXTRA_MEK)) window.HP_EXTRA_MEK.forEach(x => MEK_BANK.push({p:x[0],o:x[1],a:x[2],e:x[3]}));
     if (Array.isArray(window.HP_EXTRA_LAS)) window.HP_EXTRA_LAS.forEach(x => LAS_PASSAGES.push(x));
     if (Array.isArray(window.HP_EXTRA_ELF)) window.HP_EXTRA_ELF.forEach(x => ELF_PASSAGES.push(x));
-    if (Array.isArray(window.HP_EXTRA_NOG)) window.HP_EXTRA_NOG.forEach(x => NOG_BANK.push({q:x[0],s1:x[1],s2:x[2],ans:x[3],exp:x[4]}));
-
+    if (Array.isArray(window.HP_EXTRA_NOG)) window.HP_EXTRA_NOG.forEach(x => NOG_BANK.push(Array.isArray(x) ? {q:x[0],s1:x[1],s2:x[2],ans:x[3],exp:x[4]} : x));
     // ======== FORMELBLAD ========
     const FORMULAS = [
       {cat:"Algebra",name:"Kvadreringsreglerna",f:"(a + b)² = a² + 2ab + b²\n(a − b)² = a² − 2ab + b²"},
