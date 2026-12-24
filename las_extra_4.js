@@ -1179,11 +1179,11 @@ window.HP_EXTRA_LAS = (window.HP_EXTRA_LAS || []).concat([
         q: "Vad innebär begreppet 'enkeltoppiga' preferenser i Duncan Blacks sats från 1948?",
         opts: [
           "Att väljaren bara godkänner en kandidat och vägrar rösta på någon annan.",
-          "Att väljaren har en klar favoritpunkt och att uppskattningen avtar ju längre bort från den ett förslag ligger.",
           "Att alla väljare i ett land delar samma favoritparti.",
+          "Att väljaren har en klar favoritpunkt och att uppskattningen avtar ju längre bort från den ett förslag ligger.",
           "Att en politisk fråga bara har ett möjligt ja-svar."
         ],
-        ans: 1,
+        ans: 2,
         exp: "Enkeltoppighet betyder att värderingen bara vänder en gång – nedåt i båda riktningar från favoriten."
       },
       {
