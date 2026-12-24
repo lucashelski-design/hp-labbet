@@ -112,3 +112,166 @@ window.HP_PLUGG.push({
         },
         {
           "type": "table",
+          "headers": [
+            "Orddel eller ord",
+            "Typ",
+            "Betydelse eller funktion",
+            "Koppling eller motsats"
+          ],
+          "rows": [
+            [
+              "**prefix**",
+              "Begrepp",
+              "Betydelsebärande orddel före ordets kärna",
+              "T.ex. `pre-`, `pro-`, `o-`"
+            ],
+            [
+              "**pseudo-**",
+              "Förled",
+              "Som inte är äkta eller egentlig",
+              "T.ex. `pseudo-klassiker`"
+            ],
+            [
+              "**anti-**",
+              "Förled (grek.)",
+              "Motsatt (tillsammans med patos: lidande, lidelse, känsla)",
+              "`antipati` – stark, känslomässig motvilja"
+            ],
+            [
+              "**sympati**",
+              "Substantiv (grek.)",
+              "Varm uppskattning eller välvillig förståelse och solidaritet",
+              "Motsats: `antipati` (av grek. sympatheia, medlidande)"
+            ],
+            [
+              "**ambivalent**",
+              "Adjektiv",
+              "Som präglas av ambivalens",
+              "Synonym: `kluven`"
+            ],
+            [
+              "**ambiguitet**",
+              "Substantiv",
+              "Flertydighet",
+              "Jfr `ambivalent` (annan ordklass)"
+            ],
+            [
+              "**allusion**",
+              "Substantiv",
+              "Anspelning, hänsyftning, syftning, vink eller antydning",
+              "Förväxla inte stavningen med `illusion`"
+            ],
+            [
+              "**emancipera**",
+              "Verb",
+              "Frigöra, göra självständig, ge likställighet",
+              "Förväxla inte stavningen med `emanera`"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Var uppmärksam på flera betydelser",
+          "text": "Många ord har både en snävare och en vidare betydelse i ordboken. Ett tydligt exempel är **fabel**: i SAOL nämns både djursaga, huvudhandling (till exempel i en roman) och osant påstående. Slå därför upp ord du tränar på i **svenska.se** (SAOL och SO) så att du lär dig hela betydelsebredden."
+        }
+      ]
+    },
+    {
+      "heading": "Aktiv uteslutning och vanliga fällor",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "På frågor med **fem alternativ (A–E)** börjar en ren slumpgissning på 20 %, men varje orimligt alternativ du lyckas stryka höjer oddsen märkbart:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Uteslutna alternativ",
+            "Kvarvarande alternativ",
+            "Sannolikhet för rätt (A–E)"
+          ],
+          "rows": [
+            [
+              "0 bortstrukna",
+              "5 alternativ",
+              "20 % (1 av 5)"
+            ],
+            [
+              "1 bortstruket",
+              "4 alternativ",
+              "25 % (1 av 4)"
+            ],
+            [
+              "2 bortstrukna",
+              "3 alternativ",
+              "Ca 33 % (1 av 3)"
+            ],
+            [
+              "3 bortstrukna",
+              "2 alternativ",
+              "50 % (1 av 2)"
+            ]
+          ]
+        },
+        {
+          "type": "example",
+          "title": "Räkneexempel: gissa blint jämfört med att utesluta",
+          "text": "Anta att du behöver gissa på **6 ORD-frågor** (A–E). Blind gissning ger i genomsnitt 6 × 0,20 = **1,2 rätt**. Om du hinner stryka två felaktiga alternativ per fråga (3 kvar) ökar snittet till 6 × 1/3 = **2 rätt**. Stryker du tre alternativ (2 kvar) ger det i snitt 6 × 0,50 = **3 rätt**.",
+          "sub": "Öva på att stryka alternativ med ×-knappen i Öva & provpass så att rörelsen sitter av sig själv under tidspress."
+        },
+        {
+          "type": "h3",
+          "text": "Tre vanliga fällor i ORD"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Snarlika ord som förväxlas:** Stanna upp en extra sekund vid ordpar med snarlik stavning eller början – till exempel `allusion` och `illusion`, `emancipera` och `emanera`, `kronisk` och `kronologisk`, eller `ekumenisk` och `ekonomisk`. Slå upp båda orden i `svenska.se` när du tränar och skriv en egen kort minnesregel.",
+            "**Formella ord, lånord och facktermer:** Tidigare prov från `studera.nu` (HP 2013-10-26) blandar allt från juridiska och medicinska uttryck som `målsägande` och `ordinera` till lånord som `aperitif`, `drive`, `eminent`, `estrad` och `ackumulation`, liksom ord som `frimodig`, `oförskyllt` och `prygla`. Läs brett så att du vänjer dig vid olika stilnivåer.",
+            "**Att ge för lång tid åt en omöjlig fråga:** Det finns inte tid att härleda allt i evighet under 3 minuter. En svår ORD-fråga är värd exakt lika mycket som en lätt: **1 poäng**. Spara hellre tiden till de övriga delproven i passet."
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "Bygg upp ordförrådet långsiktigt",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ordförråd växer långsamt men säkert när du möter nya ord upprepade gånger i verkliga texter. Kombinera korta dagliga vanor med riktig provträning:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Läs varierat:** Varva nyhetsartiklar, debatt, kultur, populärvetenskap och facktexter för att träffa på både formellt skriftspråk och fackord.",
+            "**Slå upp direkt i svenska.se:** Kolla både ordklass, grundbetydelse och eventuella bibetydelser eller motsatser i SAOL och SO.",
+            "**Träna lite varje dag:** Kör korta pass på 10–15 minuter i `Ordförråd` i stället för ett långt pass kvällen före provet.",
+            "**Testa på riktiga gamla prov:** Använd tidigare prov och facit hos `studera.nu` för att kalibrera hur snabbt du bör gå igenom tio frågor.",
+            "**Följ din utveckling:** Logga resultaten i `Resultatlogg` och planera in återkommande korta ordpass i `Studieplan`."
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Lär dig orden i sammanhang",
+          "text": "Ett ord sätter sig oftast bättre när du minns en kort mening, en synonym eller en tydlig motsats (som `antipati` mot `sympati`), i stället för bara en isolerad ordlista."
+        }
+      ]
+    },
+    {
+      "heading": "Snabb checklista för ORD",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Riktid 3 minuter:** Cirka 18 sekunder per fråga – gå vidare om det tar stopp.",
+            "**Magkänsla först:** Gissa ton och betydelse innan du läser alla fem förslag.",
+            "**Kontrollera orddelar och stavning:** Se upp för snarlika ordpar och förled som `pseudo-` eller `anti-`.",
+            "**Stryk medvetet:** Använd provhäftet som kladdpapper (och ×-knappen i `Öva & provpass`) för att höja gissningsoddsen.",
+            "**Håll ordning på raderna:** Dubbelkolla frågenumret på svarsbladet varje gång du hoppar över en fråga.",
+            "**Inga blanka svar:** Fyll i exakt ett alternativ på varje fråga innan passet tar slut."
+          ]
+        }
+      ]
+    }
+  ]
+});
