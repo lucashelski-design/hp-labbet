@@ -1,114 +1,886 @@
 <!doctype html>
-<html lang="sv" data-theme="dark">
+<html lang="sv" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#0b1220" />
-  <title>HP-Labbet v3 – Komplett pluggverktyg för Högskoleprovet</title>
+  <meta name="theme-color" content="#f6f5f1" id="metaThemeColor" />
+  <title>HP-Labbet — Studera och öva inför Högskoleprovet</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f513f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='26' font-weight='700'%3EHP%3C/text%3E%3C/svg%3E" />
   <style>
-    :root{--bg:#0b1220;--surface:#131c2e;--surface-2:#1b263d;--border:#2a3958;--text:#f1f5f9;--muted:#94a3b8;--accent:#38bdf8;--accent-2:#6366f1;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--r:14px;--sh:0 10px 30px rgba(0,0,0,.25)}
-    [data-theme="light"]{--bg:#f1f5f9;--surface:#fff;--surface-2:#f8fafc;--border:#cbd5e1;--text:#0f172a;--muted:#475569;--accent:#0284c7;--accent-2:#4f46e5;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--sh:0 8px 24px rgba(15,23,42,.08)}
-    *{box-sizing:border-box}html,body{margin:0;padding:0}
-    body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;padding-bottom:84px}
-    a{color:var(--accent)}button,input,select,textarea{font:inherit;color:inherit}
-    .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-    .topbar-inner{max-width:1120px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
-    .badge{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:900}
-    .top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    .pill{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 6px;font-size:.85rem}
-    .pill select{border:0;background:transparent;padding:4px 2px;font-weight:600;cursor:pointer}
-    .pill select option{background:var(--surface);color:var(--text)}
-    .container{max-width:1120px;margin:0 auto;padding:16px 14px 32px}
-    .tabs{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
-    .tab-btn{flex:0 0 auto;border:1px solid var(--border);background:var(--surface);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--muted);transition:.15s;white-space:nowrap}
-    .tab-btn:hover{color:var(--text);border-color:var(--accent)}
-    .tab-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
-    .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
-    .card h2{margin:0 0 10px;font-size:1.08rem}.card h3{margin:0 0 8px;font-size:.96rem}
-    .muted{color:var(--muted);font-size:.88rem}.small{font-size:.8rem}
-    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-    @media(max-width:820px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.grid-2{grid-template-columns:1fr}}
-    .kpi{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
-    .kpi-label{font-size:.78rem;color:var(--muted)}.kpi-val{font-size:1.5rem;font-weight:800;margin-top:2px}.kpi-sub{font-size:.76rem;color:var(--muted);margin-top:2px}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.88rem;transition:.15s}
-    .btn:hover{border-color:var(--accent);transform:translateY(-1px)}
-    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:transparent}
-    .btn-ok{background:var(--ok);color:#fff;border-color:transparent}.btn-warn{background:var(--warn);color:#111827;border-color:transparent}.btn-bad{background:var(--bad);color:#fff;border-color:transparent}
-    .btn-sm{padding:6px 10px;font-size:.8rem;border-radius:8px}
-    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-    input[type="text"],input[type="number"],input[type="date"],input[type="search"],select,textarea{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;font-size:.92rem}
-    textarea{min-height:92px;resize:vertical}label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-    .chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700;background:var(--surface-2);border:1px solid var(--border)}
-    .chip-ok{border-color:var(--ok);color:var(--ok)}.chip-warn{border-color:var(--warn);color:var(--warn)}.chip-bad{border-color:var(--bad);color:var(--bad)}.chip-accent{border-color:var(--accent);color:var(--accent)}
-    .notice{background:color-mix(in srgb,var(--warn) 12%,transparent);border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:10px;padding:10px 12px;font-size:.84rem;margin-bottom:12px}
-    .progress{height:10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}
-    .progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .25s}
-    .q-visual{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin:12px 0;overflow-x:auto}
-    .q-passage{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 14px;margin:10px 0 14px;font-size:.94rem}
-    .kva-box{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
-    .kva-col{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
-    .kva-col .lbl{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase}.kva-col .val{font-size:1.15rem;font-weight:700;margin-top:6px}
-    .opt-list{display:grid;gap:8px;margin-top:12px}.opt-row{display:flex;gap:6px;align-items:stretch}
-    .opt-btn{flex:1;text-align:left;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:11px 13px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:.94rem;transition:.12s}
-    .opt-btn:hover:not(:disabled){border-color:var(--accent)}
-    .opt-btn.eliminated{opacity:.38;text-decoration:line-through}
-    .opt-btn.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--surface-2))}
-    .opt-btn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--surface-2))}
-    .opt-key{width:26px;height:26px;flex:0 0 26px;border-radius:7px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--border);font-weight:800;font-size:.8rem}
-    .elim-btn{width:38px;flex:0 0 38px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;cursor:pointer;font-size:.9rem;color:var(--muted)}
-    .elim-btn:hover{color:var(--bad);border-color:var(--bad)}
-    .exp-box{margin-top:12px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 10%,var(--surface-2));border:1px solid color-mix(in srgb,var(--accent) 40%,var(--border));font-size:.91rem}
-    .scratch-wrap{margin-top:12px;border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden}
-    .scratch-bar{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--surface-2);padding:6px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-    canvas#scratchCanvas{display:block;width:100%;height:220px;touch-action:none;cursor:crosshair;background:#fff}
-    .flashcard{background:var(--surface-2);border:1px solid var(--border);border-radius:16px;min-height:210px;padding:24px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
-    .flash-word{font-size:1.85rem;font-weight:800;letter-spacing:-.02em}.flash-mean{font-size:1.12rem;font-weight:700;color:var(--accent);margin-top:12px}.flash-ex{font-size:.9rem;color:var(--muted);margin-top:8px;max-width:560px;font-style:italic}
-    table{width:100%;border-collapse:collapse;font-size:.87rem}th,td{padding:8px 6px;border-bottom:1px solid var(--border);text-align:left}th{color:var(--muted);font-size:.77rem;text-transform:uppercase}.table-scroll{overflow-x:auto}
-    .bar-row{display:grid;grid-template-columns:52px 1fr 84px;gap:8px;align-items:center;margin-bottom:8px;font-size:.85rem}
-    .bar-track{height:12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);overflow:hidden}.bar-fill{height:100%;border-radius:999px}
-    .timer-big{font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
-    .formula-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:720px){.formula-grid{grid-template-columns:1fr}}
-    .formula-item{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
-    .formula-item code{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9rem;color:var(--accent);margin-top:4px;white-space:pre-wrap}
-    .hidden{display:none!important}
-    .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.85rem;z-index:90;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:.2s}
-    .toast.show{opacity:1}
-    footer{max-width:1120px;margin:18px auto 0;padding:14px;text-align:center;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border)}
-    .svg-chart{width:100%;height:auto;display:block}
-    .check-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;margin-bottom:7px}
-    .check-row.done span{text-decoration:line-through;color:var(--muted)}.check-row input[type="checkbox"]{width:18px;height:18px;cursor:pointer}
-    .legend{display:flex;gap:12px;font-size:.8rem;margin:4px 0 6px;flex-wrap:wrap}
-    .legend-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-2: #efede7;
+      --border: #dfddd5;
+      --border-strong: #c9c5ba;
+      --text: #1a1a18;
+      --muted: #5f5e59;
+      --accent: #1f513f;
+      --accent-hover: #173d2f;
+      --accent-soft: #e8f0ec;
+      --accent-2: #8c6a3e;
+      --on-accent: #ffffff;
+      --ok: #226646;
+      --ok-soft: #e7f3ec;
+      --on-ok: #ffffff;
+      --warn: #8f6020;
+      --warn-soft: #f7efe2;
+      --on-warn: #ffffff;
+      --bad: #a63a32;
+      --bad-soft: #f9e8e7;
+      --on-bad: #ffffff;
+      --r: 10px;
+      --r-sm: 7px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #141614;
+      --surface: #1b1e1b;
+      --surface-2: #242824;
+      --border: #303530;
+      --border-strong: #434a43;
+      --text: #ededeb;
+      --muted: #9a9c95;
+      --accent: #6ea98e;
+      --accent-hover: #83b9a0;
+      --accent-soft: #1d2d26;
+      --accent-2: #c5a170;
+      --on-accent: #101714;
+      --ok: #5eb086;
+      --ok-soft: #182b22;
+      --on-ok: #0e1913;
+      --warn: #d4a157;
+      --warn-soft: #2d2417;
+      --on-warn: #1a140c;
+      --bad: #da7169;
+      --bad-soft: #2e1d1b;
+      --on-bad: #1c100f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-hover); }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+    .badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: var(--on-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 600;
+      font-size: 1.04rem;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .brand-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .profile-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 0 8px 0 10px;
+      min-height: 34px;
+    }
+    .profile-wrap span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .profile-wrap select {
+      border: 0;
+      background: transparent;
+      padding: 5px 2px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      width: auto;
+      max-width: 150px;
+    }
+    .profile-wrap select option {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Navigation */
+    .nav-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      padding: 12px 12px 11px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Main container & layout */
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 28px 20px 24px;
+    }
+    .section-head {
+      margin-bottom: 22px;
+    }
+    .section-head h1, .section-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 64ch;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .hero-card {
+      padding: 28px 28px;
+      margin-bottom: 20px;
+    }
+    .hero-card h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+    .hero-card p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 0.99rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .small { font-size: 0.82rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 18px;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+    .kpi-val {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 15px;
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9rem;
+      line-height: 1.25;
+      min-height: 38px;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--text); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--on-accent);
+    }
+    .btn-ok { background: var(--ok); color: var(--on-ok); border-color: var(--ok); }
+    .btn-ok:hover { opacity: 0.92; background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+    .btn-warn { background: var(--warn); color: var(--on-warn); border-color: var(--warn); }
+    .btn-warn:hover { opacity: 0.92; background: var(--warn); border-color: var(--warn); color: var(--on-warn); }
+    .btn-bad { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
+    .btn-bad:hover { opacity: 0.92; background: var(--bad); border-color: var(--bad); color: var(--on-bad); }
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--text);
+    }
+    .btn-sm { padding: 6px 11px; font-size: 0.83rem; min-height: 32px; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Form controls */
+    input[type="text"], input[type="number"], input[type="date"], input[type="search"], select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 9px 11px;
+      font-size: 0.92rem;
+      color: var(--text);
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
+    textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+    kbd {
+      display: inline-block;
+      padding: 1px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+    }
+
+    /* Tags & Progress */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .chip-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .chip-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .chip-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .chip-bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+
+    .progress {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+    .progress > div {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    /* Study Guides (Plugga) */
+    .guide-group { margin-bottom: 26px; }
+    .guide-group-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .guide-card:hover { border-color: var(--accent); background: var(--surface); }
+    .guide-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .guide-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .guide-card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .guide-card-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .article-shell {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 32px 36px;
+    }
+    .article-kicker {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 12px;
+    }
+    .article-lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 0 0 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .article-toc {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .article-toc-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .article-toc ol {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .article-toc button {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-align: left;
+    }
+    .article-toc button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    .article-section { margin-top: 28px; scroll-margin-top: 84px; }
+    .article-section h2 {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .article-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 16px 0 6px;
+      color: var(--text);
+    }
+    .article-section p {
+      margin: 0 0 12px;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    .article-section ul, .article-section ol {
+      margin: 6px 0 14px;
+      padding-left: 22px;
+      line-height: 1.65;
+    }
+    .article-section li { margin-bottom: 6px; font-size: 0.96rem; }
+    .guide-callout {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .guide-callout strong { display: block; margin-bottom: 4px; color: var(--accent); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .guide-example {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 16px 18px;
+      margin: 16px 0;
+    }
+    .guide-example-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+    .guide-example p { margin: 0 0 8px; font-size: 0.95rem; }
+    .guide-example p:last-child { margin-bottom: 0; }
+    .guide-example-note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+    .guide-formula {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+    .guide-formula code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent);
+      white-space: pre-wrap;
+      margin-top: 4px;
+    }
+    .article-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .article-pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Practice UI */
+    .q-shell { max-width: 780px; margin: 0 auto; }
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 10px;
+    }
+    .q-visual {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 16px;
+      margin: 14px 0;
+      overflow-x: auto;
+    }
+    .q-passage {
+      font-family: var(--font-serif);
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      padding: 16px 20px;
+      margin: 12px 0 16px;
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+    .q-passage strong {
+      font-family: var(--font-sans);
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .kva-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+    .kva-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      text-align: center;
+    }
+    .kva-col .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kva-col .val { font-size: 1.15rem; font-weight: 600; margin-top: 6px; }
+
+    .opt-list { display: grid; gap: 8px; margin-top: 14px; }
+    .opt-row { display: flex; gap: 6px; align-items: stretch; }
+    .opt-btn {
+      flex: 1;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 12px 14px;
+      min-height: 46px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent); }
+    .opt-btn.eliminated { opacity: 0.36; text-decoration: line-through; }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 26px;
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+    .opt-btn.correct .opt-key { background: var(--ok); color: var(--on-ok); border-color: var(--ok); }
+    .opt-btn.wrong .opt-key { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
+    .elim-btn {
+      width: 40px;
+      flex: 0 0 40px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .elim-btn:hover { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+
+    .exp-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+    }
+    .exp-box.is-ok { background: var(--ok-soft); border-left-color: var(--ok); }
+    .exp-box.is-bad { background: var(--bad-soft); border-left-color: var(--bad); }
+
+    .scratch-wrap { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--r-sm); background: #ffffff; overflow: hidden; }
+    .scratch-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--surface-2); padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    canvas#scratchCanvas { display: block; width: 100%; height: 220px; touch-action: none; cursor: crosshair; background: #ffffff; }
+
+    /* Flashcards */
+    .flashcard {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      min-height: 230px;
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flash-word {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .flash-mean {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 14px;
+    }
+    .flash-ex {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-top: 8px;
+      max-width: 540px;
+      font-style: italic;
+    }
+
+    /* Tables & Bars */
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .table-scroll { overflow-x: auto; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 92px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.87rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .timer-big {
+      font-size: 2.3rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .formula-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .formula-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px 15px;
+    }
+    .formula-item code {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.87rem;
+      color: var(--accent);
+      margin-top: 6px;
+      white-space: pre-wrap;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      margin-bottom: 8px;
+    }
+    .check-row.done span { text-decoration: line-through; color: var(--muted); }
+    .check-row input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--accent); }
+
+    .legend { display: flex; gap: 14px; font-size: 0.82rem; margin: 4px 0 8px; flex-wrap: wrap; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+    .svg-chart { width: 100%; height: auto; display: block; }
+    .hidden { display: none !important; }
+
+    .icon-svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 500;
+      font-size: 0.86rem;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .toast.show { opacity: 1; }
+
+    footer {
+      max-width: 1060px;
+      margin: 28px auto 0;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2, .formula-grid, .article-pager { grid-template-columns: 1fr; }
+      .article-card { padding: 22px 20px; }
+      .card, .hero-card { padding: 18px; }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner, .tabs, .container, footer { padding-left: 14px; padding-right: 14px; }
+      .kva-box { grid-template-columns: 1fr; }
+      .profile-wrap span { display: none; }
+      .brand-meta { font-size: 0.74rem; }
+      .tab-btn { padding: 11px 10px 10px; font-size: 0.87rem; }
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <div class="badge">HP</div>
-        <div>HP-Labbet <span class="small muted" style="font-weight:600;">v3</span><div class="small muted" id="topMeta" style="font-weight:500;">Nivå 1 · 0 XP</div></div>
-      </div>
+      <button type="button" class="brand" id="brandHome" aria-label="Gå till översikt">
+        <div class="badge" aria-hidden="true">HP</div>
+        <div>
+          <div class="brand-title">HP-Labbet</div>
+          <div class="brand-meta" id="topMeta">Nivå 1 · 0 XP</div>
+        </div>
+      </button>
       <div class="top-actions">
-        <div class="pill" title="Lokal profil i webbläsaren"><span aria-hidden="true">👤</span><select id="profileSelect" aria-label="Välj profil"></select></div>
-        <button class="btn btn-sm" id="themeToggle" title="Byt tema">☀️ Ljust</button>
+        <div class="profile-wrap" title="Lokal profil i webbläsaren">
+          <span>Profil</span>
+          <select id="profileSelect" aria-label="Välj profil"></select>
+        </div>
+        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Byt färgtema"></button>
       </div>
     </div>
   </header>
-  <main class="container">
+  <div class="nav-bar">
     <nav class="tabs" id="tabNav" aria-label="Huvudmeny"></nav>
+  </div>
+  <main class="container">
     <div id="view"></div>
   </main>
   <footer>
-    HP-Labbet v3 sparar all data lokalt i din webbläsare (ingen server, ingen spårning, inga API-nycklar). Egenproducerade övningsfrågor & procedurella generatorer; officiella prov och normeringstabeller finns gratis hos <a href="https://www.studera.nu/" target="_blank" rel="noopener noreferrer">studera.nu</a> (UHR).
-    <br/>Provsiffror: 5 provpass × 55 min (40 uppgifter/pass); 4 pass räknas (160 uppgifter: 80 verbala + 80 kvantitativa), 1 utprövningspass räknas ej.
+    HP-Labbet sparar dina framsteg och inställningar lokalt i din webbläsare. Egenproducerade övningsfrågor och studieguider; officiella prov och normeringstabeller finns hos <a href="https://www.studera.nu/" target="_blank" rel="noopener noreferrer">studera.nu</a> (UHR).
+    <br />Provet består av 5 provpass × 55 min (40 uppgifter per pass). 4 pass räknas (160 uppgifter: 80 verbala och 80 kvantitativa) och 1 är ett utprövningspass som inte räknas.
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Befintliga ord- och frågepaket -->
   <script src="words_2.js"></script>
   <script src="words_3.js"></script>
   <script src="words_4.js"></script>
@@ -130,33 +902,47 @@
   <script src="nog_extra_2.js"></script>
   <script src="nog_extra_3.js"></script>
   <script src="nog_extra_4.js"></script>
+
+  <!-- Pluggsektion (separata filer i mappen plugg/) -->
+  <script src="plugg/strategi.js"></script>
+  <script src="plugg/ord.js"></script>
+  <script src="plugg/las.js"></script>
+  <script src="plugg/mek.js"></script>
+  <script src="plugg/elf.js"></script>
+  <script src="plugg/xyz.js"></script>
+  <script src="plugg/kva.js"></script>
+  <script src="plugg/nog.js"></script>
+  <script src="plugg/dtk.js"></script>
+
   <script>
   (() => {
     "use strict";
     const STORAGE_KEY = "hp_labbet_v2";
     const KEYS = ["A","B","C","D","E"];
     const SECTIONS = {
-      XYZ:{name:"Matematisk problemlösning",part:"Kvant",perPass:12,recMin:12,recSec:60,total:24,alts:4,color:"#38bdf8"},
-      KVA:{name:"Kvantitativa jämförelser",part:"Kvant",perPass:10,recMin:10,recSec:60,total:20,alts:4,color:"#0ea5e9"},
-      NOG:{name:"Kvantitativa resonemang",part:"Kvant",perPass:6,recMin:10,recSec:100,total:12,alts:5,color:"#6366f1"},
-      DTK:{name:"Diagram, tabeller & kartor",part:"Kvant",perPass:12,recMin:23,recSec:115,total:24,alts:4,color:"#8b5cf6"},
-      ORD:{name:"Ordförståelse",part:"Verbal",perPass:10,recMin:3,recSec:18,total:20,alts:5,color:"#22c55e"},
-      LÄS:{name:"Svensk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#14b8a6"},
-      MEK:{name:"Meningskomplettering",part:"Verbal",perPass:10,recMin:8,recSec:48,total:20,alts:4,color:"#f59e0b"},
-      ELF:{name:"Engelsk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#f97316"}
+      XYZ:{name:"Matematisk problemlösning",part:"Kvant",perPass:12,recMin:12,recSec:60,total:24,alts:4,color:"#1f513f"},
+      KVA:{name:"Kvantitativa jämförelser",part:"Kvant",perPass:10,recMin:10,recSec:60,total:20,alts:4,color:"#3d6b59"},
+      NOG:{name:"Kvantitativa resonemang",part:"Kvant",perPass:6,recMin:10,recSec:100,total:12,alts:5,color:"#4b6b7a"},
+      DTK:{name:"Diagram, tabeller & kartor",part:"Kvant",perPass:12,recMin:23,recSec:115,total:24,alts:4,color:"#5a6d7e"},
+      ORD:{name:"Ordförståelse",part:"Verbal",perPass:10,recMin:3,recSec:18,total:20,alts:5,color:"#8c6a3e"},
+      LÄS:{name:"Svensk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#9a7545"},
+      MEK:{name:"Meningskomplettering",part:"Verbal",perPass:10,recMin:8,recSec:48,total:20,alts:4,color:"#7d4a44"},
+      ELF:{name:"Engelsk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#6f6a60"}
     };
     const SEC_KEYS = Object.keys(SECTIONS);
     const TABS = [
       {id:"dash",label:"Översikt"},
-      {id:"practice",label:"Öva & Provpass"},
-      {id:"ord",label:"ORD (SM-2)"},
-      {id:"log",label:"Rättningsark & Poäng"},
-      {id:"math",label:"Huvudräkning & Formler"},
-      {id:"plan",label:"Studieplan & Timer"},
-      {id:"data",label:"Profiler & Backup"}
+      {id:"plugg",label:"Plugga"},
+      {id:"practice",label:"Öva"},
+      {id:"ord",label:"Ordförråd"},
+      {id:"math",label:"Formler"},
+      {id:"log",label:"Resultat"},
+      {id:"plan",label:"Studieplan"},
+      {id:"data",label:"Profiler"}
     ];
+    const PLUGG_GUIDES = Array.isArray(window.HP_PLUGG) ? window.HP_PLUGG : [];
 
-    // ======== BASORD (60) + RENSNING AV words.js ========
+    // ======== BASORD (60) + RENSNING AV ORDFÖRRÅD ========
     const BASE_WORDS = [
       {w:"adekvat",m:"lämplig, passande",ex:"Vi måste hitta en adekvat lösning.",alt:["förhastad","hemlig","otydlig","dyrbar"]},
       {w:"affekt",m:"stark känsla, sinnesrörelse",ex:"Uttalandet gjordes i affekt.",alt:["lugn eftertanke","likgiltighet","slump","tveksamhet"]},
@@ -277,7 +1063,6 @@
       {p:"Trots att förslaget mötte ___ motstånd i början, antogs det slutligen i ___ form.",o:["compact … oförändrad","kompakt … modifierad","svagt … förbjuden","högt … hemlig"],a:1,e:"Kraftigt ('kompakt') motstånd följs naturligt av att förslaget ändras (modifieras) innan det antas."},
       {p:"Skådespelarens ___ tolkning gav en klassisk roll en helt ny ___.",o:["oväntade … nerv","trötta … brist","gamla … paus","snabba … gräns"],a:0,e:"Oväntad tolkning kan ge nytt liv/nerv åt en klassisk roll."}
     ];
-    // korrigera ev. stavfel i MEK 23
     MEK_BANK[22].o = ["marginalera … tysta","marginalisera … dölja","marginalisera … tysta","stärka … lyssna på"];
 
     // ======== LÄS (8 texter × 2 frågor = 16) ========
@@ -352,7 +1137,7 @@
       ]}
     ];
 
-    // ======== NOG (16 fasta + 12 procedurella = oändligt!) ========
+    // ======== NOG (16 fasta + 12 procedurella) ========
     const NOG_OPTS = ["i (1) men ej i (2)","i (2) men ej i (1)","i (1) tillsammans med (2)","i (1) och (2) var för sig","ej genom de båda påståendena"];
     const NOG_BANK = [
       {q:"Hur gammal är Erik?",s1:"Om 5 år är Erik dubbelt så gammal som för 5 år sedan.",s2:"Eriks och Saras sammanlagda ålder är 32 år.",ans:0,exp:"(1) e+5 = 2(e−5) ⇒ e=15 (räcker). (2) har två okända. Svar: A."},
@@ -376,6 +1161,7 @@
     if (Array.isArray(window.HP_EXTRA_LAS)) window.HP_EXTRA_LAS.forEach(x => LAS_PASSAGES.push(x));
     if (Array.isArray(window.HP_EXTRA_ELF)) window.HP_EXTRA_ELF.forEach(x => ELF_PASSAGES.push(x));
     if (Array.isArray(window.HP_EXTRA_NOG)) window.HP_EXTRA_NOG.forEach(x => NOG_BANK.push(Array.isArray(x) ? {q:x[0],s1:x[1],s2:x[2],ans:x[3],exp:x[4]} : x));
+
     // ======== FORMELBLAD ========
     const FORMULAS = [
       {cat:"Algebra",name:"Kvadreringsreglerna",f:"(a + b)² = a² + 2ab + b²\n(a − b)² = a² − 2ab + b²"},
@@ -397,11 +1183,17 @@
     const DEFAULT_TASKS = [
       {id:"t1",title:"Tidsatt ORD-pass (10 ord under 3 min)",tag:"ORD",done:false},
       {id:"t2",title:"Lös 12 XYZ-uppgifter utan miniräknare",tag:"XYZ",done:false},
-      {id:"t3",title:"Repetera alla förfallna SM-2-gloskort",tag:"ORD",done:false},
-      {id:"t4",title:"Träna 10 NOG-frågor (focus: räcker informationen?)",tag:"NOG",done:false},
+      {id:"t3",title:"Repetera alla gloskort som väntar",tag:"ORD",done:false},
+      {id:"t4",title:"Träna 10 NOG-frågor (fokus: räcker informationen?)",tag:"NOG",done:false},
       {id:"t5",title:"Kör ett DTK-block med fokus på cirkel/tabell",tag:"DTK",done:false},
       {id:"t6",title:"Läs en svensk och en engelsk artikel",tag:"LÄS/ELF",done:false}
     ];
+
+    // ======== IKONER (minimala linjeikoner) ========
+    const ICON = {
+      sun: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
+      moon: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
+    };
 
     // ======== HJÄLPFUNKTIONER ========
     const $ = (s,r=document)=>r.querySelector(s);
@@ -431,7 +1223,7 @@
     }
     function loadState(){
       try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const p=JSON.parse(raw);if(p&&Array.isArray(p.profiles)&&p.profiles.length){if(!p.profiles.some(x=>x.id===p.activeProfileId))p.activeProfileId=p.profiles[0].id;return p;}}}catch(e){}
-      const d=makeEmptyProfile("Min profil");return{activeProfileId:d.id,theme:"dark",profiles:[d]};
+      const d=makeEmptyProfile("Min profil");return{activeProfileId:d.id,theme:"light",profiles:[d]};
     }
     let state=loadState(),currentTab="dash";
     function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch(e){toast("Kunde inte spara lokalt (lagring full eller blockerad).");}}
@@ -454,7 +1246,7 @@
     }
     const getLevel=xp=>Math.floor(Math.sqrt((xp||0)/80))+1;
 
-    // ======== RENSA & SLÅ IHOP ALLA ORDFÖRRÅD ========
+    // ======== ORDFÖRRÅD ========
     function buildStaticWordPool(){
       const map=new Map();
       const add=(w,m,ex,alt,src)=>{
@@ -485,7 +1277,7 @@
       return [...EXTERNAL_WORDS,...extra];
     }
 
-    // ======== SM-2 ========
+    // ======== INTERVALLREPETITION (SM-2) ========
     function sm2Next(card,q){
       let{rep=0,interval=0,ease=2.5,lapses=0}=card||{};
       if(q===0){rep=0;interval=0;lapses+=1;ease=Math.max(1.3,ease-0.2);}
@@ -499,81 +1291,80 @@
     }
     const dueCount=p=>{const now=Date.now();return allWords(p).filter(w=>!p.sm2[w.w]||p.sm2[w.w].due<=now).length;};
 
-    // ======== PROCEDURELLA GENERATORER (OÄNDLIGA!) ========
+    // ======== PROCEDURELLA GENERATORER ========
     function genXYZ(){
       const k=randInt(0,15);
-      if(k===0){ // ax+b = cx+d
+      if(k===0){
         const x=randInt(-7,14),c=randInt(1,6),a=c+randInt(1,5),b=randInt(-14,14),d=(a-c)*x+b;
         const bt=b>=0?`+ ${b}`:`− ${Math.abs(b)}`,dt=d>=0?`+ ${d}`:`− ${Math.abs(d)}`;
         return{sec:"XYZ",prompt:`Vad är x om ${a}x ${bt} = ${c}x ${dt}?`,...uniqueNumericOpts(x,[x+1,x-1,x+2,-x,x+3]),exp:`${a-c}x = ${d-b} ⇒ x = ${x}.`};
       }
-      if(k===1){ // två procentändringar
+      if(k===1){
         const base=pick([200,400,500,800,1000]),p1=pick([10,20,25,50]),p2=pick([10,20,25]);
         const res=base*(1+p1/100)*(1-p2/100);
         return{sec:"XYZ",prompt:`En vara kostar ${base} kr. Priset höjs med ${p1} % och sänks sedan med ${p2} %. Nytt pris?`,...uniqueNumericOpts(res,[base*(1+(p1-p2)/100),res+base*0.05,res-base*0.05,base],v=>`${fmtNum(v,v%1?1:0)} kr`),exp:`${base} · ${(1+p1/100).toFixed(2).replace(".",",")} · ${(1-p2/100).toFixed(2).replace(".",",")} = ${fmtNum(res,res%1?1:0)} kr.`};
       }
-      if(k===2){ // baklänges procent
+      if(k===2){
         const orig=pick([200,300,400,500,600,800,1000]),pct=pick([10,20,25,50]),inc=randInt(0,1);
         const now=orig*(inc?1+pct/100:1-pct/100);
         return{sec:"XYZ",prompt:`Efter en ${inc?"höjning":"sänkning"} med ${pct} % kostar en vara ${now} kr. Vad var ursprungspriset?`,...uniqueNumericOpts(orig,[now*(inc?1-pct/100:1+pct/100),orig+50,orig-50,now],v=>`${Math.round(v)} kr`),exp:`Ursprungspris = ${now} / ${String(inc?1+pct/100:1-pct/100).replace(".",",")} = ${orig} kr.`};
       }
-      if(k===3){ // lutning k
+      if(k===3){
         const x1=randInt(-4,4),dx=randInt(1,5),sl=pick([-4,-3,-2,-1,1,2,3,4]),y1=randInt(-6,6),x2=x1+dx,y2=y1+sl*dx;
         return{sec:"XYZ",prompt:`Vilken lutning (k-värde) har linjen genom (${x1}, ${y1}) och (${x2}, ${y2})?`,...uniqueNumericOpts(sl,[-sl,sl+1,sl-1,sl+2]),exp:`k = (${y2} − (${y1})) / (${x2} − (${x1})) = ${y2-y1}/${dx} = ${sl}.`};
       }
-      if(k===4){ // m-värde
+      if(k===4){
         const sl=pick([-3,-2,-1,1,2,3,4]),x1=randInt(-3,5),m=randInt(-8,10),y1=sl*x1+m;
         return{sec:"XYZ",prompt:`En rät linje med k = ${sl} går genom punkten (${x1}, ${y1}). Vilket är linjens m-värde?`,...uniqueNumericOpts(m,[m+sl,m-sl,-m,m+2]),exp:`m = y − kx = ${y1} − (${sl})·(${x1}) = ${m}.`};
       }
-      if(k===5){ // Pythagoras area
+      if(k===5){
         const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17]]);
         const area=(a*b)/2;
         return{sec:"XYZ",prompt:`En rätvinklig triangel har en katet ${a} cm och hypotenusan ${c} cm. Hur stor är arean?`,...uniqueNumericOpts(area,[a*b,area+c,a+b+c,area+6],v=>`${v} cm²`),exp:`Andra kateten = √(${c}²−${a}²) = ${b} cm. Area = (${a}·${b})/2 = ${area} cm².`};
       }
-      if(k===6){ // Pythagoras hypotenusa
+      if(k===6){
         const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]]);
         return{sec:"XYZ",prompt:`Kateterna i en rätvinklig triangel är ${a} cm och ${b} cm. Hur lång är hypotenusan?`,...uniqueNumericOpts(c,[c+1,c-1,a+b,c+2],v=>`${v} cm`),exp:`c = √(${a}² + ${b}²) = √${a*a+b*b} = ${c} cm.`};
       }
-      if(k===7){ // hastighet/sträcka/tid
+      if(k===7){
         const v=pick([40,60,80,100,120]),min=pick([15,30,45,75,90,150]),s=(v*min)/60;
         return{sec:"XYZ",prompt:`En bil kör i ${v} km/h i ${min} minuter. Hur långt hinner den?`,...uniqueNumericOpts(s,[s+10,s-10,s+20,Math.round(v*min/100)],val=>`${fmtNum(val,val%1?1:0)} km`),exp:`s = ${v} · (${min}/60) = ${fmtNum(s,s%1?1:0)} km.`};
       }
-      if(k===8){ // sannolikhet (en dragning)
+      if(k===8){
         const r=randInt(2,7),b=randInt(2,7),g=randInt(1,6),tot=r+b+g,corr=fmtFrac(r,tot);
         const u=[];for(const x of [corr,fmtFrac(r,b+g),fmtFrac(b,tot),fmtFrac(r+1,tot),fmtFrac(1,r)])if(!u.includes(x)&&u.length<4)u.push(x);
         while(u.length<4)u.push(`${u.length+1}/${tot+1}`);
         return{sec:"XYZ",prompt:`I en låda ligger ${r} röda, ${b} blå och ${g} gröna kulor. Sannolikheten att dra en röd kula?`,...shuffleWithAns(u,0),exp:`Gynnsamma / möjliga = ${r}/${tot} = ${corr}.`};
       }
-      if(k===9){ // sannolikhet två oberoende
+      if(k===9){
         const r=randInt(1,3),tot=randInt(r+2,6),num=r*r,den=tot*tot,corr=fmtFrac(num,den);
         const u=[];for(const x of [corr,fmtFrac(2*r,tot),fmtFrac(r,tot),fmtFrac(r*(r-1)||1,tot*(tot-1)),fmtFrac(num+1,den)])if(!u.includes(x)&&u.length<4)u.push(x);
         while(u.length<4)u.push(fmtFrac(u.length,den));
         return{sec:"XYZ",prompt:`En påse har ${r} röda och ${tot-r} blå kulor. Du drar två kulor med återläggning. Sannolikhet att båda är röda?`,...shuffleWithAns(u,0),exp:`Oberoende händelser: (${r}/${tot}) · (${r}/${tot}) = ${num}/${den} = ${corr}.`};
       }
-      if(k===10){ // medelvärde
+      if(k===10){
         const m=randInt(8,26),a=m-randInt(2,6),b=m+randInt(1,5),c=m-randInt(1,4),d=m+randInt(2,7),e=5*m-(a+b+c+d);
         return{sec:"XYZ",prompt:`Talserien ${a}, ${b}, ${c}, ${d}, x har medelvärdet ${m}. Vad är x?`,...uniqueNumericOpts(e,[e+2,e-2,m,e+4]),exp:`Summa = 5·${m} = ${5*m}. Kända = ${a+b+c+d} ⇒ x = ${e}.`};
       }
-      if(k===11){ // median osorterad
+      if(k===11){
         const arr=Array.from({length:5},()=>randInt(3,35)),med=[...arr].sort((x,y)=>x-y)[2],avg=Math.round(arr.reduce((x,y)=>x+y,0)/5);
         return{sec:"XYZ",prompt:`Vad är medianen av talen ${arr.join(", ")}?`,...uniqueNumericOpts(med,[avg,arr[2],med+2,med-2]),exp:`Sorterat: ${[...arr].sort((x,y)=>x-y).join(", ")}. Mittersta talet = ${med}.`};
       }
-      if(k===12){ // bråksumma
+      if(k===12){
         const d1=pick([2,3,4,5,6]),d2=pick([3,4,5,6,8].filter(v=>v!==d1)),n1=randInt(1,d1-1),n2=randInt(1,d2-1);
         const num=n1*d2+n2*d1,den=d1*d2,corr=fmtFrac(num,den);
         const u=[];for(const x of [corr,fmtFrac(n1+n2,d1+d2),fmtFrac(num+1,den),fmtFrac(Math.max(1,num-2),den),fmtFrac(n1*n2,den)])if(!u.includes(x)&&u.length<4)u.push(x);
         while(u.length<4)u.push(fmtFrac(num+u.length+2,den));
         return{sec:"XYZ",prompt:`Vad blir ${n1}/${d1} + ${n2}/${d2}?`,...shuffleWithAns(u,0),exp:`(${n1}·${d2} + ${n2}·${d1}) / (${d1}·${d2}) = ${num}/${den} = ${corr}.`};
       }
-      if(k===13){ // ekvationssystem x+y & x-y
+      if(k===13){
         const y=randInt(2,14),x=y+randInt(2,12),s=x+y,d=x-y;
         return{sec:"XYZ",prompt:`Om x + y = ${s} och x − y = ${d}, vad är värdet på x · y?`,...uniqueNumericOpts(x*y,[x*(y+1),x+y,s*d,(x-1)*y]),exp:`Addera ekvationerna: 2x = ${s+d} ⇒ x = ${x}, och y = ${s} − ${x} = ${y}. Då blir x · y = ${x*y}.`};
       }
-      if(k===14){ // potenslagar
+      if(k===14){
         const a=randInt(2,8),b=randInt(2,7),c=randInt(1,a+b-2),ansExp=a+b-c;
         return{sec:"XYZ",prompt:`Förenkla uttrycket (2^${a} · 2^${b}) / 2^${c}. Vilken exponent får 2?`,...uniqueNumericOpts(ansExp,[ansExp+1,ansExp-1,a*b-c,a+b+c],v=>`2^${v}`),exp:`Potenslagarna ger 2^(${a}+${b}−${c}) = 2^${ansExp}.`};
       }
-      // 15: förhållande (ratio)
       const pA=randInt(2,5),pB=randInt(2,6),mult=randInt(5,25),tot=mult*(pA+pB),big=Math.max(pA,pB)*mult;
       return{sec:"XYZ",prompt:`${tot} kr ska delas mellan två personer i förhållandet ${pA} : ${pB}. Hur stor är den största andelen?`,...uniqueNumericOpts(big,[Math.min(pA,pB)*mult,tot/2,big+mult,big-mult],v=>`${Math.round(v)} kr`),exp:`Totalt ${pA+pB} delar ⇒ 1 del = ${tot}/${pA+pB} = ${mult} kr. Störst andel: ${Math.max(pA,pB)}·${mult} = ${big} kr.`};
     }
@@ -605,29 +1396,28 @@
         const c=pick([{t:"n är ett jämnt positivt heltal",a:0,e:"(−1)^n = +1 > 0."},{t:"n är ett udda positivt heltal",a:1,e:"(−1)^n = −1 < 0."},{t:"n är ett positivt heltal",a:3,e:"n=2 ger +1, n=3 ger −1."}]);
         return{sec:"KVA",prompt:`Givet: ${c.t}`,kva:["(−1)ⁿ","0"],opts:O,ans:c.a,exp:c.e};
       }
-      if(k===6){ // absolutbelopp
+      if(k===6){
         const a=randInt(-9,9),b=randInt(-9,9),v1=Math.abs(a-b),v2=Math.abs(a)-Math.abs(b),ans=v1>v2?0:(v1<v2?1:2);
         return{sec:"KVA",prompt:`a = ${a}, b = ${b}`,kva:["|a − b|","|a| − |b|"],opts:O,ans,exp:`|${a} − (${b})| = ${v1}; |${a}| − |${b}| = ${Math.abs(a)} − ${Math.abs(b)} = ${v2}.`};
       }
-      if(k===7){ // potenser
+      if(k===7){
         const pairs=[[2,4,4,2],[3,3,2,5],[2,6,8,2],[5,2,3,3],[2,5,6,2],[4,3,8,2],[3,4,9,2],[2,3,3,2]];
         const[a,b,c,d]=pick(pairs),v1=a**b,v2=c**d,ans=v1>v2?0:(v1<v2?1:2);
         return{sec:"KVA",prompt:"Jämför potenserna:",kva:[`${a}^${b}`,`${c}^${d}`],opts:O,ans,exp:`${a}^${b} = ${v1} och ${c}^${d} = ${v2}.`};
       }
-      if(k===8){ // medelvärde vs median
+      if(k===8){
         const arr=Array.from({length:5},()=>randInt(2,25)),mean=arr.reduce((x,y)=>x+y,0)/5,med=[...arr].sort((x,y)=>x-y)[2],ans=mean>med?0:(mean<med?1:2);
         return{sec:"KVA",prompt:`Talserie: ${arr.join(", ")}`,kva:["Medelvärdet","Medianen"],opts:O,ans,exp:`Medelvärde = ${fmtNum(mean,1)}; sorterat = ${[...arr].sort((x,y)=>x-y).join(", ")} ⇒ median = ${med}.`};
       }
-      if(k===9){ // cirkel vs kvadrat
+      if(k===9){
         const r=randInt(2,7),s=randInt(3,12),aC=Math.PI*r*r,aS=s*s;
         if(Math.abs(aC-aS)<1)return genKVA();
         return{sec:"KVA",prompt:`En cirkel har radien ${r} cm och en kvadrat har sidan ${s} cm.`,kva:["Cirkelns area","Kvadratens area"],opts:O,ans:aC>aS?0:1,exp:`Cirkel: π·${r}² ≈ ${fmtNum(aC,1)} cm². Kvadrat: ${s}² = ${aS} cm².`};
       }
-      if(k===10){ // triangel vs rektangel
+      if(k===10){
         const b1=randInt(4,14),h1=randInt(4,12),b2=randInt(3,9),h2=randInt(3,9),a1=(b1*h1)/2,a2=b2*h2,ans=a1>a2?0:(a1<a2?1:2);
         return{sec:"KVA",prompt:"Jämför areorna:",kva:[`Triangel: bas ${b1}, höjd ${h1}`,`Rektangel: sidor ${b2} och ${h2}`],opts:O,ans,exp:`Triangel: (${b1}·${h1})/2 = ${a1}. Rektangel: ${b2}·${h2} = ${a2}.`};
       }
-      // 11: procentjämförelse
       const p1=pick([15,20,25,30,40]),n1=pick([60,80,100,120,160]),p2=pick([10,20,25,30,50]),n2=pick([50,80,100,120,150]);
       const v1=(p1*n1)/100,v2=(p2*n2)/100,ans=v1>v2?0:(v1<v2?1:2);
       return{sec:"KVA",prompt:"Jämför värdena:",kva:[`${p1} % av ${n1}`,`${p2} % av ${n2}`],opts:O,ans,exp:`I = ${fmtNum(v1,1)}, II = ${fmtNum(v2,1)}.`};
@@ -652,38 +1442,38 @@
 
     function genDTK(){
       const themes=[
-        {title:"Antal boklån per månad (tusental)",unit:"tusen",cats:["Jan","Feb","Mar","Apr","Maj"],col:"#38bdf8",col2:"#f59e0b",s1:"Skönlitteratur",s2:"Facklitteratur"},
-        {title:"Elförbrukning (MWh)",unit:"MWh",cats:["År 1","År 2","År 3","År 4","År 5"],col:"#22c55e",col2:"#6366f1",s1:"Bostäder",s2:"Industri"},
-        {title:"Cykelpendlare (hundratal)",unit:"hundra",cats:["Mån","Tis","Ons","Tor","Fre"],col:"#f59e0b",col2:"#38bdf8",s1:"Norr",s2:"Syd"},
-        {title:"Återvunnet papper (ton)",unit:"ton",cats:["Norr","Syd","Öst","Väst","Mitt"],col:"#8b5cf6",col2:"#14b8a6",s1:"2024",s2:"2025"},
-        {title:"Kollektivresor (tusental)",unit:"tusen",cats:["Q1","Q2","Q3","Q4","Tot/snitt"],col:"#0ea5e9",col2:"#f97316",s1:"Buss",s2:"Spårvagn"},
-        {title:"Träningspass i kommunen",unit:"pass",cats:["U18","18–30","31–45","46–64","65+"],col:"#14b8a6",col2:"#ef4444",s1:"Vinter",s2:"Sommar"},
-        {title:"Soltimmar per månad",unit:"tim",cats:["Apr","Maj","Jun","Jul","Aug"],col:"#eab308",col2:"#38bdf8",s1:"Malmö",s2:"Luleå"},
-        {title:"Sålda ekologiska varor (tkr)",unit:"tkr",cats:["Bröd","Mejeri","Frukt","Grönt","Dryck"],col:"#22c55e",col2:"#8b5cf6",s1:"Butik",s2:"Online"}
+        {title:"Antal boklån per månad (tusental)",unit:"tusen",cats:["Jan","Feb","Mar","Apr","Maj"],col:"#1f513f",col2:"#8c6a3e",s1:"Skönlitteratur",s2:"Facklitteratur"},
+        {title:"Elförbrukning (MWh)",unit:"MWh",cats:["År 1","År 2","År 3","År 4","År 5"],col:"#3d6b59",col2:"#5a6d7e",s1:"Bostäder",s2:"Industri"},
+        {title:"Cykelpendlare (hundratal)",unit:"hundra",cats:["Mån","Tis","Ons","Tor","Fre"],col:"#8c6a3e",col2:"#3d5e6d",s1:"Norr",s2:"Syd"},
+        {title:"Återvunnet papper (ton)",unit:"ton",cats:["Norr","Syd","Öst","Väst","Mitt"],col:"#4b6b7a",col2:"#3d6b59",s1:"2024",s2:"2025"},
+        {title:"Kollektivresor (tusental)",unit:"tusen",cats:["Q1","Q2","Q3","Q4","Tot/snitt"],col:"#2f5a6e",col2:"#9c5e42",s1:"Buss",s2:"Spårvagn"},
+        {title:"Träningspass i kommunen",unit:"pass",cats:["U18","18–30","31–45","46–64","65+"],col:"#3d7068",col2:"#9e4d45",s1:"Vinter",s2:"Sommar"},
+        {title:"Soltimmar per månad",unit:"tim",cats:["Apr","Maj","Jun","Jul","Aug"],col:"#9a7230",col2:"#4b6b7a",s1:"Malmö",s2:"Luleå"},
+        {title:"Sålda ekologiska varor (tkr)",unit:"tkr",cats:["Bröd","Mejeri","Frukt","Grönt","Dryck"],col:"#2b614b",col2:"#6b6278",s1:"Butik",s2:"Online"}
       ];
       const th=pick(themes),cats=th.cats.slice(0,5);
       const vals=cats.map(()=>randInt(14,62));
       if(new Set(vals).size<3)vals[0]+=9;
-      const chartType=randInt(0,4); // 0 bar, 1 line, 2 grouped bar, 3 pie, 4 table
+      const chartType=randInt(0,4);
       const W=480,H=205,pL=44,pR=16,pT=22,pB=34,pW=W-pL-pR,pH=H-pT-pB;
       const maxV=Math.ceil((Math.max(...vals)+8)/10)*10;
 
-      if(chartType===2){ // grupperat stapeldiagram
+      if(chartType===2){
         const vals2=cats.map(()=>randInt(12,58));
         const mx=Math.ceil((Math.max(...vals,...vals2)+8)/10)*10;
         let svg=`<div class="legend"><span><span class="legend-dot" style="background:${th.col}"></span>${esc(th.s1)}</span><span><span class="legend-dot" style="background:${th.col2}"></span>${esc(th.s2)}</span></div>`;
         let b="";
-        for(let g=0;g<=4;g++){const yv=Math.round(mx/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".16"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${yv}</text>`;}
+        for(let g=0;g<=4;g++){const yv=Math.round(mx/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${yv}</text>`;}
         const bw=pW/cats.length;
         cats.forEach((c,i)=>{
           const h1=(vals[i]/mx)*pH,h2=(vals2[i]/mx)*pH,x0=pL+i*bw+bw*0.14,w=bw*0.34;
-          b+=`<rect x="${x0.toFixed(1)}" y="${(pT+pH-h1).toFixed(1)}" width="${w.toFixed(1)}" height="${h1.toFixed(1)}" rx="3" fill="${th.col}"/>`;
-          b+=`<rect x="${(x0+w+2).toFixed(1)}" y="${(pT+pH-h2).toFixed(1)}" width="${w.toFixed(1)}" height="${h2.toFixed(1)}" rx="3" fill="${th.col2}"/>`;
-          b+=`<text x="${(x0+w/2).toFixed(1)}" y="${(pT+pH-h1-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">${vals[i]}</text>`;
-          b+=`<text x="${(x0+w*1.5+2).toFixed(1)}" y="${(pT+pH-h2-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor">${vals2[i]}</text>`;
-          b+=`<text x="${(pL+i*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".85">${esc(c)}</text>`;
+          b+=`<rect x="${x0.toFixed(1)}" y="${(pT+pH-h1).toFixed(1)}" width="${w.toFixed(1)}" height="${h1.toFixed(1)}" rx="2" fill="${th.col}"/>`;
+          b+=`<rect x="${(x0+w+2).toFixed(1)}" y="${(pT+pH-h2).toFixed(1)}" width="${w.toFixed(1)}" height="${h2.toFixed(1)}" rx="2" fill="${th.col2}"/>`;
+          b+=`<text x="${(x0+w/2).toFixed(1)}" y="${(pT+pH-h1-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">${vals[i]}</text>`;
+          b+=`<text x="${(x0+w*1.5+2).toFixed(1)}" y="${(pT+pH-h2-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">${vals2[i]}</text>`;
+          b+=`<text x="${(pL+i*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".82">${esc(c)}</text>`;
         });
-        const visual=`<div style="font-weight:700;font-size:.9rem;margin-bottom:4px;">${esc(th.title)}</div>${svg}<svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
+        const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:4px;">${esc(th.title)}</div>${svg}<svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
         const i=randInt(0,4),totI=vals[i]+vals2[i],diff=Math.abs(vals[i]-vals2[i]);
         if(randInt(0,1)===0){
           return{sec:"DTK",prompt:`Vad är det sammanlagda värdet för ${th.s1} och ${th.s2} i kategorin ${cats[i]} (${esc(th.unit)})?`,visual,...uniqueNumericOpts(totI,[totI+5,totI-5,diff,totI+12],v=>`${v} ${th.unit}`),exp:`${vals[i]} + ${vals2[i]} = ${totI} ${th.unit}.`};
@@ -691,28 +1481,28 @@
         return{sec:"DTK",prompt:`Hur stor är skillnaden mellan ${th.s1} och ${th.s2} för ${cats[i]} (${esc(th.unit)})?`,visual,...uniqueNumericOpts(diff,[diff+4,Math.max(1,diff-3),totI,diff+8],v=>`${v} ${th.unit}`),exp:`|${vals[i]} − ${vals2[i]}| = ${diff} ${th.unit}.`};
       }
 
-      if(chartType===3){ // cirkeldiagram (4 sektorer)
+      if(chartType===3){
         const c4=cats.slice(0,4),v4=c4.map(()=>randInt(10,45)),S=v4.reduce((x,y)=>x+y,0);
-        const colors=["#38bdf8","#22c55e","#f59e0b","#8b5cf6"];
+        const colors=["#1f513f","#4b6b7a","#8c6a3e","#7d4a44"];
         let ang=-Math.PI/2,paths="",leg="";
         const cx=120,cy=100,R=78;
         v4.forEach((v,i)=>{
           const frac=v/S,da=frac*Math.PI*2,x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang);
           const x2=cx+R*Math.cos(ang+da),y2=cy+R*Math.sin(ang+da),large=frac>0.5?1:0;
-          paths+=`<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="var(--surface)" stroke-width="2"/>`;
+          paths+=`<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="var(--bg)" stroke-width="2"/>`;
           const mid=ang+da/2;
-          paths+=`<text x="${(cx+R*0.62*Math.cos(mid)).toFixed(1)}" y="${(cy+R*0.62*Math.sin(mid)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0b1220">${v}</text>`;
-          leg+=`<div style="margin-bottom:4px;"><span class="legend-dot" style="background:${colors[i]}"></span><strong>${esc(c4[i])}:</strong> ${v} ${esc(th.unit)}</div>`;
+          paths+=`<text x="${(cx+R*0.62*Math.cos(mid)).toFixed(1)}" y="${(cy+R*0.62*Math.sin(mid)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${v}</text>`;
+          leg+=`<div style="margin-bottom:5px;"><span class="legend-dot" style="background:${colors[i]}"></span><strong>${esc(c4[i])}:</strong> ${v} ${esc(th.unit)}</div>`;
           ang+=da;
         });
-        const visual=`<div style="font-weight:700;font-size:.9rem;margin-bottom:6px;">${esc(th.title)} (totalt ${S} ${esc(th.unit)})</div><div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;"><svg viewBox="0 0 240 200" style="width:210px;max-width:100%;height:auto;">${paths}</svg><div class="small">${leg}</div></div>`;
+        const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:8px;">${esc(th.title)} (totalt ${S} ${esc(th.unit)})</div><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;"><svg viewBox="0 0 240 200" style="width:205px;max-width:100%;height:auto;">${paths}</svg><div class="small">${leg}</div></div>`;
         const idx=randInt(0,3),pct=Math.round(v4[idx]/S*100);
         return{sec:"DTK",prompt:`Ungefär hur stor andel (%) av totalen utgör ${c4[idx]}?`,visual,...uniqueNumericOpts(pct,[pct+5,pct-5,pct+10,Math.max(1,pct-9)],v=>`${v} %`),exp:`${v4[idx]} / ${S} ≈ ${fmtNum(v4[idx]/S*100,1)} % (närmast ${pct} %).`};
       }
 
-      if(chartType===4){ // datatabell
+      if(chartType===4){
         const rows=cats.slice(0,4).map(c=>({c,a:randInt(15,65),b:randInt(15,65)}));
-        const visual=`<div style="font-weight:700;font-size:.9rem;margin-bottom:6px;">${esc(th.title)}</div><div class="table-scroll"><table><thead><tr><th>Kategori</th><th>${esc(th.s1)}</th><th>${esc(th.s2)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.c)}</strong></td><td>${r.a}</td><td>${r.b}</td></tr>`).join("")}</tbody></table></div>`;
+        const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:6px;">${esc(th.title)}</div><div class="table-scroll"><table><thead><tr><th>Kategori</th><th>${esc(th.s1)}</th><th>${esc(th.s2)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.c)}</strong></td><td>${r.a}</td><td>${r.b}</td></tr>`).join("")}</tbody></table></div>`;
         const sumA=rows.reduce((s,r)=>s+r.a,0),sumB=rows.reduce((s,r)=>s+r.b,0);
         if(randInt(0,1)===0){
           const avgA=sumA/rows.length;
@@ -722,18 +1512,17 @@
         return{sec:"DTK",prompt:`Ungefär hur många procent skiljer ${th.s2} (${r.b}) från ${th.s1} (${r.a}) för ${r.c}?`,visual,...uniqueNumericOpts(pct,[pct+10,pct-10,r.b-r.a,-pct],v=>`${v>=0?"+":""}${v} %`),exp:`(${r.b} − ${r.a}) / ${r.a} · 100 ≈ ${pct>=0?"+":""}${pct} %.`};
       }
 
-      // 0 bar eller 1 line
       let b="";
-      for(let g=0;g<=4;g++){const yv=Math.round(maxV/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".16"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${yv}</text>`;}
+      for(let g=0;g<=4;g++){const yv=Math.round(maxV/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${yv}</text>`;}
       if(chartType===0){
         const bw=pW/vals.length;
-        vals.forEach((v,i)=>{const bh=(v/maxV)*pH,x=pL+i*bw+bw*0.18,y=pT+pH-bh;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${th.col}" opacity=".9"/><text x="${(x+bw*0.32).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${v}</text><text x="${(x+bw*0.32).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".85">${esc(cats[i])}</text>`;});
+        vals.forEach((v,i)=>{const bh=(v/maxV)*pH,x=pL+i*bw+bw*0.18,y=pT+pH-bh;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${th.col}" opacity=".92"/><text x="${(x+bw*0.32).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${(x+bw*0.32).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">${esc(cats[i])}</text>`;});
       }else{
         const sx=pW/(vals.length-1),pts=vals.map((v,i)=>`${(pL+i*sx).toFixed(1)},${(pT+pH-(v/maxV)*pH).toFixed(1)}`).join(" ");
-        b+=`<polyline points="${pts}" fill="none" stroke="${th.col}" stroke-width="3"/>`;
-        vals.forEach((v,i)=>{const x=pL+i*sx,y=pT+pH-(v/maxV)*pH;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${th.col}"/><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${v}</text><text x="${x.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".85">${esc(cats[i])}</text>`;});
+        b+=`<polyline points="${pts}" fill="none" stroke="${th.col}" stroke-width="2.5"/>`;
+        vals.forEach((v,i)=>{const x=pL+i*sx,y=pT+pH-(v/maxV)*pH;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${th.col}"/><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${x.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">${esc(cats[i])}</text>`;});
       }
-      const visual=`<div style="font-weight:700;font-size:.9rem;margin-bottom:6px;">${esc(th.title)}</div><svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
+      const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:6px;">${esc(th.title)}</div><svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
       const sum=vals.reduce((a,b)=>a+b,0),qK=randInt(0,3);
       if(qK===0){const avg=sum/vals.length;return{sec:"DTK",prompt:`Vad är medelvärdet av de fem värdena (${esc(th.unit)})?`,visual,...uniqueNumericOpts(avg,[avg+2,avg-2,avg+4,avg-3],v=>fmtNum(v,1)),exp:`Summa ${sum} / 5 = ${fmtNum(avg,1)}.`};}
       if(qK===1){const i1=randInt(0,3),i2=i1+1,pct=Math.round((vals[i2]-vals[i1])/vals[i1]*100);return{sec:"DTK",prompt:`Ungefärlig procentuell förändring från ${cats[i1]} (${vals[i1]}) till ${cats[i2]} (${vals[i2]})?`,visual,...uniqueNumericOpts(pct,[pct+10,pct-10,vals[i2]-vals[i1],-pct],v=>`${v>=0?"+":""}${v} %`),exp:`(${vals[i2]}−${vals[i1]})/${vals[i1]} · 100 ≈ ${pct>=0?"+":""}${pct} %.`};}
@@ -785,27 +1574,37 @@
       return pickFromBag(flat(ELF_PASSAGES),"ELF:",used,o=>({sec:"ELF",passageTitle:o.title,passage:o.text,prompt:o.q.q,...shuffleWithAns(o.q.opts,o.q.ans),exp:o.q.exp}));
     }
 
-    // ======== HEADER & NAV ========
+    // ======== HEADER & NAVIGATION ========
     function updateHeader(){
       const p=prof();
-      $("#topMeta").textContent=`Nivå ${getLevel(p.xp)} · ${p.xp} XP · ${p.streak} dgr streak · ${allWords(p).length} ord`;
+      const theme=state.theme||"light";
+      $("#topMeta").textContent=`Nivå ${getLevel(p.xp)} · ${p.xp} XP · ${p.streak} dgr i rad · ${allWords(p).length} ord`;
       $("#profileSelect").innerHTML=state.profiles.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?"selected":""}>${esc(x.name)}</option>`).join("");
-      document.documentElement.setAttribute("data-theme",state.theme||"dark");
-      $("#themeToggle").textContent=state.theme==="light"?"🌙 Mörkt":"☀️ Ljust";
+      document.documentElement.setAttribute("data-theme",theme);
+      const mt=$("#metaThemeColor");
+      if(mt)mt.setAttribute("content",theme==="dark"?"#141614":"#f6f5f1");
+      $("#themeToggle").innerHTML=theme==="dark"?`${ICON.sun}<span>Ljust</span>`:`${ICON.moon}<span>Mörkt</span>`;
     }
     function renderNav(){
-      $("#tabNav").innerHTML=TABS.map(t=>`<button class="tab-btn ${t.id===currentTab?"active":""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("");
-      $("#tabNav").querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{stopAllTimers();currentTab=b.dataset.tab;renderNav();renderView();}));
+      $("#tabNav").innerHTML=TABS.map(t=>`<button type="button" class="tab-btn ${t.id===currentTab?"active":""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("");
+      $("#tabNav").querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{
+        stopAllTimers();
+        currentTab=b.dataset.tab;
+        renderNav();
+        renderView();
+        window.scrollTo({top:0});
+      }));
     }
     let practiceInterval=null,drillInterval=null,pomoInterval=null;
     function stopAllTimers(){clearInterval(practiceInterval);clearInterval(drillInterval);clearInterval(pomoInterval);practiceInterval=drillInterval=pomoInterval=null;}
     function renderView(){
       const v=$("#view");
       if(currentTab==="dash")renderDash(v);
+      else if(currentTab==="plugg")renderPlugg(v);
       else if(currentTab==="practice")renderPractice(v);
       else if(currentTab==="ord")renderORD(v);
-      else if(currentTab==="log")renderLog(v);
       else if(currentTab==="math")renderMath(v);
+      else if(currentTab==="log")renderLog(v);
       else if(currentTab==="plan")renderPlan(v);
       else renderData(v);
     }
@@ -821,409 +1620,192 @@
       const wc=allWords(p).length;
 
       v.innerHTML=`
-        <div class="notice"><strong>Innehåll laddat just nu:</strong> <strong>${wc} ord</strong> (${EXTERNAL_WORDS.length} från <code>words.js</code>/bas + ${(p.customWords||[]).length} egna/importerade), <strong>${MEK_BANK.length} MEK</strong>, <strong>${LAS_PASSAGES.reduce((s,x)=>s+x.qs.length,0)} LÄS</strong>, <strong>${ELF_PASSAGES.reduce((s,x)=>s+x.qs.length,0)} ELF</strong> + <strong>oändligt</strong> med procedurella frågor i <strong>XYZ (16 mallar), KVA (12 mallar), NOG (12 mallar + ${NOG_BANK.length} fasta) och DTK (5 diagramtyper)</strong>!</div>
-        <div class="grid-4" style="margin-bottom:14px;">
+        <section class="card hero-card">
+          <h1>${totQ>0?"Välkommen tillbaka":"Välkommen till HP-Labbet"}</h1>
+          <p>Här kan du läsa på inför provets åtta delprov, träna ordförråd och öva i din egen takt eller med tidtagning. Allt du gör sparas lokalt i din webbläsare.</p>
+          <div class="row" style="margin-top:18px;">
+            <button class="btn btn-primary" type="button" id="dPlugg">Börja plugga</button>
+            <button class="btn" type="button" id="dMix">Starta snabbpass (10 frågor)</button>
+            <button class="btn btn-ghost" type="button" id="dWeak">${weakest?`Träna svagast del (${weakest.k})`:"Välj delprov"}</button>
+          </div>
+        </section>
+
+        <div class="grid-4" style="margin-bottom:18px;">
           <div class="kpi"><div class="kpi-label">Besvarade frågor</div><div class="kpi-val">${totQ}</div><div class="kpi-sub">Träffsäkerhet: ${totQ?acc+" %":"–"}</div></div>
-          <div class="kpi"><div class="kpi-label">Streak & Nivå</div><div class="kpi-val">${p.streak} dgr</div><div class="kpi-sub">Nivå ${getLevel(p.xp)} · ${p.xp} XP</div></div>
-          <div class="kpi"><div class="kpi-label">ORD att repetera</div><div class="kpi-val">${due}</div><div class="kpi-sub">Av ${wc} gloskort</div></div>
+          <div class="kpi"><div class="kpi-label">Dagar i rad</div><div class="kpi-val">${p.streak} dgr</div><div class="kpi-sub">Nivå ${getLevel(p.xp)} · ${p.xp} XP</div></div>
+          <div class="kpi"><div class="kpi-label">Ord att repetera</div><div class="kpi-val">${due}</div><div class="kpi-sub">Totalt ${wc} ord</div></div>
           <div class="kpi"><div class="kpi-label">Senaste normerade</div><div class="kpi-val">${latestNorm?fmtNum(latestNorm.normScore,2):"–"}</div><div class="kpi-sub">Mål: ${fmtNum(p.targetScore,2)}</div></div>
         </div>
+
         <div class="card">
-          <div class="between" style="margin-bottom:8px;"><h2>Dagens mål (${p.todayCount} / ${p.dailyGoal} frågor)</h2><span class="chip ${goalPct>=100?"chip-ok":"chip-accent"}">${goalPct} %</span></div>
+          <div class="between" style="margin-bottom:10px;">
+            <h2 style="margin:0;">Dagens mål</h2>
+            <span class="chip ${goalPct>=100?"chip-ok":"chip-accent"}">${p.todayCount} / ${p.dailyGoal} frågor · ${goalPct} %</span>
+          </div>
           <div class="progress"><div style="width:${goalPct}%;"></div></div>
-          <div class="row" style="margin-top:12px;">
-            <button class="btn btn-primary" id="dMix">▶ Snabbpass (10 fr)</button>
-            <button class="btn" id="dWeak">${weakest?`🎯 Träna svagast (${weakest.k})`:"🎯 Öva blanda"}</button>
-            <button class="btn" id="dOrd">🧠 ORD / Massimport</button>
-            <button class="btn" id="dMis">🔁 Felsvar (${p.mistakes.length})</button>
+          <div class="row" style="margin-top:14px;">
+            <button class="btn btn-sm" type="button" id="dOrd">Repetera ordförråd</button>
+            <button class="btn btn-sm" type="button" id="dMis">Gå igenom felsvar (${p.mistakes.length})</button>
           </div>
         </div>
+
         <div class="grid-2">
-          <div class="card"><h2>Träffsäkerhet per delprov</h2>${rows.map(r=>`<div class="bar-row"><strong>${r.k}</strong><div class="bar-track"><div class="bar-fill" style="width:${r.pct??0}%;background:${r.pct==null?"var(--border)":(r.pct>=75?"var(--ok)":(r.pct>=50?"var(--warn)":"var(--bad)"))};"></div></div><span class="small muted" style="text-align:right;">${r.pct==null?"–":`${r.pct}% (${r.tot})`}</span></div>`).join("")}</div>
-          <div class="card"><h2>Officiell HP-struktur</h2><div class="table-scroll"><table><thead><tr><th>Del</th><th>/pass</th><th>Rek. tid</th><th>Totalt</th></tr></thead><tbody>${SEC_KEYS.map(k=>`<tr><td><strong>${k}</strong> <span class="small muted">${SECTIONS[k].part}</span></td><td>${SECTIONS[k].perPass}</td><td>${SECTIONS[k].recMin} min (${SECTIONS[k].recSec} s)</td><td>${SECTIONS[k].total}</td></tr>`).join("")}</tbody></table></div><p class="small muted" style="margin:8px 0 0;">Ingen minuspoäng på HP — gissa alltid!</p></div>
+          <div class="card">
+            <h2>Träffsäkerhet per delprov</h2>
+            ${rows.map(r=>`<div class="bar-row"><strong>${r.k}</strong><div class="bar-track"><div class="bar-fill" style="width:${r.pct??0}%;background:${r.pct==null?"var(--border)":(r.pct>=75?"var(--ok)":(r.pct>=50?"var(--warn)":"var(--bad)"))};"></div></div><span class="small muted" style="text-align:right;">${r.pct==null?"–":`${r.pct} % (${r.tot})`}</span></div>`).join("")}
+          </div>
+          <div class="card">
+            <h2>Provets upplägg</h2>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th>Delprov</th><th>Per pass</th><th>Rikttid</th><th>Totalt</th></tr></thead>
+                <tbody>${SEC_KEYS.map(k=>`<tr><td><strong>${k}</strong> <span class="small muted">${SECTIONS[k].part}</span></td><td>${SECTIONS[k].perPass}</td><td>${SECTIONS[k].recMin} min (${SECTIONS[k].recSec} s)</td><td>${SECTIONS[k].total}</td></tr>`).join("")}</tbody>
+              </table>
+            </div>
+            <p class="small muted" style="margin:10px 0 0;">Det ges inga minuspoäng för fel svar — svara alltid på alla uppgifter.</p>
+          </div>
         </div>
-        <div class="card"><h2>Senaste träningspassen</h2>${p.history.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Del</th><th>Resultat</th><th>Tid</th></tr></thead><tbody>${p.history.slice(0,8).map(h=>`<tr><td>${esc(h.ts.slice(0,10))}</td><td>${esc(h.sec)}</td><td>${h.correct}/${h.total} (${Math.round(h.correct/h.total*100)}%)</td><td>${h.secs} s</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">Inga avslutade pass ännu.</p>`}</div>`;
+
+        <div class="card">
+          <h2>Senaste övningspassen</h2>
+          ${p.history.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Del</th><th>Resultat</th><th>Tid</th></tr></thead><tbody>${p.history.slice(0,8).map(h=>`<tr><td>${esc(h.ts.slice(0,10))}</td><td>${esc(h.sec)}</td><td>${h.correct}/${h.total} (${Math.round(h.correct/h.total*100)} %)</td><td>${h.secs} s</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted" style="margin:0;">Dina avslutade pass visas här så snart du har genomfört ett.</p>`}
+        </div>`;
+
+      $("#dPlugg").addEventListener("click",()=>{currentTab="plugg";renderNav();renderView();window.scrollTo({top:0});});
       $("#dMix").addEventListener("click",()=>startPractice("ALL",10,false));
-      $("#dWeak").addEventListener("click",()=>startPractice(weakest?weakest.k:"ALL",10,false));
+      $("#dWeak").addEventListener("click",()=>{if(weakest)startPractice(weakest.k,10,false);else{currentTab="practice";renderNav();renderView();}});
       $("#dOrd").addEventListener("click",()=>{currentTab="ord";renderNav();renderView();});
       $("#dMis").addEventListener("click",startMistakes);
     }
 
-    // ======== 2. ÖVA & PROVPASS (SHUFFLE-BAG) ========
+    // ======== 2. PLUGGA (SEPARATA GUIDEFILER I plugg/) ========
+    let pluggState = { group:"Alla", activeId:null, search:"" };
+
+    function renderGuideBlock(block){
+      if(typeof block==="string")return`<p>${esc(block)}</p>`;
+      if(!block||typeof block!=="object")return"";
+      if(block.type==="subheading")return`<h4>${esc(block.text)}</h4>`;
+      if(block.type==="list"&&Array.isArray(block.items))return`<ul>${block.items.map(it=>`<li>${esc(it)}</li>`).join("")}</ul>`;
+      if(block.type==="steps"&&Array.isArray(block.items))return`<ol>${block.items.map(it=>`<li>${esc(it)}</li>`).join("")}</ol>`;
+      if(block.type==="callout")return`<div class="guide-callout">${block.title?`<strong>${esc(block.title)}</strong>`:""}${esc(block.text)}</div>`;
+      if(block.type==="example")return`<div class="guide-example">${block.title?`<div class="guide-example-title">${esc(block.title)}</div>`:""}<p>${esc(block.text)}</p>${block.note?`<div class="guide-example-note">${esc(block.note)}</div>`:""}</div>`;
+      if(block.type==="formula")return`<div class="guide-formula">${block.title?`<div class="small muted">${esc(block.title)}</div>`:""}<code>${esc(block.text)}</code></div>`;
+      if(block.type==="table"&&Array.isArray(block.headers)&&Array.isArray(block.rows)){
+        return`<div class="table-scroll" style="margin:14px 0;"><table><thead><tr>${block.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${block.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      }
+      return"";
+    }
+
+    function renderPlugg(v){
+      if(!PLUGG_GUIDES.length){
+        v.innerHTML=`
+          <div class="section-head">
+            <h1>Studieguider</h1>
+            <p>Korta genomgångar av provets upplägg, tidsstrategi och samtliga åtta delprov.</p>
+          </div>
+          <div class="card">
+            <h2>Inga studieguider inlagda ännu</h2>
+            <p class="muted" style="margin:0;">När guiderna läggs till i mappen <code>plugg/</code> visas de automatiskt här med innehållsförteckning och direktlänk till övningsfrågor.</p>
+          </div>`;
+        return;
+      }
+
+      if(pluggState.activeId){
+        const idx=PLUGG_GUIDES.findIndex(g=>g.id===pluggState.activeId);
+        const guide=idx>=0?PLUGG_GUIDES[idx]:null;
+        if(guide){
+          const prev=idx>0?PLUGG_GUIDES[idx-1]:null;
+          const next=idx<PLUGG_GUIDES.length-1?PLUGG_GUIDES[idx+1]:null;
+          const secs=Array.isArray(guide.sections)?guide.sections:[];
+          const practiceLabel=guide.practiceSec&&guide.practiceSec!=="ALL"?`Öva på ${guide.practiceSec}`:"Starta blandat övningspass";
+          v.innerHTML=`
+            <div class="article-shell">
+              <div style="margin-bottom:14px;">
+                <button type="button" class="btn btn-sm btn-ghost" id="pluggBack">← Alla guider</button>
+              </div>
+              <article class="article-card">
+                <div class="article-kicker">${esc(guide.group||"Guide")}${guide.code?` · ${esc(guide.code)}`:""}${guide.readMin?` · ca ${guide.readMin} min läsning`:""}</div>
+                <h1 class="article-title">${esc(guide.title)}</h1>
+                ${guide.summary?`<p class="article-lead">${esc(guide.summary)}</p>`:""}
+                ${secs.length>=3?`<div class="article-toc"><div class="article-toc-title">Innehåll</div><ol>${secs.map((s,i)=>`<li><button type="button" data-jump="gsec-${i}">${esc(s.heading)}</button></li>`).join("")}</ol></div>`:""}
+                ${secs.map((s,i)=>`<section class="article-section" id="gsec-${i}"><h2>${esc(s.heading)}</h2>${(Array.isArray(s.body)?s.body:[s.body]).map(renderGuideBlock).join("")}</section>`).join("")}
+                <div class="article-footer">
+                  <span class="small muted">Redo att testa det du läst?</span>
+                  <button type="button" class="btn btn-primary btn-sm" id="pluggPractice">${esc(practiceLabel)}</button>
+                </div>
+              </article>
+              ${prev||next?`<div class="article-pager">
+                <div>${prev?`<button type="button" class="btn" style="width:100%;justify-content:flex-start;" data-open-guide="${esc(prev.id)}">← ${esc(prev.title)}</button>`:""}</div>
+                <div>${next?`<button type="button" class="btn" style="width:100%;justify-content:flex-end;" data-open-guide="${esc(next.id)}">${esc(next.title)} →</button>`:""}</div>
+              </div>`:""}
+            </div>`;
+          $("#pluggBack").addEventListener("click",()=>{pluggState.activeId=null;renderView();window.scrollTo({top:0});});
+          $("#pluggPractice").addEventListener("click",()=>startPractice(guide.practiceSec||"ALL",10,false));
+          v.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{
+            const target=document.getElementById(b.dataset.jump);
+            if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+          }));
+          v.querySelectorAll("[data-open-guide]").forEach(b=>b.addEventListener("click",()=>{
+            pluggState.activeId=b.dataset.openGuide;
+            renderView();
+            window.scrollTo({top:0});
+          }));
+          return;
+        }
+        pluggState.activeId=null;
+      }
+
+      const groups=["Alla",...new Set(PLUGG_GUIDES.map(g=>g.group||"Övrigt"))];
+      const q=pluggState.search.trim().toLowerCase();
+      const filtered=PLUGG_GUIDES.filter(g=>{
+        const okG=pluggState.group==="Alla"||(g.group||"Övrigt")===pluggState.group;
+        if(!okG)return false;
+        if(!q)return true;
+        return [g.title,g.summary,g.code,g.group].some(x=>String(x||"").toLowerCase().includes(q));
+      });
+      const grouped=new Map();
+      filtered.forEach(g=>{const key=g.group||"Övrigt";if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(g);});
+
+      v.innerHTML=`
+        <div class="section-head">
+          <h1>Studieguider</h1>
+          <p>Konkreta genomgångar av provets upplägg, tidsplanering och alla åtta delprov — skrivna för att läsas i lugn och ro innan du övar.</p>
+        </div>
+        <div class="between" style="margin-bottom:22px;gap:12px;">
+          <div class="row">${groups.map(gr=>`<button type="button" class="btn btn-sm ${pluggState.group===gr?"btn-primary":""}" data-pgrp="${esc(gr)}">${esc(gr)}</button>`).join("")}</div>
+          <input type="search" id="pluggSearch" placeholder="Sök guide..." value="${esc(pluggState.search)}" style="max-width:240px;" />
+        </div>
+        ${filtered.length?Array.from(grouped.entries()).map(([gr,items])=>`
+          <section class="guide-group">
+            <h2 class="guide-group-title">${esc(gr)}</h2>
+            <div class="grid-2">
+              ${items.map(g=>`
+                <button type="button" class="guide-card" data-open-guide="${esc(g.id)}">
+                  <div class="guide-card-top">
+                    <span class="chip chip-accent">${esc(g.code||"Guide")}</span>
+                    ${g.readMin?`<span class="small muted">${g.readMin} min</span>`:""}
+                  </div>
+                  <div class="guide-card-title">${esc(g.title)}</div>
+                  ${g.summary?`<p class="guide-card-desc">${esc(g.summary)}</p>`:""}
+                  <div class="guide-card-link">Läs guiden →</div>
+                </button>`).join("")}
+            </div>
+          </section>`).join(""):`<div class="card"><p class="muted" style="margin:0;">Inga guider matchade din filtrering.</p></div>`}`;
+
+      v.querySelectorAll("[data-pgrp]").forEach(b=>b.addEventListener("click",()=>{pluggState.group=b.dataset.pgrp;renderView();}));
+      v.querySelectorAll("[data-open-guide]").forEach(b=>b.addEventListener("click",()=>{pluggState.activeId=b.dataset.openGuide;renderView();window.scrollTo({top:0});}));
+      $("#pluggSearch").addEventListener("input",e=>{pluggState.search=e.target.value;const pos=e.target.selectionStart;renderView();const inp=$("#pluggSearch");if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(err){}}});
+    }
+
+    // ======== 3. ÖVA & PROVPASS ========
     let sess=null;
     const formatClock=sec=>{const s=Math.max(0,Math.floor(sec));return`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;};
     function startPractice(sec,count,timed,ordDir="w2m"){
       const p=prof(),used=new Set(),qs=[];
       for(let i=0;i<count;i++)qs.push(generateQuestion(sec,p,used,ordDir));
       sess={mode:sec,qs,idx:0,answered:false,chosen:null,eliminated:new Set(),correct:0,secsLeft:timed?(sec==="ALL"?count*82:count*SECTIONS[sec].recSec):null,elapsed:0,qStart:Date.now(),paused:false,scratchOpen:false,finished:false,isMistakes:false,ordDir};
-      currentTab="practice";renderNav();renderView();startPracticeTimer();
+      currentTab="practice";renderNav();renderView();startPracticeTimer();window.scrollTo({top:0});
     }
     function startMistakes(){
-      const p=prof();if(!p.mistakes.length){toast("Inga sparade felsvar ännu!");return;}
-      sess={mode:"FELSVAR",qs:p.mistakes.slice(0,15).map(m=>({...m})),idx:0,answered:false,chosen:null,eliminated:new Set(),correct:0,secsLeft:null,elapsed:0,qStart:Date.now(),paused:false,scratchOpen:false,finished:false,isMistakes:true};
-      currentTab="practice";renderNav();renderView();startPracticeTimer();
-    }
-    function startPracticeTimer(){
-      clearInterval(practiceInterval);
-      practiceInterval=setInterval(()=>{if(!sess||sess.paused||sess.finished)return;sess.elapsed+=1;if(sess.secsLeft!==null){sess.secsLeft-=1;if(sess.secsLeft<=0){sess.secsLeft=0;finishSession();return;}}const t=$("#pTimer");if(t)t.textContent=formatClock(sess.secsLeft!==null?sess.secsLeft:sess.elapsed);},1000);
-    }
-    function finishSession(){
-      clearInterval(practiceInterval);sess.finished=true;const p=prof();
-      p.history.unshift({ts:new Date().toISOString(),sec:sess.mode,correct:sess.correct,total:sess.qs.length,secs:sess.elapsed});
-      if(p.history.length>40)p.history.length=40;saveState();renderView();
-    }
-    function renderPractice(v){
-      const p=prof();
-      if(!sess){
-        v.innerHTML=`
-          <div class="card">
-            <h2>Starta ett övningspass</h2>
-            <p class="muted">Passen använder en <strong>shuffle-bag</strong> så ingen fråga upprepas i samma pass förrän hela banken tagit slut. Tangenter: <code>1–5</code>/<code>A–E</code> svarar, <code>Enter</code> nästa, <code>K</code> kladdtavla.</p>
-            <div class="grid-4" style="margin-top:12px;">
-              <div><label>Delprov</label><select id="pSec"><option value="ALL">Alla delprov (blandat)</option>${SEC_KEYS.map(k=>`<option value="${k}">${k} – ${SECTIONS[k].name}</option>`).join("")}</select></div>
-              <div><label>Antal frågor</label><select id="pLen"><option value="5">5 frågor</option><option value="10" selected>10 frågor</option><option value="20">20 frågor</option><option value="40">40 frågor (hel passlängd)</option></select></div>
-              <div><label>Tidtagning</label><select id="pTimed"><option value="0">Fri tid</option><option value="1">Riktigt HP-tempo</option></select></div>
-              <div><label>ORD-riktning</label><select id="pOrdDir"><option value="w2m">Ord → Betydelse</option><option value="m2w">Betydelse → Ord</option><option value="mix">Blandat</option></select></div>
-            </div>
-            <div class="row" style="margin-top:14px;">
-              <button class="btn btn-primary" id="btnStart">▶ Starta pass</button>
-              <button class="btn" id="btnMis">🔁 Träna felsvar (${p.mistakes.length})</button>
-              ${p.mistakes.length?`<button class="btn btn-sm" id="btnClrMis">Rensa felsvar</button>`:""}
-            </div>
-          </div>
-          <div class="card"><h3>Snabbstart per delprov</h3><div class="row">${SEC_KEYS.map(k=>`<button class="btn btn-sm" data-q="${k}">${k} (10 fr)</button>`).join("")}<button class="btn btn-sm" data-q="ORD30">ORD-maraton (30 fr)</button><button class="btn btn-sm" data-q="NOG20">NOG-pass (20 fr)</button></div></div>`;
-        $("#btnStart").addEventListener("click",()=>startPractice($("#pSec").value,Number($("#pLen").value),$("#pTimed").value==="1",$("#pOrdDir").value));
-        $("#btnMis").addEventListener("click",startMistakes);
-        const c=$("#btnClrMis");if(c)c.addEventListener("click",()=>{p.mistakes=[];saveState();renderView();toast("Felsvar rensade.");});
-        v.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
-          const q=b.dataset.q;if(q==="ORD30")startPractice("ORD",30,false,$("#pOrdDir").value);else if(q==="NOG20")startPractice("NOG",20,false);else startPractice(q,10,false,$("#pOrdDir").value);
-        }));
-        return;
-      }
-      if(sess.finished){
-        const pct=Math.round(sess.correct/Math.max(1,sess.qs.length)*100);
-        v.innerHTML=`<div class="card" style="text-align:center;padding:28px 18px;"><h2>Pass klart! (${esc(sess.mode)})</h2><div class="timer-big" style="margin:8px 0;color:${pct>=70?"var(--ok)":(pct>=45?"var(--warn)":"var(--bad)")};">${sess.correct} / ${sess.qs.length}</div><p class="muted">${pct} % rätt · Tid: ${formatClock(sess.elapsed)} · Snitt: ${Math.round(sess.elapsed/Math.max(1,sess.qs.length))} s/fråga</p><div class="row" style="justify-content:center;margin-top:16px;"><button class="btn btn-primary" id="bAg">Ett till pass</button><button class="btn" id="bBk">Byt delprov</button><button class="btn" id="bDs">Översikt</button></div></div>`;
-        $("#bAg").addEventListener("click",()=>sess.mode==="FELSVAR"?startMistakes():startPractice(sess.mode,sess.qs.length,sess.secsLeft!==null,sess.ordDir||"w2m"));
-        $("#bBk").addEventListener("click",()=>{sess=null;renderView();});
-        $("#bDs").addEventListener("click",()=>{sess=null;currentTab="dash";renderNav();renderView();});
-        return;
-      }
-      const q=sess.qs[sess.idx];
-      let extra="";
-      if(q.passage)extra+=`<div class="q-passage"><strong>${esc(q.passageTitle||"")}</strong><br/>${esc(q.passage)}</div>`;
-      if(q.visual)extra+=`<div class="q-visual">${q.visual}</div>`;
-      if(q.kva)extra+=`<div class="kva-box"><div class="kva-col"><div class="lbl">Kvantitet I</div><div class="val">${esc(q.kva[0])}</div></div><div class="kva-col"><div class="lbl">Kvantitet II</div><div class="val">${esc(q.kva[1])}</div></div></div>`;
-      if(q.nog)extra+=`<div class="q-visual"><div><strong>(1)</strong> ${esc(q.nog[0])}</div><div style="margin-top:6px;"><strong>(2)</strong> ${esc(q.nog[1])}</div></div><p class="small muted" style="margin:4px 0 0;">Tillräcklig information erhålls:</p>`;
-      const optsHtml=q.opts.map((o,i)=>{
-        let cls="opt-btn";if(sess.answered){if(i===q.ans)cls+=" correct";else if(i===sess.chosen)cls+=" wrong";}else if(sess.eliminated.has(i))cls+=" eliminated";
-        return`<div class="opt-row"><button class="${cls}" data-opt="${i}" ${sess.answered?"disabled":""}><span class="opt-key">${KEYS[i]}</span><span>${esc(o)}</span></button>${sess.answered?"":`<button class="elim-btn" data-elim="${i}" title="Uteslut">✕</button>`}</div>`;
-      }).join("");
-      v.innerHTML=`
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;">
-            <div class="row"><span class="chip chip-accent">${esc(q.sec)}</span><span class="small muted">Fråga ${sess.idx+1} / ${sess.qs.length}</span><span class="small muted">· Mål: ~${SECTIONS[q.sec]?SECTIONS[q.sec].recSec:60} s</span></div>
-            <div class="row"><strong id="pTimer" style="font-variant-numeric:tabular-nums;">${formatClock(sess.secsLeft!==null?sess.secsLeft:sess.elapsed)}</strong><button class="btn btn-sm" id="bPa">${sess.paused?"▶":"⏸"}</button><button class="btn btn-sm" id="bSc">✏️ Kladd</button><button class="btn btn-sm" id="bQu">Avsluta</button></div>
-          </div>
-          <div class="progress" style="margin-bottom:14px;"><div style="width:${Math.round(sess.idx/sess.qs.length*100)}%;"></div></div>
-          <h2 style="font-size:1.08rem;margin-bottom:6px;">${esc(q.prompt)}</h2>${extra}<div class="opt-list">${optsHtml}</div>
-          ${sess.answered?`<div class="exp-box"><strong>${sess.chosen===q.ans?"✅ Rätt!":`❌ Fel — rätt svar är ${KEYS[q.ans]}.`}</strong><div style="margin-top:4px;">${esc(q.exp)}</div></div><div class="between" style="margin-top:12px;"><button class="btn btn-sm" id="bSvM">🔖 Spara felsvar</button><button class="btn btn-primary" id="bNx">${sess.idx+1>=sess.qs.length?"Visa resultat":"Nästa →"}</button></div>`:""}
-          <div class="scratch-wrap ${sess.scratchOpen?"":"hidden"}"><div class="scratch-bar"><span class="small muted"><strong>Kladdtavla</strong> (mus/finger)</span><div class="row"><button class="btn btn-sm" data-ink="#0f172a">Svart</button><button class="btn btn-sm" data-ink="#0284c7">Blå</button><button class="btn btn-sm" data-ink="#dc2626">Röd</button><button class="btn btn-sm" id="bClrC">Rensa</button></div></div><canvas id="scratchCanvas"></canvas></div>
-        </div>`;
-      v.querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>answerQ(Number(b.dataset.opt))));
-      v.querySelectorAll("[data-elim]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.elim);sess.eliminated.has(i)?sess.eliminated.delete(i):sess.eliminated.add(i);renderView();}));
-      $("#bPa").addEventListener("click",()=>{sess.paused=!sess.paused;renderView();});
-      $("#bSc").addEventListener("click",()=>{sess.scratchOpen=!sess.scratchOpen;renderView();});
-      $("#bQu").addEventListener("click",()=>{stopAllTimers();sess=null;renderView();});
-      if(sess.answered){
-        $("#bNx").addEventListener("click",nextQ);
-        $("#bSvM").addEventListener("click",()=>{const pp=prof();if(!pp.mistakes.some(m=>m.prompt===q.prompt)){pp.mistakes.unshift({...q,id:uid(),ts:Date.now()});if(pp.mistakes.length>80)pp.mistakes.length=80;saveState();}toast("Sparad!");});
-      }
-      if(sess.scratchOpen)initScratch();
-    }
-    function answerQ(i){
-      if(!sess||sess.answered||sess.finished)return;const q=sess.qs[sess.idx];sess.answered=true;sess.chosen=i;const p=prof(),s=p.stats[q.sec]||(p.stats[q.sec]={c:0,w:0,t:0});
-      s.t+=Math.max(1,Math.round((Date.now()-sess.qStart)/1000));
-      if(i===q.ans){s.c+=1;sess.correct+=1;if(sess.isMistakes)p.mistakes=p.mistakes.filter(m=>m.prompt!==q.prompt);recordStudyActivity(p,15,1);}
-      else{s.w+=1;if(!p.mistakes.some(m=>m.prompt===q.prompt)){p.mistakes.unshift({...q,id:uid(),ts:Date.now()});if(p.mistakes.length>80)p.mistakes.length=80;}recordStudyActivity(p,4,1);}
-      renderView();
-    }
-    function nextQ(){if(!sess)return;if(sess.idx+1>=sess.qs.length){finishSession();return;}sess.idx+=1;sess.answered=false;sess.chosen=null;sess.eliminated=new Set();sess.qStart=Date.now();renderView();}
-    function initScratch(){
-      const cv=$("#scratchCanvas");if(!cv)return;const r=cv.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
-      cv.width=Math.max(300,Math.floor(r.width*dpr));cv.height=Math.floor(220*dpr);const ctx=cv.getContext("2d");
-      ctx.scale(dpr,dpr);ctx.lineCap=ctx.lineJoin="round";ctx.lineWidth=2.4;let ink="#0f172a",draw=false,lx=0,ly=0;
-      const gp=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top};};
-      cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);draw=true;const p=gp(e);lx=p.x;ly=p.y;});
-      cv.addEventListener("pointermove",e=>{if(!draw)return;const p=gp(e);ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;});
-      cv.addEventListener("pointerup",()=>draw=false);cv.addEventListener("pointercancel",()=>draw=false);
-      document.querySelectorAll("[data-ink]").forEach(b=>b.addEventListener("click",()=>ink=b.dataset.ink));
-      const cl=$("#bClrC");if(cl)cl.addEventListener("click",()=>ctx.clearRect(0,0,r.width,220));
-    }
-
-    // ======== 3. ORD (SM-2 + SÖKBAR ORDLISTA + MASSIMPORT) ========
-    let ordState={sub:"cards",filter:"due",revealed:false,currentWord:null,search:"",page:0};
-    function parseBulkWords(raw){
-      const out=[],txt=String(raw||"").trim();if(!txt)return out;
-      if(txt.startsWith("[")){
-        try{const arr=JSON.parse(txt);if(Array.isArray(arr)){arr.forEach(r=>{if(Array.isArray(r)&&r[0]&&r[1])out.push({w:String(r[0]).trim(),m:String(r[1]).trim(),ex:r[2]?String(r[2]).trim():""});else if(r&&r.w&&r.m)out.push({w:String(r.w).trim(),m:String(r.m).trim(),ex:r.ex?String(r.ex).trim():""});});return out;}}catch(e){}
-      }
-      txt.split(/\r?\n/).forEach(line=>{
-        const l=line.trim();if(!l||l.startsWith("//")||l.startsWith("#"))return;
-        const m=l.match(/^\["([^"]+)"\s*,\s*"([^"]+)"(?:\s*,\s*"([^"]*)")?\]/);
-        if(m){out.push({w:m[1].trim(),m:m[2].trim(),ex:m[3]||""});return;}
-        const parts=l.split(/\t|;|\s=\s|:\s+/);
-        if(parts.length>=2&&parts[0].trim()&&parts[1].trim())out.push({w:parts[0].trim(),m:parts[1].trim(),ex:parts[2]?parts[2].trim():""});
-      });
-      return out;
-    }
-    function renderORD(v){
-      const p=prof(),words=allWords(p),now=Date.now();
-      const dueList=words.filter(w=>!p.sm2[w.w]||p.sm2[w.w].due<=now);
-      const mastered=words.filter(w=>p.sm2[w.w]&&p.sm2[w.w].interval>=14);
-      const list=ordState.filter==="due"?dueList:ordState.filter==="mastered"?mastered:ordState.filter==="new"?words.filter(w=>!p.sm2[w.w]):words;
-      if(!ordState.currentWord||!list.some(w=>w.w===ordState.currentWord.w)){ordState.currentWord=list[0]||null;ordState.revealed=false;}
-      const cw=ordState.currentWord,meta=cw?p.sm2[cw.w]:null;
-
-      let bodyHtml="";
-      if(ordState.sub==="cards"){
-        bodyHtml=`
-          <div class="row" style="margin-bottom:12px;">
-            <button class="btn btn-sm ${ordState.filter==="due"?"btn-primary":""}" data-of="due">Att repetera (${dueList.length})</button>
-            <button class="btn btn-sm ${ordState.filter==="new"?"btn-primary":""}" data-of="new">Nya</button>
-            <button class="btn btn-sm ${ordState.filter==="mastered"?"btn-primary":""}" data-of="mastered">Behärskade (${mastered.length})</button>
-            <button class="btn btn-sm ${ordState.filter==="all"?"btn-primary":""}" data-of="all">Alla (${words.length})</button>
-          </div>
-          ${!cw?`<div class="flashcard" style="cursor:default;"><div class="flash-word" style="font-size:1.3rem;">🎉 Inga kort kvar i detta filter!</div></div>`:`
-            <div class="flashcard" id="flashCard" tabindex="0">
-              <div class="small muted">${meta?`Intervall: ${meta.interval} dgr · Rep: ${meta.rep}`:"Nytt kort"} ${cw.custom?"· Eget/importerat":""}</div>
-              <div class="flash-word" style="margin-top:8px;">${esc(cw.w)}</div>
-              ${ordState.revealed?`<div class="flash-mean">${esc(cw.m)}</div>${cw.ex?`<div class="flash-ex">"${esc(cw.ex)}"</div>`:""}`:`<div class="muted" style="margin-top:14px;">Klicka eller tryck Mellanslag för svaret</div>`}
-            </div>
-            <div class="row" style="justify-content:center;margin-top:12px;">${!ordState.revealed?`<button class="btn btn-primary" id="btnRev">Visa betydelse</button>`:`<button class="btn btn-bad" data-q="0">Igen</button><button class="btn btn-warn" data-q="1">Svårt</button><button class="btn btn-ok" data-q="2">Bra</button><button class="btn btn-primary" data-q="3">Lätt</button>`}</div>`}`;
-      }else if(ordState.sub==="dict"){
-        bodyHtml=`
-          <div class="row" style="margin-bottom:10px;">
-            <input type="search" id="dictSearch" placeholder="Sök bland alla ${words.length} ord eller förklaringar..." value="${esc(ordState.search)}" style="flex:1;min-width:200px;"/>
-            <span class="small muted" id="dictMeta"></span>
-          </div>
-          <div class="table-scroll"><table><thead><tr><th>Ord</th><th>Betydelse</th><th>Status</th></tr></thead><tbody id="dictBody"></tbody></table></div>
-          <div class="between" style="margin-top:10px;"><button class="btn btn-sm" id="dictPrev">← Föregående</button><span class="small muted" id="dictPage"></span><button class="btn btn-sm" id="dictNext">Nästa →</button></div>`;
-      }else{
-        bodyHtml=`
-          <h3>Lägg till ett ord</h3>
-          <div class="grid-3" style="margin-bottom:10px;">
-            <div><label>Ord</label><input type="text" id="nW" placeholder="t.ex. koncis"/></div>
-            <div><label>Betydelse</label><input type="text" id="nM" placeholder="kortfattad och kärnfull"/></div>
-            <div><label>Exempel (valfri)</label><input type="text" id="nE" placeholder="En koncis text..."/></div>
-          </div>
-          <button class="btn btn-primary btn-sm" id="btnOneW" style="margin-bottom:16px;">Spara ord</button>
-          <h3>Massimport (lägg in 100-tals eller 1 000-tals ord direkt!)</h3>
-          <p class="small muted">Stödjer radformaten <code>ord;betydelse</code>, <code>ord;betydelse;exempel</code>, tab-separerat (Excel), <code>["ord","betydelse"]</code> eller hel JSON-lista. Dubbletter hoppas över automatiskt.</p>
-          <textarea id="bulkTxt" placeholder="abrupt;plötslig, tvär&#10;salient;framträdande, påfallande"></textarea>
-          <div class="row" style="margin-top:10px;">
-            <button class="btn btn-primary" id="btnBulk">➕ Importera klistrad text</button>
-            <label class="btn" style="margin:0;color:var(--text);">📁 Ladda upp .txt/.csv/.json<input type="file" id="bulkFile" accept=".txt,.csv,.tsv,.json" class="hidden"/></label>
-            ${(p.customWords||[]).length?`<button class="btn btn-sm btn-bad" id="btnClrCustom">Rensa egna (${p.customWords.length})</button>`:""}
-          </div>`;
-      }
-
-      v.innerHTML=`
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div class="kpi"><div class="kpi-label">Att repetera nu</div><div class="kpi-val">${dueList.length}</div></div>
-          <div class="kpi"><div class="kpi-label">Behärskade (≥14 dgr)</div><div class="kpi-val">${mastered.length}</div></div>
-          <div class="kpi"><div class="kpi-label">Totalt laddade ord</div><div class="kpi-val">${words.length}</div><div class="kpi-sub">${EXTERNAL_WORDS.length} fil + ${(p.customWords||[]).length} egna</div></div>
-        </div>
-        <div class="card">
-          <div class="row" style="margin-bottom:12px;">
-            <button class="btn btn-sm ${ordState.sub==="cards"?"btn-primary":""}" data-osub="cards">Gloskort (SM-2)</button>
-            <button class="btn btn-sm ${ordState.sub==="dict"?"btn-primary":""}" data-osub="dict">Sökbar ordlista (${words.length})</button>
-            <button class="btn btn-sm ${ordState.sub==="import"?"btn-primary":""}" data-osub="import">Lägg till / Massimport</button>
-          </div>
-          ${bodyHtml}
-        </div>`;
-
-      v.querySelectorAll("[data-osub]").forEach(b=>b.addEventListener("click",()=>{ordState.sub=b.dataset.osub;renderView();}));
-      if(ordState.sub==="cards"){
-        v.querySelectorAll("[data-of]").forEach(b=>b.addEventListener("click",()=>{ordState.filter=b.dataset.of;ordState.currentWord=null;ordState.revealed=false;renderView();}));
-        const fc=$("#flashCard");if(fc)fc.addEventListener("click",()=>{ordState.revealed=!ordState.revealed;renderView();});
-        const rv=$("#btnRev");if(rv)rv.addEventListener("click",()=>{ordState.revealed=true;renderView();});
-        v.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
-          const q=Number(b.dataset.q);p.sm2[cw.w]=sm2Next(p.sm2[cw.w],q);recordStudyActivity(p,q===0?2:8,1);ordState.revealed=false;
-          const up=allWords(p),nx=ordState.filter==="due"?up.filter(x=>!p.sm2[x.w]||p.sm2[x.w].due<=Date.now()):list.filter(x=>x.w!==cw.w);
-          ordState.currentWord=nx[0]||null;renderView();
-        }));
-      }else if(ordState.sub==="dict"){
-        const paint=()=>{
-          const q=ordState.search.trim().toLowerCase();
-          const filtered=q?words.filter(x=>x.w.toLowerCase().includes(q)||x.m.toLowerCase().includes(q)):words;
-          const per=50,maxP=Math.max(0,Math.ceil(filtered.length/per)-1);
-          ordState.page=Math.min(ordState.page,maxP);
-          const slice=filtered.slice(ordState.page*per,(ordState.page+1)*per);
-          $("#dictMeta").textContent=`${filtered.length} träffar`;
-          $("#dictPage").textContent=`Sida ${ordState.page+1} / ${maxP+1}`;
-          $("#dictBody").innerHTML=slice.map(x=>{const m=p.sm2[x.w];return`<tr><td><strong>${esc(x.w)}</strong>${x.custom?` <span class="chip small">Eget</span>`:""}</td><td>${esc(x.m)}</td><td class="small muted">${m?`${m.interval} dgr`:"Ny"}</td></tr>`;}).join("")||`<tr><td colspan="3" class="muted">Inga ord matchade sökningen.</td></tr>`;
-        };
-        paint();
-        $("#dictSearch").addEventListener("input",e=>{ordState.search=e.target.value;ordState.page=0;paint();});
-        $("#dictPrev").addEventListener("click",()=>{if(ordState.page>0){ordState.page-=1;paint();}});
-        $("#dictNext").addEventListener("click",()=>{ordState.page+=1;paint();});
-      }else{
-        const addBulk=items=>{
-          const have=new Set(allWords(p).map(x=>x.w.toLowerCase()));let added=0,skip=0;
-          items.forEach(it=>{const k=it.w.toLowerCase();if(!k||have.has(k)){skip++;return;}have.add(k);p.customWords.push(it);added++;});
-          saveState();updateHeader();toast(`Importerade ${added} nya ord (${skip} dubbletter hoppades över).`);renderView();
-        };
-        $("#btnOneW").addEventListener("click",()=>{const w=$("#nW").value.trim(),m=$("#nM").value.trim(),ex=$("#nE").value.trim();if(!w||!m){toast("Fyll i ord och betydelse.");return;}addBulk([{w,m,ex}]);});
-        $("#btnBulk").addEventListener("click",()=>{const parsed=parseBulkWords($("#bulkTxt").value);if(!parsed.length){toast("Hittade inga giltiga ordpar.");return;}addBulk(parsed);});
-        $("#bulkFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const parsed=parseBulkWords(String(r.result));if(!parsed.length){toast("Kunde inte tolka filen.");return;}addBulk(parsed);};r.readAsText(f);});
-        const cc=$("#btnClrCustom");if(cc)cc.addEventListener("click",()=>{if(!confirm("Rensa alla egna/importerade ord i den här profilen?"))return;p.customWords=[];saveState();updateHeader();renderView();});
-      }
-    }
-
-    // ======== 4. RÄTTNINGSARK & POÄNGLOGG ========
-    function renderLog(v){
-      const p=prof(),sorted=[...p.scoreLog].sort((a,b)=>a.date.localeCompare(b.date));
-      const normRows=sorted.filter(x=>x.normScore!==""&&x.normScore!=null),norms=normRows.map(x=>Number(x.normScore));
-      const best=norms.length?Math.max(...norms):null,avg=norms.length?norms.reduce((a,b)=>a+b,0)/norms.length:null;
-      let chart=`<p class="muted">Logga minst ett prov med normerad poäng (0,00–2,00) för att se utvecklingskurvan.</p>`;
-      if(normRows.length){
-        const W=560,H=180,pL=42,pR=16,pT=18,pB=30,pW=W-pL-pR,pH=H-pT-pB;let body="";
-        [0,0.5,1,1.5,2].forEach(val=>{const y=pT+pH-(val/2)*pH;body+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".15"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmtNum(val,1)}</text>`;});
-        const yT=pT+pH-(p.targetScore/2)*pH;body+=`<line x1="${pL}" y1="${yT}" x2="${W-pR}" y2="${yT}" stroke="#f59e0b" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-pR-2}" y="${Math.max(12,yT-4)}" text-anchor="end" font-size="10" fill="#f59e0b">Mål ${fmtNum(p.targetScore,2)}</text>`;
-        const pts=normRows.map((r,i)=>({x:normRows.length===1?pL+pW/2:pL+i/(normRows.length-1)*pW,y:pT+pH-(Math.max(0,Math.min(2,Number(r.normScore)))/2)*pH,r}));
-        if(pts.length>1)body+=`<polyline points="${pts.map(c=>`${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ")}" fill="none" stroke="#38bdf8" stroke-width="2.5"/>`;
-        pts.forEach(c=>{body+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="#38bdf8"/><text x="${c.x.toFixed(1)}" y="${(c.y-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${fmtNum(c.r.normScore,2)}</text><text x="${c.x.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${esc(c.r.date.slice(5))}</text>`;});
-        chart=`<svg class="svg-chart" viewBox="0 0 ${W} ${H}">${body}</svg>`;
-      }
-      v.innerHTML=`
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div class="kpi"><div class="kpi-label">Bästa normerade</div><div class="kpi-val">${best!=null?fmtNum(best,2):"–"}</div></div>
-          <div class="kpi"><div class="kpi-label">Snitt (normerat)</div><div class="kpi-val">${avg!=null?fmtNum(avg,2):"–"}</div></div>
-          <div class="kpi"><div class="kpi-label">Kvar till mål (${fmtNum(p.targetScore,2)})</div><div class="kpi-val">${best!=null?fmtNum(Math.max(0,p.targetScore-best),2):"–"}</div></div>
-        </div>
-        <div class="card"><h2>Utvecklingskurva</h2>${chart}<p class="small muted" style="margin:6px 0 0;">Officiell normeringstabell ändras varje prov — hämta din normerade poäng på studera.nu (UHR).</p></div>
-        <div class="card">
-          <h2>Logga prov / gammalt HP</h2>
-          <div class="grid-4" style="margin-bottom:10px;">
-            <div><label>Datum</label><input type="date" id="lDate" value="${todayStr()}"/></div>
-            <div><label>Namn (t.ex. VT 2025)</label><input type="text" id="lLabel" placeholder="Eget provpass"/></div>
-            <div><label>Normerad (0,00–2,00)</label><input type="number" id="lNorm" min="0" max="2" step="0.05" placeholder="t.ex. 1.35"/></div>
-            <div><label>Kommentar</label><input type="text" id="lNote" placeholder="Tidbrist på DTK"/></div>
-          </div>
-          <div class="grid-4">
-            <div><label>XYZ (0–24)</label><input type="number" id="lXYZ" min="0" max="24" value="0"/></div>
-            <div><label>KVA (0–20)</label><input type="number" id="lKVA" min="0" max="20" value="0"/></div>
-            <div><label>NOG (0–12)</label><input type="number" id="lNOG" min="0" max="12" value="0"/></div>
-            <div><label>DTK (0–24)</label><input type="number" id="lDTK" min="0" max="24" value="0"/></div>
-            <div><label>ORD (0–20)</label><input type="number" id="lORD" min="0" max="20" value="0"/></div>
-            <div><label>LÄS (0–20)</label><input type="number" id="lLAS" min="0" max="20" value="0"/></div>
-            <div><label>MEK (0–20)</label><input type="number" id="lMEK" min="0" max="20" value="0"/></div>
-            <div><label>ELF (0–20)</label><input type="number" id="lELF" min="0" max="20" value="0"/></div>
-          </div>
-          <button class="btn btn-primary" id="btnAddLog" style="margin-top:12px;">💾 Spara resultat</button>
-        </div>
-        <div class="card">
-          <div class="between" style="margin-bottom:8px;"><h2>Sparade prov (${p.scoreLog.length})</h2>${p.scoreLog.length?`<button class="btn btn-sm" id="btnCsv">⬇ Exportera CSV</button>`:""}</div>
-          ${p.scoreLog.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Namn</th><th>Kvant</th><th>Verbal</th><th>Totalt</th><th>Norm</th><th></th></tr></thead><tbody>${[...p.scoreLog].reverse().map(r=>{const kv=r.xyz+r.kva+r.nog+r.dtk,vb=r.ord+r.las+r.mek+r.elf;return`<tr><td>${esc(r.date)}</td><td><strong>${esc(r.label)}</strong>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}</td><td>${kv}/80</td><td>${vb}/80</td><td><strong>${kv+vb}/160</strong></td><td>${r.normScore!==""&&r.normScore!=null?fmtNum(r.normScore,2):"–"}</td><td><button class="btn btn-sm" data-dl="${esc(r.id)}">🗑</button></td></tr>`;}).join("")}</tbody></table></div>`:`<p class="muted">Inga sparade prov ännu.</p>`}
-        </div>`;
-      $("#btnAddLog").addEventListener("click",()=>{
-        const n=id=>Math.max(0,Number($(id).value)||0),nr=$("#lNorm").value.trim();
-        p.scoreLog.push({id:uid(),date:$("#lDate").value||todayStr(),label:$("#lLabel").value.trim()||"HP-pass",note:$("#lNote").value.trim(),normScore:nr===""?"":Math.min(2,Math.max(0,Number(nr))),xyz:Math.min(24,n("#lXYZ")),kva:Math.min(20,n("#lKVA")),nog:Math.min(12,n("#lNOG")),dtk:Math.min(24,n("#lDTK")),ord:Math.min(20,n("#lORD")),las:Math.min(20,n("#lLAS")),mek:Math.min(20,n("#lMEK")),elf:Math.min(20,n("#lELF"))});
-        saveState();toast("Sparat!");renderView();
-      });
-      v.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>{p.scoreLog=p.scoreLog.filter(x=>x.id!==b.dataset.dl);saveState();renderView();}));
-      const cb=$("#btnCsv");if(cb)cb.addEventListener("click",()=>{
-        const h="Datum,Namn,XYZ,KVA,NOG,DTK,ORD,LAS,MEK,ELF,Totalt,Normerad,Kommentar\n";
-        const b=p.scoreLog.map(r=>[r.date,`"${String(r.label).replace(/"/g,'""')}"`,r.xyz,r.kva,r.nog,r.dtk,r.ord,r.las,r.mek,r.elf,r.xyz+r.kva+r.nog+r.dtk+r.ord+r.las+r.mek+r.elf,r.normScore,`"${String(r.note||"").replace(/"/g,'""')}"`].join(",")).join("\n");
-        downloadFile("hp-labbet-resultat.csv",h+b,"text/csv;charset=utf-8");
-      });
-    }
-
-    // ======== 5. HUVUDRÄKNING & FORMLER ========
-    let drill={active:false,left:60,score:0,q:null,catFilter:"Alla"};
-    function makeDrillQ(){
-      const t=randInt(0,6);
-      if(t===0){const a=randInt(12,29),b=randInt(3,9);return{text:`${a} × ${b} = ?`,ans:a*b};}
-      if(t===1){const p=pick([5,10,15,20,25,30,50]),n=pick([40,60,80,120,160,200,240,320,400]);return{text:`${p} % av ${n} = ?`,ans:p*n/100};}
-      if(t===2){const a=randInt(6,22);return{text:`${a}² = ?`,ans:a*a};}
-      if(t===3){const a=randInt(4,16);return{text:`√${a*a} = ?`,ans:a};}
-      if(t===4){const a=randInt(48,195),b=randInt(19,68);return{text:`${a} + ${b} = ?`,ans:a+b};}
-      if(t===5){const a=randInt(6,15),b=randInt(3,12);return{text:`${a*b} / ${b} = ?`,ans:a};}
-      const a=randInt(90,260),b=randInt(18,75);return{text:`${a} − ${b} = ?`,ans:a-b};
-    }
-    function renderMath(v){
-      const p=prof(),cats=["Alla",...new Set(FORMULAS.map(f=>f.cat))],shown=drill.catFilter==="Alla"?FORMULAS:FORMULAS.filter(f=>f.cat===drill.catFilter);
-      v.innerHTML=`
-        <div class="card">
-          <div class="between" style="margin-bottom:10px;"><div><h2>60-sekunders huvudräkningssprint</h2><div class="small muted">7 oändliga uppgiftstyper · Rekord: <strong>${p.drillBest||0} rätt</strong></div></div>${drill.active?`<div class="timer-big" style="font-size:1.8rem;" id="dTime">${drill.left} s</div>`:""}</div>
-          ${!drill.active?`<button class="btn btn-primary" id="bStD">▶ Starta sprint (60 s)</button>`:`<div class="q-visual" style="text-align:center;"><div class="small muted">Poäng: <strong>${drill.score}</strong></div><div style="font-size:2rem;font-weight:800;margin:8px 0;">${esc(drill.q.text)}</div><div class="row" style="justify-content:center;"><input type="number" id="dIn" style="max-width:160px;text-align:center;font-size:1.2rem;font-weight:700;" autofocus/><button class="btn btn-primary" id="dSub">Svara</button><button class="btn btn-sm" id="dStop">Avbryt</button></div></div>`}
-        </div>
-        <div class="card"><div class="between" style="margin-bottom:10px;"><h2>HP-formelblad</h2><div class="row">${cats.map(c=>`<button class="btn btn-sm ${drill.catFilter===c?"btn-primary":""}" data-fc="${esc(c)}">${esc(c)}</button>`).join("")}</div></div><div class="formula-grid">${shown.map(f=>`<div class="formula-item"><div class="small muted">${esc(f.cat)}</div><strong>${esc(f.name)}</strong><code>${esc(f.f)}</code></div>`).join("")}</div></div>`;
-      v.querySelectorAll("[data-fc]").forEach(b=>b.addEventListener("click",()=>{drill.catFilter=b.dataset.fc;renderView();}));
-      const sb=$("#bStD");if(sb)sb.addEventListener("click",()=>{
-        drill.active=true;drill.left=60;drill.score=0;drill.q=makeDrillQ();clearInterval(drillInterval);
-        drillInterval=setInterval(()=>{drill.left-=1;const t=$("#dTime");if(t)t.textContent=drill.left+" s";if(drill.left<=0){clearInterval(drillInterval);drill.active=false;if(drill.score>(p.drillBest||0)){p.drillBest=drill.score;toast(`Nytt rekord: ${drill.score}!`);}else toast(`Tid ute! ${drill.score} rätt.`);recordStudyActivity(p,drill.score*3,0);renderView();}},1000);
-        renderView();setTimeout(()=>{const i=$("#dIn");if(i)i.focus();},20);
-      });
-      if(drill.active){
-        const sub=()=>{const val=Number($("#dIn").value);if(val===drill.q.ans)drill.score+=1;else toast(`Fel! Rätt: ${drill.q.ans}`);drill.q=makeDrillQ();renderView();setTimeout(()=>{const i=$("#dIn");if(i)i.focus();},10);};
-        $("#dSub").addEventListener("click",sub);$("#dIn").addEventListener("keydown",e=>{if(e.key==="Enter")sub();});
-        $("#dStop").addEventListener("click",()=>{clearInterval(drillInterval);drill.active=false;renderView();});
-      }
-    }
-
-    // ======== 6. STUDIEPLAN & TIMER ========
-    let pomo={secs:55*60,mode:55,running:false};
-    function renderPlan(v){
-      const p=prof();let dl="Ange provdatum nedan";
-      if(p.examDate){const d=Math.ceil((new Date(p.examDate+"T09:00:00")-new Date())/86400000);dl=d>0?`${d} dagar kvar`:(d===0?"Provdag idag!":"Datumet har passerat");}
-      v.innerHTML=`
-        <div class="grid-2">
-          <div class="card"><h2>Mål & Nedräkning</h2><div class="timer-big" style="color:var(--accent);font-size:2rem;margin-bottom:10px;">${esc(dl)}</div><div class="grid-2"><div><label>Provdatum</label><input type="date" id="plD" value="${esc(p.examDate||"")}"/></div><div><label>Målpoäng (0–2)</label><input type="number" id="plG" min="0" max="2" step="0.05" value="${esc(p.targetScore)}"/></div><div><label>Dagligt frågemål</label><input type="number" id="plQ" min="1" max="200" value="${esc(p.dailyGoal)}"/></div><div><label>Timmar / vecka</label><input type="number" id="plH" min="1" max="40" value="${esc(p.weeklyHours)}"/></div></div><button class="btn btn-primary btn-sm" style="margin-top:10px;" id="bSP">Spara</button></div>
-          <div class="card" style="text-align:center;"><h2>Provpass- & Focustimer</h2><div class="timer-big" id="pomoClk" style="margin:10px 0;">${formatClock(pomo.secs)}</div><div class="row" style="justify-content:center;margin-bottom:10px;"><button class="btn btn-sm ${pomo.mode===55?"btn-primary":""}" data-pm="55">55 min (HP)</button><button class="btn btn-sm ${pomo.mode===25?"btn-primary":""}" data-pm="25">25 min</button><button class="btn btn-sm ${pomo.mode===10?"btn-primary":""}" data-pm="10">10 min paus</button></div><div class="row" style="justify-content:center;"><button class="btn btn-primary" id="bPT">${pomo.running?"⏸ Pausa":"▶ Starta"}</button><button class="btn" id="bPR">↺ Nollställ</button></div></div>
-        </div>
-        <div class="card"><h2>Studiechecklista</h2><div class="row" style="margin-bottom:10px;"><input type="text" id="ntT" placeholder="Ny studieuppgift..." style="flex:1;min-width:180px;"/><input type="text" id="ntG" placeholder="Delprov" style="width:120px;"/><button class="btn btn-primary" id="bAT">Lägg till</button></div>${p.planTasks.map(t=>`<div class="check-row ${t.done?"done":""}"><input type="checkbox" data-ch="${esc(t.id)}" ${t.done?"checked":""}/><span style="flex:1;">${esc(t.title)}</span>${t.tag?`<span class="chip">${esc(t.tag)}</span>`:""}<button class="btn btn-sm" data-dt="${esc(t.id)}">✕</button></div>`).join("")}<button class="btn btn-sm" id="bRT" style="margin-top:8px;">Avmarkera alla</button></div>`;
-      $("#bSP").addEventListener("click",()=>{p.examDate=$("#plD").value;p.targetScore=Math.min(2,Math.max(0,Number($("#plG").value)||1.5));p.dailyGoal=Math.min(200,Math.max(1,Number($("#plQ").value)||20));p.weeklyHours=Math.min(40,Math.max(1,Number($("#plH").value)||6));saveState();toast("Sparat!");renderView();});
-      v.querySelectorAll("[data-pm]").forEach(b=>b.addEventListener("click",()=>{clearInterval(pomoInterval);pomo.running=false;pomo.mode=Number(b.dataset.pm);pomo.secs=pomo.mode*60;renderView();}));
-      $("#bPT").addEventListener("click",()=>{pomo.running=!pomo.running;clearInterval(pomoInterval);if(pomo.running)pomoInterval=setInterval(()=>{pomo.secs-=1;const c=$("#pomoClk");if(c)c.textContent=formatClock(pomo.secs);if(pomo.secs<=0){clearInterval(pomoInterval);pomo.running=false;pomo.secs=0;toast("Timern klar!");renderView();}},1000);renderView();});
-      $("#bPR").addEventListener("click",()=>{clearInterval(pomoInterval);pomo.running=false;pomo.secs=pomo.mode*60;renderView();});
-      $("#bAT").addEventListener("click",()=>{const ti=$("#ntT").value.trim();if(!ti)return;p.planTasks.push({id:uid(),title:ti,tag:$("#ntG").value.trim(),done:false});saveState();renderView();});
-      v.querySelectorAll("[data-ch]").forEach(c=>c.addEventListener("change",()=>{const t=p.planTasks.find(x=>x.id===c.dataset.ch);if(t){t.done=c.checked;t.done?recordStudyActivity(p,5,0):saveState();renderView();}}));
-      v.querySelectorAll("[data-dt]").forEach(b=>b.addEventListener("click",()=>{p.planTasks=p.planTasks.filter(x=>x.id!==b.dataset.dt);saveState();renderView();}));
-      $("#bRT").addEventListener("click",()=>{p.planTasks.forEach(x=>x.done=false);saveState();renderView();});
-    }
-
-    // ======== 7. PROFILER & BACKUP ========
-    function downloadFile(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);}
-    function renderData(v){
-      const p=prof();
-      v.innerHTML=`
-        <div class="card"><h2>Lokala profiler (${state.profiles.length})</h2><p class="muted">Separata studielägen på samma dator. Skriv aldrig in lösenord eller känsliga personuppgifter.</p><div class="row" style="margin:10px 0 14px;"><input type="text" id="npN" placeholder="Nytt profilnamn" style="max-width:250px;"/><button class="btn btn-primary" id="bAP">➕ Skapa profil</button></div><div class="table-scroll"><table><thead><tr><th>Namn</th><th>XP/Nivå</th><th>Egna ord</th><th>Prov</th><th></th></tr></thead><tbody>${state.profiles.map(x=>`<tr><td><strong>${esc(x.name)}</strong> ${x.id===p.id?`<span class="chip chip-ok">Aktiv</span>`:""}</td><td>${x.xp||0} XP (Nivå ${getLevel(x.xp||0)})</td><td>${(x.customWords||[]).length}</td><td>${(x.scoreLog||[]).length}</td><td class="row">${x.id!==p.id?`<button class="btn btn-sm" data-sw="${esc(x.id)}">Växla</button>`:""}<button class="btn btn-sm" data-rn="${esc(x.id)}">Byt namn</button>${state.profiles.length>1?`<button class="btn btn-sm" data-dp="${esc(x.id)}">Radera</button>`:""}</td></tr>`).join("")}</tbody></table></div></div>
-        <div class="card"><h2>Backup & Återställning</h2><p class="muted">Spara en JSON-backup då och då (särskilt i Safari på iPhone/Mac).</p><div class="row" style="margin-top:10px;"><button class="btn btn-primary" id="bExJ">⬇ Exportera JSON</button><label class="btn" style="margin:0;color:var(--text);">⬆ Importera JSON<input type="file" id="iJ" accept=".json,application/json" class="hidden"/></label><button class="btn btn-bad" id="bWp">🗑 Återställ allt</button></div></div>`;
-      $("#bAP").addEventListener("click",()=>{const nm=$("#npN").value.trim();if(!nm){toast("Skriv ett namn.");return;}const np=makeEmptyProfile(nm.slice(0,32));state.profiles.push(np);state.activeProfileId=np.id;saveState();updateHeader();renderView();toast(`Skapade "${np.name}"`);});
-      v.querySelectorAll("[data-sw]").forEach(b=>b.addEventListener("click",()=>{state.activeProfileId=b.dataset.sw;saveState();updateHeader();renderView();}));
-      v.querySelectorAll("[data-rn]").forEach(b=>b.addEventListener("click",()=>{const t=state.profiles.find(x=>x.id===b.dataset.rn);if(!t)return;const nn=prompt("Nytt namn:",t.name);if(nn&&nn.trim()){t.name=nn.trim().slice(0,32);saveState();updateHeader();renderView();}}));
-      v.querySelectorAll("[data-dp]").forEach(b=>b.addEventListener("click",()=>{const t=state.profiles.find(x=>x.id===b.dataset.dp);if(!t||!confirm(`Radera "${t.name}"?`))return;state.profiles=state.profiles.filter(x=>x.id!==t.id);if(state.activeProfileId===t.id)state.activeProfileId=state.profiles[0].id;saveState();updateHeader();renderView();}));
-      $("#bExJ").addEventListener("click",()=>{downloadFile(`hp-labbet-backup-${todayStr()}.json`,JSON.stringify(state,null,2),"application/json");toast("Backup nedladdad!");});
-      $("#iJ").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(!d||!Array.isArray(d.profiles)||!d.profiles.length)throw 0;if(!confirm("Ersätta nuvarande profiler?"))return;state=d;if(!state.profiles.some(x=>x.id===state.activeProfileId))state.activeProfileId=state.profiles[0].id;saveState();updateHeader();renderView();toast("Återställt!");}catch(err){toast("Ogiltig backup-fil.");}};r.readAsText(f);});
-      $("#bWp").addEventListener("click",()=>{if(!confirm("Rensa ALL lokal data?"))return;localStorage.removeItem(STORAGE_KEY);state=loadState();updateHeader();renderView();toast("Återställt.");});
-    }
-
-    // ======== GLOBALA LYSSNARE ========
-    $("#profileSelect").addEventListener("change",e=>{state.activeProfileId=e.target.value;saveState();updateHeader();renderView();});
-    $("#themeToggle").addEventListener("click",()=>{state.theme=state.theme==="light"?"dark":"light";saveState();updateHeader();});
-    document.addEventListener("keydown",e=>{
-      if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
-      if(currentTab==="practice"&&sess&&!sess.finished){
-        const k=e.key.toLowerCase(),mp={"1":0,"2":1,"3":2,"4":3,"5":4,a:0,b:1,c:2,d:3,e:4};
-        if(!sess.answered&&k in mp&&mp[k]<sess.qs[sess.idx].opts.length)answerQ(mp[k]);
-        else if(sess.answered&&(e.key==="Enter"||e.key===" ")){e.preventDefault();nextQ();}
-        else if(k==="k"){sess.scratchOpen=!sess.scratchOpen;renderView();}
-      }else if(currentTab==="ord"&&ordState.sub==="cards"&&ordState.currentWord&&e.key===" "){e.preventDefault();ordState.revealed=!ordState.revealed;renderView();}
-    });
-
-    updateHeader();renderNav();renderView();
-  })();
-  </script>
-</body>
-</html>
+      const p=prof();if(!p.mistakes.length){toast("Inga sparade felsvar ännu.");return;}
+      sess={mode:"Felsvar",qs:p.mistakes.slice(0,15).map(m=>({...m})),idx:0,answered:false
