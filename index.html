@@ -5,879 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#f6f5f1" id="metaThemeColor" />
-  <title>HP-Labbet — Studera och öva inför Högskoleprovet</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f513f'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='%23ffffff' font-family='Georgia,serif' font-size='26' font-weight='700'%3EHP%3C/text%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #f6f5f1;
-      --surface: #ffffff;
-      --surface-2: #efede7;
-      --border: #dfddd5;
-      --border-strong: #c9c5ba;
-      --text: #1a1a18;
-      --muted: #5f5e59;
-      --accent: #1f513f;
-      --accent-hover: #173d2f;
-      --accent-soft: #e8f0ec;
-      --accent-2: #8c6a3e;
-      --on-accent: #ffffff;
-      --ok: #226646;
-      --ok-soft: #e7f3ec;
-      --on-ok: #ffffff;
-      --warn: #8f6020;
-      --warn-soft: #f7efe2;
-      --on-warn: #ffffff;
-      --bad: #a63a32;
-      --bad-soft: #f9e8e7;
-      --on-bad: #ffffff;
-      --r: 10px;
-      --r-sm: 7px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg: #141614;
-      --surface: #1b1e1b;
-      --surface-2: #242824;
-      --border: #303530;
-      --border-strong: #434a43;
-      --text: #ededeb;
-      --muted: #9a9c95;
-      --accent: #6ea98e;
-      --accent-hover: #83b9a0;
-      --accent-soft: #1d2d26;
-      --accent-2: #c5a170;
-      --on-accent: #101714;
-      --ok: #5eb086;
-      --ok-soft: #182b22;
-      --on-ok: #0e1913;
-      --warn: #d4a157;
-      --warn-soft: #2d2417;
-      --on-warn: #1a140c;
-      --bad: #da7169;
-      --bad-soft: #2e1d1b;
-      --on-bad: #1c100f;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 56px;
-    }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:hover { color: var(--accent-hover); }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    /* Header */
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .topbar-inner {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-      cursor: pointer;
-      background: transparent;
-      border: 0;
-      padding: 0;
-      text-align: left;
-    }
-    .badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
-      display: grid;
-      place-items: center;
-      font-family: var(--font-serif);
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-weight: 600;
-      font-size: 1.04rem;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
-    }
-    .brand-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .profile-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 0 8px 0 10px;
-      min-height: 34px;
-    }
-    .profile-wrap span {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .profile-wrap select {
-      border: 0;
-      background: transparent;
-      padding: 5px 2px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      width: auto;
-      max-width: 150px;
-    }
-    .profile-wrap select option {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    /* Navigation */
-    .nav-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .tabs {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      gap: 4px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab-btn {
-      flex: 0 0 auto;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      background: transparent;
-      padding: 12px 12px 11px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--muted);
-      white-space: nowrap;
-      transition: color 0.15s, border-color 0.15s;
-    }
-    .tab-btn:hover { color: var(--text); }
-    .tab-btn.active {
-      color: var(--text);
-      font-weight: 600;
-      border-bottom-color: var(--accent);
-    }
-
-    /* Main container & layout */
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 28px 20px 24px;
-    }
-    .section-head {
-      margin-bottom: 22px;
-    }
-    .section-head h1, .section-head h2 {
-      font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin: 0 0 8px;
-    }
-    .section-head p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 64ch;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 22px 24px;
-      margin-bottom: 18px;
-    }
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 0.96rem;
-      font-weight: 600;
-    }
-    .hero-card {
-      padding: 28px 28px;
-      margin-bottom: 20px;
-    }
-    .hero-card h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
-      line-height: 1.22;
-      letter-spacing: -0.02em;
-      margin: 0 0 10px;
-      font-weight: 700;
-    }
-    .hero-card p {
-      margin: 0;
-      color: var(--muted);
-      max-width: 60ch;
-      font-size: 0.99rem;
-    }
-
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .small { font-size: 0.82rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-
-    .kpi {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 16px 18px;
-    }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
-    .kpi-val {
-      font-size: 1.6rem;
-      font-weight: 600;
-      margin-top: 4px;
-      letter-spacing: -0.02em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1.15;
-    }
-    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: var(--r-sm);
-      cursor: pointer;
-      font-weight: 500;
-      font-size: 0.9rem;
-      line-height: 1.25;
-      min-height: 38px;
-      transition: background 0.15s, border-color 0.15s, color 0.15s;
-    }
-    .btn:hover { background: var(--surface-2); border-color: var(--text); }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--on-accent);
-      border-color: var(--accent);
-    }
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-      color: var(--on-accent);
-    }
-    .btn-ok { background: var(--ok); color: var(--on-ok); border-color: var(--ok); }
-    .btn-ok:hover { opacity: 0.92; background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
-    .btn-warn { background: var(--warn); color: var(--on-warn); border-color: var(--warn); }
-    .btn-warn:hover { opacity: 0.92; background: var(--warn); border-color: var(--warn); color: var(--on-warn); }
-    .btn-bad { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
-    .btn-bad:hover { opacity: 0.92; background: var(--bad); border-color: var(--bad); color: var(--on-bad); }
-    .btn-ghost {
-      border-color: transparent;
-      background: transparent;
-      color: var(--muted);
-    }
-    .btn-ghost:hover {
-      background: var(--surface-2);
-      border-color: transparent;
-      color: var(--text);
-    }
-    .btn-sm { padding: 6px 11px; font-size: 0.83rem; min-height: 32px; }
-
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .between { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-    /* Form controls */
-    input[type="text"], input[type="number"], input[type="date"], input[type="search"], select, textarea {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-sm);
-      padding: 9px 11px;
-      font-size: 0.92rem;
-      color: var(--text);
-      transition: border-color 0.15s;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); outline: none; }
-    textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
-    kbd {
-      display: inline-block;
-      padding: 1px 6px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--text);
-    }
-
-    /* Tags & Progress */
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .chip-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-    .chip-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
-    .chip-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
-    .chip-bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
-
-    .progress {
-      height: 6px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      overflow: hidden;
-    }
-    .progress > div {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.25s ease;
-    }
-
-    /* Study Guides (Plugga) */
-    .guide-group { margin-bottom: 26px; }
-    .guide-group-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      margin: 0 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-    }
-    .guide-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .guide-card:hover { border-color: var(--accent); background: var(--surface); }
-    .guide-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .guide-card-title {
-      font-family: var(--font-serif);
-      font-size: 1.12rem;
-      font-weight: 700;
-      line-height: 1.3;
-      color: var(--text);
-    }
-    .guide-card-desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 0;
-    }
-    .guide-card-link {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: auto;
-      padding-top: 4px;
-    }
-
-    .article-shell {
-      max-width: 720px;
-      margin: 0 auto;
-    }
-    .article-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 32px 36px;
-    }
-    .article-kicker {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .article-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      margin: 0 0 12px;
-    }
-    .article-lead {
-      font-size: 1.05rem;
-      color: var(--muted);
-      line-height: 1.6;
-      margin: 0 0 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-    .article-toc {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 14px 18px;
-      margin-bottom: 24px;
-    }
-    .article-toc-title {
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin: 0 0 8px;
-    }
-    .article-toc ol {
-      margin: 0;
-      padding-left: 18px;
-      display: grid;
-      gap: 4px;
-    }
-    .article-toc button {
-      background: transparent;
-      border: 0;
-      padding: 0;
-      color: var(--text);
-      font-size: 0.9rem;
-      cursor: pointer;
-      text-align: left;
-    }
-    .article-toc button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-    .article-section { margin-top: 28px; scroll-margin-top: 84px; }
-    .article-section h2 {
-      font-family: var(--font-serif);
-      font-size: 1.32rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin: 0 0 10px;
-      color: var(--text);
-    }
-    .article-section h4 {
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin: 16px 0 6px;
-      color: var(--text);
-    }
-    .article-section p {
-      margin: 0 0 12px;
-      font-size: 0.98rem;
-      line-height: 1.7;
-    }
-    .article-section ul, .article-section ol {
-      margin: 6px 0 14px;
-      padding-left: 22px;
-      line-height: 1.65;
-    }
-    .article-section li { margin-bottom: 6px; font-size: 0.96rem; }
-    .guide-callout {
-      background: var(--accent-soft);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      padding: 14px 16px;
-      margin: 16px 0;
-      font-size: 0.94rem;
-      line-height: 1.6;
-    }
-    .guide-callout strong { display: block; margin-bottom: 4px; color: var(--accent); font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    .guide-example {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 16px 18px;
-      margin: 16px 0;
-    }
-    .guide-example-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-2);
-      margin-bottom: 6px;
-    }
-    .guide-example p { margin: 0 0 8px; font-size: 0.95rem; }
-    .guide-example p:last-child { margin-bottom: 0; }
-    .guide-example-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      margin-top: 10px;
-      padding-top: 10px;
-    }
-    .guide-formula {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 12px 16px;
-      margin: 14px 0;
-    }
-    .guide-formula code {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      color: var(--accent);
-      white-space: pre-wrap;
-      margin-top: 4px;
-    }
-    .article-footer {
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .article-pager {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    /* Practice UI */
-    .q-shell { max-width: 780px; margin: 0 auto; }
-    .q-prompt {
-      font-size: 1.12rem;
-      font-weight: 600;
-      line-height: 1.45;
-      margin: 0 0 10px;
-    }
-    .q-visual {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 16px;
-      margin: 14px 0;
-      overflow-x: auto;
-    }
-    .q-passage {
-      font-family: var(--font-serif);
-      background: var(--bg);
-      border-left: 3px solid var(--accent);
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      padding: 16px 20px;
-      margin: 12px 0 16px;
-      font-size: 1rem;
-      line-height: 1.72;
-    }
-    .q-passage strong {
-      font-family: var(--font-sans);
-      display: block;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
-    .kva-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
-    .kva-col {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 14px;
-      text-align: center;
-    }
-    .kva-col .lbl { font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
-    .kva-col .val { font-size: 1.15rem; font-weight: 600; margin-top: 6px; }
-
-    .opt-list { display: grid; gap: 8px; margin-top: 14px; }
-    .opt-row { display: flex; gap: 6px; align-items: stretch; }
-    .opt-btn {
-      flex: 1;
-      text-align: left;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--r-sm);
-      padding: 12px 14px;
-      min-height: 46px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.95rem;
-      transition: background 0.12s, border-color 0.12s;
-    }
-    .opt-btn:hover:not(:disabled) { background: var(--surface-2); border-color: var(--accent); }
-    .opt-btn.eliminated { opacity: 0.36; text-decoration: line-through; }
-    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
-    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
-    .opt-key {
-      width: 26px;
-      height: 26px;
-      flex: 0 0 26px;
-      border-radius: 5px;
-      display: grid;
-      place-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.8rem;
-    }
-    .opt-btn.correct .opt-key { background: var(--ok); color: var(--on-ok); border-color: var(--ok); }
-    .opt-btn.wrong .opt-key { background: var(--bad); color: var(--on-bad); border-color: var(--bad); }
-    .elim-btn {
-      width: 40px;
-      flex: 0 0 40px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      cursor: pointer;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .elim-btn:hover { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
-
-    .exp-box {
-      margin-top: 16px;
-      padding: 14px 18px;
-      border-radius: 0 var(--r-sm) var(--r-sm) 0;
-      font-size: 0.93rem;
-      line-height: 1.6;
-      background: var(--bg);
-      border-left: 3px solid var(--accent);
-    }
-    .exp-box.is-ok { background: var(--ok-soft); border-left-color: var(--ok); }
-    .exp-box.is-bad { background: var(--bad-soft); border-left-color: var(--bad); }
-
-    .scratch-wrap { margin-top: 16px; border: 1px solid var(--border); border-radius: var(--r-sm); background: #ffffff; overflow: hidden; }
-    .scratch-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: var(--surface-2); padding: 8px 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-    canvas#scratchCanvas { display: block; width: 100%; height: 220px; touch-action: none; cursor: crosshair; background: #ffffff; }
-
-    /* Flashcards */
-    .flashcard {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      min-height: 230px;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      cursor: pointer;
-      user-select: none;
-    }
-    .flash-word {
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .flash-mean {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: 14px;
-    }
-    .flash-ex {
-      font-family: var(--font-serif);
-      font-size: 0.96rem;
-      color: var(--muted);
-      margin-top: 8px;
-      max-width: 540px;
-      font-style: italic;
-    }
-
-    /* Tables & Bars */
-    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { color: var(--muted); font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    tbody tr:last-child td { border-bottom: 0; }
-    .table-scroll { overflow-x: auto; }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 48px 1fr 92px;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 10px;
-      font-size: 0.87rem;
-      font-variant-numeric: tabular-nums;
-    }
-    .bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    .timer-big {
-      font-size: 2.3rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-    .formula-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .formula-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 13px 15px;
-    }
-    .formula-item code {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.87rem;
-      color: var(--accent);
-      margin-top: 6px;
-      white-space: pre-wrap;
-    }
-
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      margin-bottom: 8px;
-    }
-    .check-row.done span { text-decoration: line-through; color: var(--muted); }
-    .check-row input[type="checkbox"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--accent); }
-
-    .legend { display: flex; gap: 14px; font-size: 0.82rem; margin: 4px 0 8px; flex-wrap: wrap; }
-    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
-    .svg-chart { width: 100%; height: auto; display: block; }
-    .hidden { display: none !important; }
-
-    .icon-svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: var(--bg);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: 0.86rem;
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-    .toast.show { opacity: 1; }
-
-    footer {
-      max-width: 1060px;
-      margin: 28px auto 0;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      border-top: 1px solid var(--border);
-      line-height: 1.6;
-    }
-
-    @media (max-width: 820px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .grid-3, .grid-2, .formula-grid, .article-pager { grid-template-columns: 1fr; }
-      .article-card { padding: 22px 20px; }
-      .card, .hero-card { padding: 18px; }
-    }
-    @media (max-width: 560px) {
-      .topbar-inner, .tabs, .container, footer { padding-left: 14px; padding-right: 14px; }
-      .kva-box { grid-template-columns: 1fr; }
-      .profile-wrap span { display: none; }
-      .brand-meta { font-size: 0.74rem; }
-      .tab-btn { padding: 11px 10px 10px; font-size: 0.87rem; }
-    }
-  </style>
+  <meta name="theme-color" content="#f6f5f1" />
+  <title>HP-Labbet – Studiestöd och övning inför Högskoleprovet</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5d50'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='system-ui,sans-serif' font-size='26' font-weight='700'%3EHP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <button type="button" class="brand" id="brandHome" aria-label="Gå till översikt">
+      <a class="brand" href="#oversikt" id="brandLink">
         <div class="badge" aria-hidden="true">HP</div>
         <div>
-          <div class="brand-title">HP-Labbet</div>
+          HP-Labbet
           <div class="brand-meta" id="topMeta">Nivå 1 · 0 XP</div>
         </div>
-      </button>
+      </a>
       <div class="top-actions">
-        <div class="profile-wrap" title="Lokal profil i webbläsaren">
-          <span>Profil</span>
+        <div class="pill" title="Aktiv studieprofil på den här enheten">
           <select id="profileSelect" aria-label="Välj profil"></select>
         </div>
-        <button class="btn btn-sm" id="themeToggle" type="button" aria-label="Byt färgtema"></button>
+        <button class="btn btn-sm" id="themeToggle" type="button">Mörkt läge</button>
       </div>
     </div>
   </header>
-  <div class="nav-bar">
-    <nav class="tabs" id="tabNav" aria-label="Huvudmeny"></nav>
-  </div>
+
   <main class="container">
+    <div class="nav-wrap">
+      <nav class="tabs" id="tabNav" aria-label="Huvudmeny"></nav>
+    </div>
     <div id="view"></div>
   </main>
+
   <footer>
-    HP-Labbet sparar dina framsteg och inställningar lokalt i din webbläsare. Egenproducerade övningsfrågor och studieguider; officiella prov och normeringstabeller finns hos <a href="https://www.studera.nu/" target="_blank" rel="noopener noreferrer">studera.nu</a> (UHR).
-    <br />Provet består av 5 provpass × 55 min (40 uppgifter per pass). 4 pass räknas (160 uppgifter: 80 verbala och 80 kvantitativa) och 1 är ett utprövningspass som inte räknas.
+    HP-Labbet sparar dina framsteg lokalt i webbläsaren på den här enheten. Övningsuppgifterna är framtagna för självstudier; officiella tidigare prov och normeringstabeller finns hos <a href="https://www.studera.nu/" target="_blank" rel="noopener noreferrer">studera.nu</a> (UHR).
+    <br />
+    Provets upplägg: 5 provpass om 55 minuter (40 uppgifter per pass). Fyra pass räknas i resultatet (160 uppgifter: 80 verbala och 80 kvantitativa), och ett pass är ett utprövningspass som inte räknas.
   </footer>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Befintliga ord- och frågepaket -->
@@ -903,7 +67,8 @@
   <script src="nog_extra_3.js"></script>
   <script src="nog_extra_4.js"></script>
 
-  <!-- Pluggsektion (separata filer i mappen plugg/) -->
+  <!-- Pluggsektion: separata genomgångar i mappen plugg/ -->
+  <script>window.HP_PLUGG = window.HP_PLUGG || [];</script>
   <script src="plugg/strategi.js"></script>
   <script src="plugg/ord.js"></script>
   <script src="plugg/las.js"></script>
@@ -920,27 +85,26 @@
     const STORAGE_KEY = "hp_labbet_v2";
     const KEYS = ["A","B","C","D","E"];
     const SECTIONS = {
-      XYZ:{name:"Matematisk problemlösning",part:"Kvant",perPass:12,recMin:12,recSec:60,total:24,alts:4,color:"#1f513f"},
-      KVA:{name:"Kvantitativa jämförelser",part:"Kvant",perPass:10,recMin:10,recSec:60,total:20,alts:4,color:"#3d6b59"},
-      NOG:{name:"Kvantitativa resonemang",part:"Kvant",perPass:6,recMin:10,recSec:100,total:12,alts:5,color:"#4b6b7a"},
-      DTK:{name:"Diagram, tabeller & kartor",part:"Kvant",perPass:12,recMin:23,recSec:115,total:24,alts:4,color:"#5a6d7e"},
-      ORD:{name:"Ordförståelse",part:"Verbal",perPass:10,recMin:3,recSec:18,total:20,alts:5,color:"#8c6a3e"},
-      LÄS:{name:"Svensk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#9a7545"},
-      MEK:{name:"Meningskomplettering",part:"Verbal",perPass:10,recMin:8,recSec:48,total:20,alts:4,color:"#7d4a44"},
-      ELF:{name:"Engelsk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#6f6a60"}
+      XYZ:{name:"Matematisk problemlösning",part:"Kvant",perPass:12,recMin:12,recSec:60,total:24,alts:4,color:"#3f7a68"},
+      KVA:{name:"Kvantitativa jämförelser",part:"Kvant",perPass:10,recMin:10,recSec:60,total:20,alts:4,color:"#588196"},
+      NOG:{name:"Kvantitativa resonemang",part:"Kvant",perPass:6,recMin:10,recSec:100,total:12,alts:5,color:"#816e8f"},
+      DTK:{name:"Diagram, tabeller & kartor",part:"Kvant",perPass:12,recMin:23,recSec:115,total:24,alts:4,color:"#4d8a86"},
+      ORD:{name:"Ordförståelse",part:"Verbal",perPass:10,recMin:3,recSec:18,total:20,alts:5,color:"#7c8e56"},
+      LÄS:{name:"Svensk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#94775c"},
+      MEK:{name:"Meningskomplettering",part:"Verbal",perPass:10,recMin:8,recSec:48,total:20,alts:4,color:"#b07f47"},
+      ELF:{name:"Engelsk läsförståelse",part:"Verbal",perPass:10,recMin:22,recSec:132,total:20,alts:4,color:"#b0615a"}
     };
     const SEC_KEYS = Object.keys(SECTIONS);
     const TABS = [
       {id:"dash",label:"Översikt"},
-      {id:"plugg",label:"Plugga"},
-      {id:"practice",label:"Öva"},
+      {id:"plugg",label:"Plugga",groupEnd:true},
+      {id:"practice",label:"Öva & provpass"},
       {id:"ord",label:"Ordförråd"},
-      {id:"math",label:"Formler"},
-      {id:"log",label:"Resultat"},
+      {id:"math",label:"Formler & räkning"},
+      {id:"log",label:"Resultatlogg"},
       {id:"plan",label:"Studieplan"},
       {id:"data",label:"Profiler"}
     ];
-    const PLUGG_GUIDES = Array.isArray(window.HP_PLUGG) ? window.HP_PLUGG : [];
 
     // ======== BASORD (60) + RENSNING AV ORDFÖRRÅD ========
     const BASE_WORDS = [
@@ -1137,7 +301,7 @@
       ]}
     ];
 
-    // ======== NOG (16 fasta + 12 procedurella) ========
+    // ======== NOG (16 fasta + procedurella) ========
     const NOG_OPTS = ["i (1) men ej i (2)","i (2) men ej i (1)","i (1) tillsammans med (2)","i (1) och (2) var för sig","ej genom de båda påståendena"];
     const NOG_BANK = [
       {q:"Hur gammal är Erik?",s1:"Om 5 år är Erik dubbelt så gammal som för 5 år sedan.",s2:"Eriks och Saras sammanlagda ålder är 32 år.",ans:0,exp:"(1) e+5 = 2(e−5) ⇒ e=15 (räcker). (2) har två okända. Svar: A."},
@@ -1183,21 +347,16 @@
     const DEFAULT_TASKS = [
       {id:"t1",title:"Tidsatt ORD-pass (10 ord under 3 min)",tag:"ORD",done:false},
       {id:"t2",title:"Lös 12 XYZ-uppgifter utan miniräknare",tag:"XYZ",done:false},
-      {id:"t3",title:"Repetera alla gloskort som väntar",tag:"ORD",done:false},
+      {id:"t3",title:"Repetera alla förfallna gloskort",tag:"ORD",done:false},
       {id:"t4",title:"Träna 10 NOG-frågor (fokus: räcker informationen?)",tag:"NOG",done:false},
-      {id:"t5",title:"Kör ett DTK-block med fokus på cirkel/tabell",tag:"DTK",done:false},
+      {id:"t5",title:"Kör ett DTK-block med fokus på cirkel och tabell",tag:"DTK",done:false},
       {id:"t6",title:"Läs en svensk och en engelsk artikel",tag:"LÄS/ELF",done:false}
     ];
-
-    // ======== IKONER (minimala linjeikoner) ========
-    const ICON = {
-      sun: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>`,
-      moon: `<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
-    };
 
     // ======== HJÄLPFUNKTIONER ========
     const $ = (s,r=document)=>r.querySelector(s);
     const esc = (s)=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const fmtInline = (s)=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/`(.+?)`/g,"<code>$1</code>");
     const randInt = (a,b)=>Math.floor(Math.random()*(b-a+1))+a;
     const pick = (a)=>a[randInt(0,a.length-1)];
     const gcd = (a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a||1;};
@@ -1277,7 +436,7 @@
       return [...EXTERNAL_WORDS,...extra];
     }
 
-    // ======== INTERVALLREPETITION (SM-2) ========
+    // ======== REPETITIONSSCHEMA (SM-2) ========
     function sm2Next(card,q){
       let{rep=0,interval=0,ease=2.5,lapses=0}=card||{};
       if(q===0){rep=0;interval=0;lapses+=1;ease=Math.max(1.3,ease-0.2);}
@@ -1291,7 +450,31 @@
     }
     const dueCount=p=>{const now=Date.now();return allWords(p).filter(w=>!p.sm2[w.w]||p.sm2[w.w].due<=now).length;};
 
-    // ======== PROCEDURELLA GENERATORER ========
+    // ======== PLUGGMATERIAL (läses från plugg/*.js) ========
+    const PLUGG_GROUP_ORDER = ["Kom igång","Verbal del","Kvantitativ del"];
+    function getPluggItems(){
+      const raw = Array.isArray(window.HP_PLUGG) ? window.HP_PLUGG : [];
+      const seen = new Set();
+      return raw.filter(it => {
+        if (!it || !it.id || !it.title || seen.has(it.id)) return false;
+        seen.add(it.id);
+        return true;
+      });
+    }
+    function groupPluggItems(items){
+      const map = new Map();
+      items.forEach(it => {
+        const g = it.group || "Övrigt";
+        if (!map.has(g)) map.set(g, []);
+        map.get(g).push(it);
+      });
+      const ordered = [];
+      PLUGG_GROUP_ORDER.forEach(g => { if (map.has(g)) { ordered.push([g, map.get(g)]); map.delete(g); } });
+      for (const entry of map.entries()) ordered.push(entry);
+      return ordered;
+    }
+
+    // ======== GENERATORER FÖR KVANTITATIVA UPPGIFTER ========
     function genXYZ(){
       const k=randInt(0,15);
       if(k===0){
@@ -1442,14 +625,14 @@
 
     function genDTK(){
       const themes=[
-        {title:"Antal boklån per månad (tusental)",unit:"tusen",cats:["Jan","Feb","Mar","Apr","Maj"],col:"#1f513f",col2:"#8c6a3e",s1:"Skönlitteratur",s2:"Facklitteratur"},
-        {title:"Elförbrukning (MWh)",unit:"MWh",cats:["År 1","År 2","År 3","År 4","År 5"],col:"#3d6b59",col2:"#5a6d7e",s1:"Bostäder",s2:"Industri"},
-        {title:"Cykelpendlare (hundratal)",unit:"hundra",cats:["Mån","Tis","Ons","Tor","Fre"],col:"#8c6a3e",col2:"#3d5e6d",s1:"Norr",s2:"Syd"},
-        {title:"Återvunnet papper (ton)",unit:"ton",cats:["Norr","Syd","Öst","Väst","Mitt"],col:"#4b6b7a",col2:"#3d6b59",s1:"2024",s2:"2025"},
-        {title:"Kollektivresor (tusental)",unit:"tusen",cats:["Q1","Q2","Q3","Q4","Tot/snitt"],col:"#2f5a6e",col2:"#9c5e42",s1:"Buss",s2:"Spårvagn"},
-        {title:"Träningspass i kommunen",unit:"pass",cats:["U18","18–30","31–45","46–64","65+"],col:"#3d7068",col2:"#9e4d45",s1:"Vinter",s2:"Sommar"},
-        {title:"Soltimmar per månad",unit:"tim",cats:["Apr","Maj","Jun","Jul","Aug"],col:"#9a7230",col2:"#4b6b7a",s1:"Malmö",s2:"Luleå"},
-        {title:"Sålda ekologiska varor (tkr)",unit:"tkr",cats:["Bröd","Mejeri","Frukt","Grönt","Dryck"],col:"#2b614b",col2:"#6b6278",s1:"Butik",s2:"Online"}
+        {title:"Antal boklån per månad (tusental)",unit:"tusen",cats:["Jan","Feb","Mar","Apr","Maj"],col:"#3f7a68",col2:"#b07f47",s1:"Skönlitteratur",s2:"Facklitteratur"},
+        {title:"Elförbrukning (MWh)",unit:"MWh",cats:["År 1","År 2","År 3","År 4","År 5"],col:"#588196",col2:"#94775c",s1:"Bostäder",s2:"Industri"},
+        {title:"Cykelpendlare (hundratal)",unit:"hundra",cats:["Mån","Tis","Ons","Tor","Fre"],col:"#b07f47",col2:"#3f7a68",s1:"Norr",s2:"Syd"},
+        {title:"Återvunnet papper (ton)",unit:"ton",cats:["Norr","Syd","Öst","Väst","Mitt"],col:"#816e8f",col2:"#4d8a86",s1:"2024",s2:"2025"},
+        {title:"Kollektivresor (tusental)",unit:"tusen",cats:["Q1","Q2","Q3","Q4","Tot/snitt"],col:"#4d8a86",col2:"#b0615a",s1:"Buss",s2:"Spårvagn"},
+        {title:"Träningspass i kommunen",unit:"pass",cats:["U18","18–30","31–45","46–64","65+"],col:"#7c8e56",col2:"#b0615a",s1:"Vinter",s2:"Sommar"},
+        {title:"Soltimmar per månad",unit:"tim",cats:["Apr","Maj","Jun","Jul","Aug"],col:"#b07f47",col2:"#588196",s1:"Malmö",s2:"Luleå"},
+        {title:"Sålda ekologiska varor (tkr)",unit:"tkr",cats:["Bröd","Mejeri","Frukt","Grönt","Dryck"],col:"#3f7a68",col2:"#816e8f",s1:"Butik",s2:"Online"}
       ];
       const th=pick(themes),cats=th.cats.slice(0,5);
       const vals=cats.map(()=>randInt(14,62));
@@ -1463,7 +646,7 @@
         const mx=Math.ceil((Math.max(...vals,...vals2)+8)/10)*10;
         let svg=`<div class="legend"><span><span class="legend-dot" style="background:${th.col}"></span>${esc(th.s1)}</span><span><span class="legend-dot" style="background:${th.col2}"></span>${esc(th.s2)}</span></div>`;
         let b="";
-        for(let g=0;g<=4;g++){const yv=Math.round(mx/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${yv}</text>`;}
+        for(let g=0;g<=4;g++){const yv=Math.round(mx/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".16"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="currentColor" opacity=".7">${yv}</text>`;}
         const bw=pW/cats.length;
         cats.forEach((c,i)=>{
           const h1=(vals[i]/mx)*pH,h2=(vals2[i]/mx)*pH,x0=pL+i*bw+bw*0.14,w=bw*0.34;
@@ -1471,7 +654,7 @@
           b+=`<rect x="${(x0+w+2).toFixed(1)}" y="${(pT+pH-h2).toFixed(1)}" width="${w.toFixed(1)}" height="${h2.toFixed(1)}" rx="2" fill="${th.col2}"/>`;
           b+=`<text x="${(x0+w/2).toFixed(1)}" y="${(pT+pH-h1-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">${vals[i]}</text>`;
           b+=`<text x="${(x0+w*1.5+2).toFixed(1)}" y="${(pT+pH-h2-4).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">${vals2[i]}</text>`;
-          b+=`<text x="${(pL+i*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".82">${esc(c)}</text>`;
+          b+=`<text x="${(pL+i*bw+bw/2).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".85">${esc(c)}</text>`;
         });
         const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:4px;">${esc(th.title)}</div>${svg}<svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
         const i=randInt(0,4),totI=vals[i]+vals2[i],diff=Math.abs(vals[i]-vals2[i]);
@@ -1483,19 +666,19 @@
 
       if(chartType===3){
         const c4=cats.slice(0,4),v4=c4.map(()=>randInt(10,45)),S=v4.reduce((x,y)=>x+y,0);
-        const colors=["#1f513f","#4b6b7a","#8c6a3e","#7d4a44"];
+        const colors=["#3f7a68","#588196","#b07f47","#816e8f"];
         let ang=-Math.PI/2,paths="",leg="";
         const cx=120,cy=100,R=78;
         v4.forEach((v,i)=>{
           const frac=v/S,da=frac*Math.PI*2,x1=cx+R*Math.cos(ang),y1=cy+R*Math.sin(ang);
           const x2=cx+R*Math.cos(ang+da),y2=cy+R*Math.sin(ang+da),large=frac>0.5?1:0;
-          paths+=`<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="var(--bg)" stroke-width="2"/>`;
+          paths+=`<path d="M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${colors[i]}" stroke="var(--surface-2)" stroke-width="2"/>`;
           const mid=ang+da/2;
-          paths+=`<text x="${(cx+R*0.62*Math.cos(mid)).toFixed(1)}" y="${(cy+R*0.62*Math.sin(mid)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">${v}</text>`;
+          paths+=`<text x="${(cx+R*0.62*Math.cos(mid)).toFixed(1)}" y="${(cy+R*0.62*Math.sin(mid)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">${v}</text>`;
           leg+=`<div style="margin-bottom:5px;"><span class="legend-dot" style="background:${colors[i]}"></span><strong>${esc(c4[i])}:</strong> ${v} ${esc(th.unit)}</div>`;
           ang+=da;
         });
-        const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:8px;">${esc(th.title)} (totalt ${S} ${esc(th.unit)})</div><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;"><svg viewBox="0 0 240 200" style="width:205px;max-width:100%;height:auto;">${paths}</svg><div class="small">${leg}</div></div>`;
+        const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:6px;">${esc(th.title)} (totalt ${S} ${esc(th.unit)})</div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;"><svg viewBox="0 0 240 200" style="width:210px;max-width:100%;height:auto;">${paths}</svg><div class="small">${leg}</div></div>`;
         const idx=randInt(0,3),pct=Math.round(v4[idx]/S*100);
         return{sec:"DTK",prompt:`Ungefär hur stor andel (%) av totalen utgör ${c4[idx]}?`,visual,...uniqueNumericOpts(pct,[pct+5,pct-5,pct+10,Math.max(1,pct-9)],v=>`${v} %`),exp:`${v4[idx]} / ${S} ≈ ${fmtNum(v4[idx]/S*100,1)} % (närmast ${pct} %).`};
       }
@@ -1513,14 +696,14 @@
       }
 
       let b="";
-      for(let g=0;g<=4;g++){const yv=Math.round(maxV/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".14"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${yv}</text>`;}
+      for(let g=0;g<=4;g++){const yv=Math.round(maxV/4*g),y=pT+pH-(g/4)*pH;b+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".16"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${yv}</text>`;}
       if(chartType===0){
         const bw=pW/vals.length;
-        vals.forEach((v,i)=>{const bh=(v/maxV)*pH,x=pL+i*bw+bw*0.18,y=pT+pH-bh;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${th.col}" opacity=".92"/><text x="${(x+bw*0.32).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${(x+bw*0.32).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">${esc(cats[i])}</text>`;});
+        vals.forEach((v,i)=>{const bh=(v/maxV)*pH,x=pL+i*bw+bw*0.18,y=pT+pH-bh;b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw*0.64).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${th.col}" opacity=".92"/><text x="${(x+bw*0.32).toFixed(1)}" y="${(y-5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${(x+bw*0.32).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".85">${esc(cats[i])}</text>`;});
       }else{
         const sx=pW/(vals.length-1),pts=vals.map((v,i)=>`${(pL+i*sx).toFixed(1)},${(pT+pH-(v/maxV)*pH).toFixed(1)}`).join(" ");
         b+=`<polyline points="${pts}" fill="none" stroke="${th.col}" stroke-width="2.5"/>`;
-        vals.forEach((v,i)=>{const x=pL+i*sx,y=pT+pH-(v/maxV)*pH;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${th.col}"/><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${x.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".82">${esc(cats[i])}</text>`;});
+        vals.forEach((v,i)=>{const x=pL+i*sx,y=pT+pH-(v/maxV)*pH;b+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${th.col}"/><text x="${x.toFixed(1)}" y="${(y-8).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${v}</text><text x="${x.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".85">${esc(cats[i])}</text>`;});
       }
       const visual=`<div style="font-weight:600;font-size:.9rem;margin-bottom:6px;">${esc(th.title)}</div><svg class="svg-chart" viewBox="0 0 ${W} ${H}">${b}</svg>`;
       const sum=vals.reduce((a,b)=>a+b,0),qK=randInt(0,3);
@@ -1574,26 +757,24 @@
       return pickFromBag(flat(ELF_PASSAGES),"ELF:",used,o=>({sec:"ELF",passageTitle:o.title,passage:o.text,prompt:o.q.q,...shuffleWithAns(o.q.opts,o.q.ans),exp:o.q.exp}));
     }
 
-    // ======== HEADER & NAVIGATION ========
+    // ======== HEADER & NAV ========
     function updateHeader(){
       const p=prof();
       const theme=state.theme||"light";
-      $("#topMeta").textContent=`Nivå ${getLevel(p.xp)} · ${p.xp} XP · ${p.streak} dgr i rad · ${allWords(p).length} ord`;
+      $("#topMeta").textContent=`Nivå ${getLevel(p.xp)} · ${p.xp} XP · ${p.streak} dgr i rad`;
       $("#profileSelect").innerHTML=state.profiles.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?"selected":""}>${esc(x.name)}</option>`).join("");
       document.documentElement.setAttribute("data-theme",theme);
-      const mt=$("#metaThemeColor");
-      if(mt)mt.setAttribute("content",theme==="dark"?"#141614":"#f6f5f1");
-      $("#themeToggle").innerHTML=theme==="dark"?`${ICON.sun}<span>Ljust</span>`:`${ICON.moon}<span>Mörkt</span>`;
+      $("#themeToggle").textContent=theme==="dark"?"Ljust läge":"Mörkt läge";
+      const tc=$('meta[name="theme-color"]');if(tc)tc.setAttribute("content",theme==="dark"?"#161917":"#f6f5f1");
     }
     function renderNav(){
-      $("#tabNav").innerHTML=TABS.map(t=>`<button type="button" class="tab-btn ${t.id===currentTab?"active":""}" data-tab="${t.id}">${esc(t.label)}</button>`).join("");
-      $("#tabNav").querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{
-        stopAllTimers();
-        currentTab=b.dataset.tab;
-        renderNav();
-        renderView();
-        window.scrollTo({top:0});
-      }));
+      let html="";
+      TABS.forEach(t=>{
+        html+=`<button class="tab-btn ${t.id===currentTab?"active":""}" type="button" data-tab="${t.id}" ${t.groupEnd?'data-group-end="true"':""}>${esc(t.label)}</button>`;
+        if(t.groupEnd)html+=`<span class="tab-divider" aria-hidden="true"></span>`;
+      });
+      $("#tabNav").innerHTML=html;
+      $("#tabNav").querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{stopAllTimers();currentTab=b.dataset.tab;renderNav();renderView();window.scrollTo({top:0});}));
     }
     let practiceInterval=null,drillInterval=null,pomoInterval=null;
     function stopAllTimers(){clearInterval(practiceInterval);clearInterval(drillInterval);clearInterval(pomoInterval);practiceInterval=drillInterval=pomoInterval=null;}
@@ -1603,8 +784,8 @@
       else if(currentTab==="plugg")renderPlugg(v);
       else if(currentTab==="practice")renderPractice(v);
       else if(currentTab==="ord")renderORD(v);
-      else if(currentTab==="math")renderMath(v);
       else if(currentTab==="log")renderLog(v);
+      else if(currentTab==="math")renderMath(v);
       else if(currentTab==="plan")renderPlan(v);
       else renderData(v);
     }
@@ -1620,181 +801,165 @@
       const wc=allWords(p).length;
 
       v.innerHTML=`
-        <section class="card hero-card">
-          <h1>${totQ>0?"Välkommen tillbaka":"Välkommen till HP-Labbet"}</h1>
-          <p>Här kan du läsa på inför provets åtta delprov, träna ordförråd och öva i din egen takt eller med tidtagning. Allt du gör sparas lokalt i din webbläsare.</p>
-          <div class="row" style="margin-top:18px;">
-            <button class="btn btn-primary" type="button" id="dPlugg">Börja plugga</button>
-            <button class="btn" type="button" id="dMix">Starta snabbpass (10 frågor)</button>
-            <button class="btn btn-ghost" type="button" id="dWeak">${weakest?`Träna svagast del (${weakest.k})`:"Välj delprov"}</button>
-          </div>
-        </section>
-
+        <div class="page-intro">
+          <h1>Förbered dig inför Högskoleprovet</h1>
+          <p>Läs korta genomgångar för varje delprov, träna med tidtagning och följ din utveckling i lugn takt.</p>
+        </div>
         <div class="grid-4" style="margin-bottom:18px;">
           <div class="kpi"><div class="kpi-label">Besvarade frågor</div><div class="kpi-val">${totQ}</div><div class="kpi-sub">Träffsäkerhet: ${totQ?acc+" %":"–"}</div></div>
-          <div class="kpi"><div class="kpi-label">Dagar i rad</div><div class="kpi-val">${p.streak} dgr</div><div class="kpi-sub">Nivå ${getLevel(p.xp)} · ${p.xp} XP</div></div>
-          <div class="kpi"><div class="kpi-label">Ord att repetera</div><div class="kpi-val">${due}</div><div class="kpi-sub">Totalt ${wc} ord</div></div>
+          <div class="kpi"><div class="kpi-label">Studiedagar i rad</div><div class="kpi-val">${p.streak} dgr</div><div class="kpi-sub">Nivå ${getLevel(p.xp)} · ${p.xp} XP</div></div>
+          <div class="kpi"><div class="kpi-label">Ord att repetera</div><div class="kpi-val">${due}</div><div class="kpi-sub">Av ${wc} ord totalt</div></div>
           <div class="kpi"><div class="kpi-label">Senaste normerade</div><div class="kpi-val">${latestNorm?fmtNum(latestNorm.normScore,2):"–"}</div><div class="kpi-sub">Mål: ${fmtNum(p.targetScore,2)}</div></div>
         </div>
-
         <div class="card">
-          <div class="between" style="margin-bottom:10px;">
-            <h2 style="margin:0;">Dagens mål</h2>
-            <span class="chip ${goalPct>=100?"chip-ok":"chip-accent"}">${p.todayCount} / ${p.dailyGoal} frågor · ${goalPct} %</span>
-          </div>
+          <div class="between" style="margin-bottom:10px;"><h2>Dagens mål (${p.todayCount} / ${p.dailyGoal} frågor)</h2><span class="chip ${goalPct>=100?"chip-ok":"chip-accent"}">${goalPct} %</span></div>
           <div class="progress"><div style="width:${goalPct}%;"></div></div>
-          <div class="row" style="margin-top:14px;">
-            <button class="btn btn-sm" type="button" id="dOrd">Repetera ordförråd</button>
-            <button class="btn btn-sm" type="button" id="dMis">Gå igenom felsvar (${p.mistakes.length})</button>
+          <div class="row" style="margin-top:16px;">
+            <button class="btn btn-primary" type="button" id="dMix">Starta snabbpass (10 frågor)</button>
+            <button class="btn" type="button" id="dPlugg">Läs genomgångar</button>
+            <button class="btn" type="button" id="dWeak">${weakest?`Träna svagaste (${weakest.k})`:"Blandat pass"}</button>
+            <button class="btn" type="button" id="dOrd">Öva ordförråd</button>
+            <button class="btn" type="button" id="dMis">Repetera felsvar (${p.mistakes.length})</button>
           </div>
         </div>
-
         <div class="grid-2">
           <div class="card">
             <h2>Träffsäkerhet per delprov</h2>
             ${rows.map(r=>`<div class="bar-row"><strong>${r.k}</strong><div class="bar-track"><div class="bar-fill" style="width:${r.pct??0}%;background:${r.pct==null?"var(--border)":(r.pct>=75?"var(--ok)":(r.pct>=50?"var(--warn)":"var(--bad)"))};"></div></div><span class="small muted" style="text-align:right;">${r.pct==null?"–":`${r.pct} % (${r.tot})`}</span></div>`).join("")}
           </div>
           <div class="card">
-            <h2>Provets upplägg</h2>
+            <h2>Provets delar och rekommenderat tempo</h2>
             <div class="table-scroll">
               <table>
-                <thead><tr><th>Delprov</th><th>Per pass</th><th>Rikttid</th><th>Totalt</th></tr></thead>
+                <thead><tr><th>Delprov</th><th>Per pass</th><th>Riktid</th><th>Totalt</th></tr></thead>
                 <tbody>${SEC_KEYS.map(k=>`<tr><td><strong>${k}</strong> <span class="small muted">${SECTIONS[k].part}</span></td><td>${SECTIONS[k].perPass}</td><td>${SECTIONS[k].recMin} min (${SECTIONS[k].recSec} s)</td><td>${SECTIONS[k].total}</td></tr>`).join("")}</tbody>
               </table>
             </div>
-            <p class="small muted" style="margin:10px 0 0;">Det ges inga minuspoäng för fel svar — svara alltid på alla uppgifter.</p>
+            <p class="small muted" style="margin:10px 0 0;">Du får inga minuspoäng för fel svar — se till att alltid fylla i ett svar på varje uppgift.</p>
           </div>
         </div>
-
         <div class="card">
-          <h2>Senaste övningspassen</h2>
-          ${p.history.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Del</th><th>Resultat</th><th>Tid</th></tr></thead><tbody>${p.history.slice(0,8).map(h=>`<tr><td>${esc(h.ts.slice(0,10))}</td><td>${esc(h.sec)}</td><td>${h.correct}/${h.total} (${Math.round(h.correct/h.total*100)} %)</td><td>${h.secs} s</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted" style="margin:0;">Dina avslutade pass visas här så snart du har genomfört ett.</p>`}
+          <h2>Senaste träningspassen</h2>
+          ${p.history.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Delprov</th><th>Resultat</th><th>Tid</th></tr></thead><tbody>${p.history.slice(0,8).map(h=>`<tr><td>${esc(h.ts.slice(0,10))}</td><td>${esc(h.sec)}</td><td>${h.correct} / ${h.total} (${Math.round(h.correct/h.total*100)} %)</td><td>${h.secs} s</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted" style="margin:0;">Inga avslutade pass ännu. Starta ett snabbpass ovan för att komma igång.</p>`}
         </div>`;
-
-      $("#dPlugg").addEventListener("click",()=>{currentTab="plugg";renderNav();renderView();window.scrollTo({top:0});});
       $("#dMix").addEventListener("click",()=>startPractice("ALL",10,false));
-      $("#dWeak").addEventListener("click",()=>{if(weakest)startPractice(weakest.k,10,false);else{currentTab="practice";renderNav();renderView();}});
+      $("#dPlugg").addEventListener("click",()=>{pluggState.activeId=null;currentTab="plugg";renderNav();renderView();});
+      $("#dWeak").addEventListener("click",()=>startPractice(weakest?weakest.k:"ALL",10,false));
       $("#dOrd").addEventListener("click",()=>{currentTab="ord";renderNav();renderView();});
       $("#dMis").addEventListener("click",startMistakes);
     }
 
-    // ======== 2. PLUGGA (SEPARATA GUIDEFILER I plugg/) ========
-    let pluggState = { group:"Alla", activeId:null, search:"" };
-
-    function renderGuideBlock(block){
-      if(typeof block==="string")return`<p>${esc(block)}</p>`;
-      if(!block||typeof block!=="object")return"";
-      if(block.type==="subheading")return`<h4>${esc(block.text)}</h4>`;
-      if(block.type==="list"&&Array.isArray(block.items))return`<ul>${block.items.map(it=>`<li>${esc(it)}</li>`).join("")}</ul>`;
-      if(block.type==="steps"&&Array.isArray(block.items))return`<ol>${block.items.map(it=>`<li>${esc(it)}</li>`).join("")}</ol>`;
-      if(block.type==="callout")return`<div class="guide-callout">${block.title?`<strong>${esc(block.title)}</strong>`:""}${esc(block.text)}</div>`;
-      if(block.type==="example")return`<div class="guide-example">${block.title?`<div class="guide-example-title">${esc(block.title)}</div>`:""}<p>${esc(block.text)}</p>${block.note?`<div class="guide-example-note">${esc(block.note)}</div>`:""}</div>`;
-      if(block.type==="formula")return`<div class="guide-formula">${block.title?`<div class="small muted">${esc(block.title)}</div>`:""}<code>${esc(block.text)}</code></div>`;
-      if(block.type==="table"&&Array.isArray(block.headers)&&Array.isArray(block.rows)){
-        return`<div class="table-scroll" style="margin:14px 0;"><table><thead><tr>${block.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${block.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    // ======== 2. PLUGGA (separerat material från plugg/*.js) ========
+    let pluggState = { activeId: null };
+    function renderPluggBlock(blk){
+      if(!blk)return"";
+      if(blk.type==="p")return`<p>${fmtInline(blk.text)}</p>`;
+      if(blk.type==="h3")return`<h3>${esc(blk.text)}</h3>`;
+      if(blk.type==="ul"&&Array.isArray(blk.items))return`<ul>${blk.items.map(it=>`<li>${fmtInline(it)}</li>`).join("")}</ul>`;
+      if(blk.type==="ol"&&Array.isArray(blk.items))return`<ol>${blk.items.map(it=>`<li>${fmtInline(it)}</li>`).join("")}</ol>`;
+      if(blk.type==="callout")return`<div class="study-callout">${blk.title?`<strong>${esc(blk.title)}</strong>`:""}${fmtInline(blk.text)}</div>`;
+      if(blk.type==="example")return`<div class="study-example">${blk.title?`<div class="study-example-title">${esc(blk.title)}</div>`:""}<div>${fmtInline(blk.text)}</div>${blk.sub?`<div class="small muted" style="margin-top:8px;">${fmtInline(blk.sub)}</div>`:""}</div>`;
+      if(blk.type==="table"&&Array.isArray(blk.headers)&&Array.isArray(blk.rows)){
+        return`<div class="table-scroll" style="margin:16px 0;"><table><thead><tr>${blk.headers.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${blk.rows.map(r=>`<tr>${r.map(c=>`<td>${fmtInline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
       }
       return"";
     }
-
     function renderPlugg(v){
-      if(!PLUGG_GUIDES.length){
+      const items = getPluggItems();
+      if(!items.length){
         v.innerHTML=`
-          <div class="section-head">
-            <h1>Studieguider</h1>
-            <p>Korta genomgångar av provets upplägg, tidsstrategi och samtliga åtta delprov.</p>
+          <div class="page-intro">
+            <h1>Plugga inför provet</h1>
+            <p>Här samlas genomgångar, strategier och vanliga fällor för alla åtta delprov.</p>
           </div>
           <div class="card">
-            <h2>Inga studieguider inlagda ännu</h2>
-            <p class="muted" style="margin:0;">När guiderna läggs till i mappen <code>plugg/</code> visas de automatiskt här med innehållsförteckning och direktlänk till övningsfrågor.</p>
+            <h2>Genomgångarna håller på att fyllas på</h2>
+            <p class="muted" style="margin-bottom:14px;">Just nu finns inga publicerade texter här ännu. Under tiden kan du träna direkt med övningsfrågorna eller slå upp formler.</p>
+            <div class="row">
+              <button class="btn btn-primary" type="button" id="plGoPr">Öva på frågor</button>
+              <button class="btn" type="button" id="plGoMa">Öppna formelblad</button>
+            </div>
           </div>`;
+        $("#plGoPr").addEventListener("click",()=>{currentTab="practice";renderNav();renderView();});
+        $("#plGoMa").addEventListener("click",()=>{currentTab="math";renderNav();renderView();});
         return;
       }
 
-      if(pluggState.activeId){
-        const idx=PLUGG_GUIDES.findIndex(g=>g.id===pluggState.activeId);
-        const guide=idx>=0?PLUGG_GUIDES[idx]:null;
-        if(guide){
-          const prev=idx>0?PLUGG_GUIDES[idx-1]:null;
-          const next=idx<PLUGG_GUIDES.length-1?PLUGG_GUIDES[idx+1]:null;
-          const secs=Array.isArray(guide.sections)?guide.sections:[];
-          const practiceLabel=guide.practiceSec&&guide.practiceSec!=="ALL"?`Öva på ${guide.practiceSec}`:"Starta blandat övningspass";
-          v.innerHTML=`
-            <div class="article-shell">
-              <div style="margin-bottom:14px;">
-                <button type="button" class="btn btn-sm btn-ghost" id="pluggBack">← Alla guider</button>
+      const grouped = groupPluggItems(items);
+      const flatOrder = grouped.flatMap(([,arr])=>arr);
+      const activeIdx = pluggState.activeId ? flatOrder.findIndex(x=>x.id===pluggState.activeId) : -1;
+      const active = activeIdx >= 0 ? flatOrder[activeIdx] : null;
+
+      const sidebar = `
+        <aside class="study-nav" aria-label="Ämnen i pluggsektionen">
+          <div class="study-nav-group">Överblick</div>
+          <button class="study-nav-btn ${!active?"active":""}" type="button" data-pl-id="">Alla genomgångar</button>
+          ${grouped.map(([grp,arr])=>`
+            <div class="study-nav-group">${esc(grp)}</div>
+            ${arr.map(it=>`<button class="study-nav-btn ${active&&active.id===it.id?"active":""}" type="button" data-pl-id="${esc(it.id)}"><span>${esc(it.code?it.code+" · ":"")}${esc(it.title)}</span></button>`).join("")}
+          `).join("")}
+        </aside>`;
+
+      let main="";
+      if(!active){
+        main=`
+          <div class="page-intro">
+            <h1>Plugga inför provet</h1>
+            <p>Välj ett avsnitt för att läsa om hur uppgifterna är uppbyggda, vilka metoder som sparar tid och vilka misstag som är vanligast.</p>
+          </div>
+          ${grouped.map(([grp,arr])=>`
+            <section style="margin-bottom:26px;">
+              <h2 style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 4px;">${esc(grp)}</h2>
+              <div class="study-card-grid">
+                ${arr.map(it=>`
+                  <button class="study-topic-card" type="button" data-pl-id="${esc(it.id)}">
+                    <div class="row" style="gap:8px;margin-bottom:4px;">
+                      ${it.code?`<span class="chip chip-accent">${esc(it.code)}</span>`:""}
+                      ${it.readTime?`<span class="small muted">${esc(it.readTime)}</span>`:""}
+                    </div>
+                    <h3>${esc(it.title)}</h3>
+                    <p>${esc(it.summary||"")}</p>
+                  </button>`).join("")}
               </div>
-              <article class="article-card">
-                <div class="article-kicker">${esc(guide.group||"Guide")}${guide.code?` · ${esc(guide.code)}`:""}${guide.readMin?` · ca ${guide.readMin} min läsning`:""}</div>
-                <h1 class="article-title">${esc(guide.title)}</h1>
-                ${guide.summary?`<p class="article-lead">${esc(guide.summary)}</p>`:""}
-                ${secs.length>=3?`<div class="article-toc"><div class="article-toc-title">Innehåll</div><ol>${secs.map((s,i)=>`<li><button type="button" data-jump="gsec-${i}">${esc(s.heading)}</button></li>`).join("")}</ol></div>`:""}
-                ${secs.map((s,i)=>`<section class="article-section" id="gsec-${i}"><h2>${esc(s.heading)}</h2>${(Array.isArray(s.body)?s.body:[s.body]).map(renderGuideBlock).join("")}</section>`).join("")}
-                <div class="article-footer">
-                  <span class="small muted">Redo att testa det du läst?</span>
-                  <button type="button" class="btn btn-primary btn-sm" id="pluggPractice">${esc(practiceLabel)}</button>
-                </div>
-              </article>
-              ${prev||next?`<div class="article-pager">
-                <div>${prev?`<button type="button" class="btn" style="width:100%;justify-content:flex-start;" data-open-guide="${esc(prev.id)}">← ${esc(prev.title)}</button>`:""}</div>
-                <div>${next?`<button type="button" class="btn" style="width:100%;justify-content:flex-end;" data-open-guide="${esc(next.id)}">${esc(next.title)} →</button>`:""}</div>
-              </div>`:""}
-            </div>`;
-          $("#pluggBack").addEventListener("click",()=>{pluggState.activeId=null;renderView();window.scrollTo({top:0});});
-          $("#pluggPractice").addEventListener("click",()=>startPractice(guide.practiceSec||"ALL",10,false));
-          v.querySelectorAll("[data-jump]").forEach(b=>b.addEventListener("click",()=>{
-            const target=document.getElementById(b.dataset.jump);
-            if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
-          }));
-          v.querySelectorAll("[data-open-guide]").forEach(b=>b.addEventListener("click",()=>{
-            pluggState.activeId=b.dataset.openGuide;
-            renderView();
-            window.scrollTo({top:0});
-          }));
-          return;
-        }
-        pluggState.activeId=null;
+            </section>`).join("")}`;
+      }else{
+        const prev = activeIdx > 0 ? flatOrder[activeIdx-1] : null;
+        const next = activeIdx < flatOrder.length - 1 ? flatOrder[activeIdx+1] : null;
+        const prSec = active.practiceSec || (SECTIONS[active.code] ? active.code : null);
+        main=`
+          <article class="study-article">
+            <div class="study-meta">
+              <button class="btn btn-sm btn-ghost" type="button" data-pl-id="" style="padding-left:0;">← Alla genomgångar</button>
+              ${active.group?`<span>· ${esc(active.group)}</span>`:""}
+              ${active.code?`<span class="chip chip-accent">${esc(active.code)}</span>`:""}
+              ${active.readTime?`<span>${esc(active.readTime)} läsning</span>`:""}
+            </div>
+            <div class="study-prose">
+              <h1>${esc(active.title)}</h1>
+              ${active.summary?`<p class="study-lead">${esc(active.summary)}</p>`:""}
+              ${(Array.isArray(active.sections)?active.sections:[]).map(sec=>`
+                ${sec.heading?`<h2>${esc(sec.heading)}</h2>`:""}
+                ${(Array.isArray(sec.blocks)?sec.blocks:[]).map(renderPluggBlock).join("")}
+              `).join("")}
+            </div>
+            <div class="study-footer-nav">
+              <div class="row">
+                ${prev?`<button class="btn btn-sm" type="button" data-pl-id="${esc(prev.id)}">← ${esc(prev.code||prev.title)}</button>`:""}
+                ${next?`<button class="btn btn-sm" type="button" data-pl-id="${esc(next.id)}">${esc(next.code||next.title)} →</button>`:""}
+              </div>
+              ${prSec?`<button class="btn btn-primary btn-sm" type="button" id="plPractice" data-sec="${esc(prSec)}">${prSec==="ALL"?"Starta blandat övningspass":`Öva på ${esc(prSec)} →`}</button>`:""}
+            </div>
+          </article>`;
       }
 
-      const groups=["Alla",...new Set(PLUGG_GUIDES.map(g=>g.group||"Övrigt"))];
-      const q=pluggState.search.trim().toLowerCase();
-      const filtered=PLUGG_GUIDES.filter(g=>{
-        const okG=pluggState.group==="Alla"||(g.group||"Övrigt")===pluggState.group;
-        if(!okG)return false;
-        if(!q)return true;
-        return [g.title,g.summary,g.code,g.group].some(x=>String(x||"").toLowerCase().includes(q));
-      });
-      const grouped=new Map();
-      filtered.forEach(g=>{const key=g.group||"Övrigt";if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(g);});
-
-      v.innerHTML=`
-        <div class="section-head">
-          <h1>Studieguider</h1>
-          <p>Konkreta genomgångar av provets upplägg, tidsplanering och alla åtta delprov — skrivna för att läsas i lugn och ro innan du övar.</p>
-        </div>
-        <div class="between" style="margin-bottom:22px;gap:12px;">
-          <div class="row">${groups.map(gr=>`<button type="button" class="btn btn-sm ${pluggState.group===gr?"btn-primary":""}" data-pgrp="${esc(gr)}">${esc(gr)}</button>`).join("")}</div>
-          <input type="search" id="pluggSearch" placeholder="Sök guide..." value="${esc(pluggState.search)}" style="max-width:240px;" />
-        </div>
-        ${filtered.length?Array.from(grouped.entries()).map(([gr,items])=>`
-          <section class="guide-group">
-            <h2 class="guide-group-title">${esc(gr)}</h2>
-            <div class="grid-2">
-              ${items.map(g=>`
-                <button type="button" class="guide-card" data-open-guide="${esc(g.id)}">
-                  <div class="guide-card-top">
-                    <span class="chip chip-accent">${esc(g.code||"Guide")}</span>
-                    ${g.readMin?`<span class="small muted">${g.readMin} min</span>`:""}
-                  </div>
-                  <div class="guide-card-title">${esc(g.title)}</div>
-                  ${g.summary?`<p class="guide-card-desc">${esc(g.summary)}</p>`:""}
-                  <div class="guide-card-link">Läs guiden →</div>
-                </button>`).join("")}
-            </div>
-          </section>`).join(""):`<div class="card"><p class="muted" style="margin:0;">Inga guider matchade din filtrering.</p></div>`}`;
-
-      v.querySelectorAll("[data-pgrp]").forEach(b=>b.addEventListener("click",()=>{pluggState.group=b.dataset.pgrp;renderView();}));
-      v.querySelectorAll("[data-open-guide]").forEach(b=>b.addEventListener("click",()=>{pluggState.activeId=b.dataset.openGuide;renderView();window.scrollTo({top:0});}));
-      $("#pluggSearch").addEventListener("input",e=>{pluggState.search=e.target.value;const pos=e.target.selectionStart;renderView();const inp=$("#pluggSearch");if(inp){inp.focus();try{inp.setSelectionRange(pos,pos);}catch(err){}}});
+      v.innerHTML=`<div class="study-layout">${sidebar}<div>${main}</div></div>`;
+      v.querySelectorAll("[data-pl-id]").forEach(b=>b.addEventListener("click",()=>{
+        pluggState.activeId = b.dataset.plId || null;
+        renderView();
+        window.scrollTo({top:0});
+      }));
+      const pb=$("#plPractice");
+      if(pb)pb.addEventListener("click",()=>startPractice(pb.dataset.sec,10,false));
     }
 
     // ======== 3. ÖVA & PROVPASS ========
@@ -1804,8 +969,516 @@
       const p=prof(),used=new Set(),qs=[];
       for(let i=0;i<count;i++)qs.push(generateQuestion(sec,p,used,ordDir));
       sess={mode:sec,qs,idx:0,answered:false,chosen:null,eliminated:new Set(),correct:0,secsLeft:timed?(sec==="ALL"?count*82:count*SECTIONS[sec].recSec):null,elapsed:0,qStart:Date.now(),paused:false,scratchOpen:false,finished:false,isMistakes:false,ordDir};
-      currentTab="practice";renderNav();renderView();startPracticeTimer();window.scrollTo({top:0});
+      currentTab="practice";renderNav();renderView();startPracticeTimer();
     }
     function startMistakes(){
       const p=prof();if(!p.mistakes.length){toast("Inga sparade felsvar ännu.");return;}
-      sess={mode:"Felsvar",qs:p.mistakes.slice(0,15).map(m=>({...m})),idx:0,answered:false
+      sess={mode:"Felsvar",qs:p.mistakes.slice(0,15).map(m=>({...m})),idx:0,answered:false,chosen:null,eliminated:new Set(),correct:0,secsLeft:null,elapsed:0,qStart:Date.now(),paused:false,scratchOpen:false,finished:false,isMistakes:true};
+      currentTab="practice";renderNav();renderView();startPracticeTimer();
+    }
+    function startPracticeTimer(){
+      clearInterval(practiceInterval);
+      practiceInterval=setInterval(()=>{if(!sess||sess.paused||sess.finished)return;sess.elapsed+=1;if(sess.secsLeft!==null){sess.secsLeft-=1;if(sess.secsLeft<=0){sess.secsLeft=0;finishSession();return;}}const t=$("#pTimer");if(t)t.textContent=formatClock(sess.secsLeft!==null?sess.secsLeft:sess.elapsed);},1000);
+    }
+    function finishSession(){
+      clearInterval(practiceInterval);sess.finished=true;const p=prof();
+      p.history.unshift({ts:new Date().toISOString(),sec:sess.mode,correct:sess.correct,total:sess.qs.length,secs:sess.elapsed});
+      if(p.history.length>40)p.history.length=40;saveState();renderView();
+    }
+    function renderPractice(v){
+      const p=prof();
+      if(!sess){
+        v.innerHTML=`
+          <div class="page-intro">
+            <h1>Öva & provpass</h1>
+            <p>Välj ett delprov eller blanda alla delar. Frågorna lottas fram så att inga uppgifter upprepas under samma pass.</p>
+          </div>
+          <div class="card">
+            <h2>Anpassa ditt pass</h2>
+            <p class="muted" style="margin:0 0 14px;">Kortkommandon: <code>1–5</code> eller <code>A–E</code> svarar, <code>Enter</code> går vidare och <code>K</code> visar kladdtavlan.</p>
+            <div class="grid-4">
+              <div><label for="pSec">Delprov</label><select id="pSec"><option value="ALL">Alla delprov (blandat)</option>${SEC_KEYS.map(k=>`<option value="${k}">${k} – ${SECTIONS[k].name}</option>`).join("")}</select></div>
+              <div><label for="pLen">Antal frågor</label><select id="pLen"><option value="5">5 frågor</option><option value="10" selected>10 frågor</option><option value="20">20 frågor</option><option value="40">40 frågor (hel passlängd)</option></select></div>
+              <div><label for="pTimed">Tidtagning</label><select id="pTimed"><option value="0">Fri tid</option><option value="1">Riktigt provtempo</option></select></div>
+              <div><label for="pOrdDir">Ordriktning (ORD)</label><select id="pOrdDir"><option value="w2m">Ord → Betydelse</option><option value="m2w">Betydelse → Ord</option><option value="mix">Blandat</option></select></div>
+            </div>
+            <div class="row" style="margin-top:16px;">
+              <button class="btn btn-primary" type="button" id="btnStart">Starta pass</button>
+              <button class="btn" type="button" id="btnMis">Repetera felsvar (${p.mistakes.length})</button>
+              ${p.mistakes.length?`<button class="btn btn-sm btn-ghost" type="button" id="btnClrMis">Rensa felsvar</button>`:""}
+            </div>
+          </div>
+          <div class="card">
+            <h3>Snabbstart per delprov</h3>
+            <div class="row" style="margin-top:10px;">
+              ${SEC_KEYS.map(k=>`<button class="btn btn-sm" type="button" data-q="${k}">${k} (10 fr)</button>`).join("")}
+              <button class="btn btn-sm" type="button" data-q="ORD30">ORD (30 fr)</button>
+              <button class="btn btn-sm" type="button" data-q="NOG20">NOG (20 fr)</button>
+            </div>
+          </div>`;
+        $("#btnStart").addEventListener("click",()=>startPractice($("#pSec").value,Number($("#pLen").value),$("#pTimed").value==="1",$("#pOrdDir").value));
+        $("#btnMis").addEventListener("click",startMistakes);
+        const c=$("#btnClrMis");if(c)c.addEventListener("click",()=>{p.mistakes=[];saveState();renderView();toast("Felsvar rensade.");});
+        v.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
+          const q=b.dataset.q;if(q==="ORD30")startPractice("ORD",30,false,$("#pOrdDir").value);else if(q==="NOG20")startPractice("NOG",20,false);else startPractice(q,10,false,$("#pOrdDir").value);
+        }));
+        return;
+      }
+      if(sess.finished){
+        const pct=Math.round(sess.correct/Math.max(1,sess.qs.length)*100);
+        v.innerHTML=`
+          <div class="card" style="text-align:center;padding:36px 20px;">
+            <h2>Passet är klart (${esc(sess.mode)})</h2>
+            <div class="timer-big" style="margin:10px 0;color:${pct>=70?"var(--ok)":(pct>=45?"var(--warn)":"var(--bad)")};">${sess.correct} / ${sess.qs.length}</div>
+            <p class="muted">${pct} % rätt · Tid: ${formatClock(sess.elapsed)} · Snitt: ${Math.round(sess.elapsed/Math.max(1,sess.qs.length))} s per fråga</p>
+            <div class="row" style="justify-content:center;margin-top:20px;">
+              <button class="btn btn-primary" type="button" id="bAg">Ett till pass</button>
+              <button class="btn" type="button" id="bBk">Byt delprov</button>
+              <button class="btn" type="button" id="bDs">Till översikten</button>
+            </div>
+          </div>`;
+        $("#bAg").addEventListener("click",()=>sess.mode==="Felsvar"?startMistakes():startPractice(sess.mode,sess.qs.length,sess.secsLeft!==null,sess.ordDir||"w2m"));
+        $("#bBk").addEventListener("click",()=>{sess=null;renderView();});
+        $("#bDs").addEventListener("click",()=>{sess=null;currentTab="dash";renderNav();renderView();});
+        return;
+      }
+      const q=sess.qs[sess.idx];
+      let extra="";
+      if(q.passage)extra+=`<div class="q-passage"><strong>${esc(q.passageTitle||"")}</strong>${esc(q.passage)}</div>`;
+      if(q.visual)extra+=`<div class="q-visual">${q.visual}</div>`;
+      if(q.kva)extra+=`<div class="kva-box"><div class="kva-col"><div class="lbl">Kvantitet I</div><div class="val">${esc(q.kva[0])}</div></div><div class="kva-col"><div class="lbl">Kvantitet II</div><div class="val">${esc(q.kva[1])}</div></div></div>`;
+      if(q.nog)extra+=`<div class="q-visual"><div><strong>(1)</strong> ${esc(q.nog[0])}</div><div style="margin-top:8px;"><strong>(2)</strong> ${esc(q.nog[1])}</div></div><p class="small muted" style="margin:4px 0 0;">Tillräcklig information erhålls:</p>`;
+      const optsHtml=q.opts.map((o,i)=>{
+        let cls="opt-btn";if(sess.answered){if(i===q.ans)cls+=" correct";else if(i===sess.chosen)cls+=" wrong";}else if(sess.eliminated.has(i))cls+=" eliminated";
+        return`<div class="opt-row"><button class="${cls}" type="button" data-opt="${i}" ${sess.answered?"disabled":""}><span class="opt-key">${KEYS[i]}</span><span>${esc(o)}</span></button>${sess.answered?"":`<button class="elim-btn" type="button" data-elim="${i}" title="Stryk alternativ" aria-label="Stryk alternativ ${KEYS[i]}">×</button>`}</div>`;
+      }).join("");
+      v.innerHTML=`
+        <div class="card">
+          <div class="between" style="margin-bottom:10px;">
+            <div class="row">
+              <span class="chip chip-accent">${esc(q.sec)}</span>
+              <span class="small muted">Fråga ${sess.idx+1} av ${sess.qs.length}</span>
+              <span class="small muted">· Riktid: ~${SECTIONS[q.sec]?SECTIONS[q.sec].recSec:60} s</span>
+            </div>
+            <div class="row">
+              <strong id="pTimer" style="font-variant-numeric:tabular-nums;">${formatClock(sess.secsLeft!==null?sess.secsLeft:sess.elapsed)}</strong>
+              <button class="btn btn-sm" type="button" id="bPa">${sess.paused?"Fortsätt":"Pausa"}</button>
+              <button class="btn btn-sm" type="button" id="bSc">${sess.scratchOpen?"Dölj kladd":"Kladdtavla"}</button>
+              <button class="btn btn-sm btn-ghost" type="button" id="bQu">Avsluta</button>
+            </div>
+          </div>
+          <div class="progress" style="margin-bottom:18px;"><div style="width:${Math.round(sess.idx/sess.qs.length*100)}%;"></div></div>
+          <h2 class="q-stem">${esc(q.prompt)}</h2>
+          ${extra}
+          <div class="opt-list">${optsHtml}</div>
+          ${sess.answered?`
+            <div class="exp-box">
+              <strong>${sess.chosen===q.ans?"Rätt svar.":`Fel svar — rätt alternativ är ${KEYS[q.ans]}.`}</strong>
+              <div style="margin-top:4px;">${esc(q.exp)}</div>
+            </div>
+            <div class="between" style="margin-top:14px;">
+              <button class="btn btn-sm" type="button" id="bSvM">Spara till felsvar</button>
+              <button class="btn btn-primary" type="button" id="bNx">${sess.idx+1>=sess.qs.length?"Visa resultat":"Nästa fråga →"}</button>
+            </div>`:""}
+          <div class="scratch-wrap ${sess.scratchOpen?"":"hidden"}">
+            <div class="scratch-bar">
+              <span class="small muted"><strong>Kladdtavla</strong> (rita med mus eller finger)</span>
+              <div class="row">
+                <button class="btn btn-sm" type="button" data-ink="#1f2421">Mörk</button>
+                <button class="btn btn-sm" type="button" data-ink="#2f5d50">Grön</button>
+                <button class="btn btn-sm" type="button" data-ink="#a23e3b">Röd</button>
+                <button class="btn btn-sm" type="button" id="bClrC">Rensa</button>
+              </div>
+            </div>
+            <canvas id="scratchCanvas"></canvas>
+          </div>
+        </div>`;
+      v.querySelectorAll("[data-opt]").forEach(b=>b.addEventListener("click",()=>answerQ(Number(b.dataset.opt))));
+      v.querySelectorAll("[data-elim]").forEach(b=>b.addEventListener("click",()=>{const i=Number(b.dataset.elim);sess.eliminated.has(i)?sess.eliminated.delete(i):sess.eliminated.add(i);renderView();}));
+      $("#bPa").addEventListener("click",()=>{sess.paused=!sess.paused;renderView();});
+      $("#bSc").addEventListener("click",()=>{sess.scratchOpen=!sess.scratchOpen;renderView();});
+      $("#bQu").addEventListener("click",()=>{stopAllTimers();sess=null;renderView();});
+      if(sess.answered){
+        $("#bNx").addEventListener("click",nextQ);
+        $("#bSvM").addEventListener("click",()=>{const pp=prof();if(!pp.mistakes.some(m=>m.prompt===q.prompt)){pp.mistakes.unshift({...q,id:uid(),ts:Date.now()});if(pp.mistakes.length>80)pp.mistakes.length=80;saveState();}toast("Sparad i felsvar.");});
+      }
+      if(sess.scratchOpen)initScratch();
+    }
+    function answerQ(i){
+      if(!sess||sess.answered||sess.finished)return;const q=sess.qs[sess.idx];sess.answered=true;sess.chosen=i;const p=prof(),s=p.stats[q.sec]||(p.stats[q.sec]={c:0,w:0,t:0});
+      s.t+=Math.max(1,Math.round((Date.now()-sess.qStart)/1000));
+      if(i===q.ans){s.c+=1;sess.correct+=1;if(sess.isMistakes)p.mistakes=p.mistakes.filter(m=>m.prompt!==q.prompt);recordStudyActivity(p,15,1);}
+      else{s.w+=1;if(!p.mistakes.some(m=>m.prompt===q.prompt)){p.mistakes.unshift({...q,id:uid(),ts:Date.now()});if(p.mistakes.length>80)p.mistakes.length=80;}recordStudyActivity(p,4,1);}
+      renderView();
+    }
+    function nextQ(){if(!sess)return;if(sess.idx+1>=sess.qs.length){finishSession();return;}sess.idx+=1;sess.answered=false;sess.chosen=null;sess.eliminated=new Set();sess.qStart=Date.now();renderView();}
+    function initScratch(){
+      const cv=$("#scratchCanvas");if(!cv)return;const r=cv.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);
+      cv.width=Math.max(300,Math.floor(r.width*dpr));cv.height=Math.floor(220*dpr);const ctx=cv.getContext("2d");
+      ctx.scale(dpr,dpr);ctx.lineCap=ctx.lineJoin="round";ctx.lineWidth=2.4;let ink="#1f2421",draw=false,lx=0,ly=0;
+      const gp=e=>{const b=cv.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top};};
+      cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);draw=true;const p=gp(e);lx=p.x;ly=p.y;});
+      cv.addEventListener("pointermove",e=>{if(!draw)return;const p=gp(e);ctx.strokeStyle=ink;ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(p.x,p.y);ctx.stroke();lx=p.x;ly=p.y;});
+      cv.addEventListener("pointerup",()=>draw=false);cv.addEventListener("pointercancel",()=>draw=false);
+      document.querySelectorAll("[data-ink]").forEach(b=>b.addEventListener("click",()=>ink=b.dataset.ink));
+      const cl=$("#bClrC");if(cl)cl.addEventListener("click",()=>ctx.clearRect(0,0,r.width,220));
+    }
+
+    // ======== 4. ORDFÖRRÅD ========
+    let ordState={sub:"cards",filter:"due",revealed:false,currentWord:null,search:"",page:0};
+    function parseBulkWords(raw){
+      const out=[],txt=String(raw||"").trim();if(!txt)return out;
+      if(txt.startsWith("[")){
+        try{const arr=JSON.parse(txt);if(Array.isArray(arr)){arr.forEach(r=>{if(Array.isArray(r)&&r[0]&&r[1])out.push({w:String(r[0]).trim(),m:String(r[1]).trim(),ex:r[2]?String(r[2]).trim():""});else if(r&&r.w&&r.m)out.push({w:String(r.w).trim(),m:String(r.m).trim(),ex:r.ex?String(r.ex).trim():""});});return out;}}catch(e){}
+      }
+      txt.split(/\r?\n/).forEach(line=>{
+        const l=line.trim();if(!l||l.startsWith("//")||l.startsWith("#"))return;
+        const m=l.match(/^\["([^"]+)"\s*,\s*"([^"]+)"(?:\s*,\s*"([^"]*)")?\]/);
+        if(m){out.push({w:m[1].trim(),m:m[2].trim(),ex:m[3]||""});return;}
+        const parts=l.split(/\t|;|\s=\s|:\s+/);
+        if(parts.length>=2&&parts[0].trim()&&parts[1].trim())out.push({w:parts[0].trim(),m:parts[1].trim(),ex:parts[2]?parts[2].trim():""});
+      });
+      return out;
+    }
+    function renderORD(v){
+      const p=prof(),words=allWords(p),now=Date.now();
+      const dueList=words.filter(w=>!p.sm2[w.w]||p.sm2[w.w].due<=now);
+      const mastered=words.filter(w=>p.sm2[w.w]&&p.sm2[w.w].interval>=14);
+      const list=ordState.filter==="due"?dueList:ordState.filter==="mastered"?mastered:ordState.filter==="new"?words.filter(w=>!p.sm2[w.w]):words;
+      if(!ordState.currentWord||!list.some(w=>w.w===ordState.currentWord.w)){ordState.currentWord=list[0]||null;ordState.revealed=false;}
+      const cw=ordState.currentWord,meta=cw?p.sm2[cw.w]:null;
+
+      let bodyHtml="";
+      if(ordState.sub==="cards"){
+        bodyHtml=`
+          <div class="row" style="margin-bottom:14px;">
+            <button class="btn btn-sm ${ordState.filter==="due"?"btn-primary":""}" type="button" data-of="due">Att repetera (${dueList.length})</button>
+            <button class="btn btn-sm ${ordState.filter==="new"?"btn-primary":""}" type="button" data-of="new">Nya</button>
+            <button class="btn btn-sm ${ordState.filter==="mastered"?"btn-primary":""}" type="button" data-of="mastered">Behärskade (${mastered.length})</button>
+            <button class="btn btn-sm ${ordState.filter==="all"?"btn-primary":""}" type="button" data-of="all">Alla (${words.length})</button>
+          </div>
+          ${!cw?`<div class="flashcard" style="cursor:default;"><div class="flash-word" style="font-size:1.3rem;">Inga kort kvar i det här filtret.</div></div>`:`
+            <div class="flashcard" id="flashCard" tabindex="0">
+              <div class="small muted">${meta?`Intervall: ${meta.interval} dgr · Repetition ${meta.rep}`:"Nytt ord"}${cw.custom?" · Eget":""}</div>
+              <div class="flash-word" style="margin-top:10px;">${esc(cw.w)}</div>
+              ${ordState.revealed?`<div class="flash-mean">${esc(cw.m)}</div>${cw.ex?`<div class="flash-ex">"${esc(cw.ex)}"</div>`:""}`:`<div class="muted" style="margin-top:14px;">Klicka eller tryck Mellanslag för att visa betydelsen</div>`}
+            </div>
+            <div class="row" style="justify-content:center;margin-top:14px;">${!ordState.revealed?`<button class="btn btn-primary" type="button" id="btnRev">Visa betydelse</button>`:`<button class="btn btn-bad" type="button" data-q="0">Igen</button><button class="btn btn-warn" type="button" data-q="1">Svårt</button><button class="btn btn-ok" type="button" data-q="2">Bra</button><button class="btn btn-primary" type="button" data-q="3">Lätt</button>`}</div>`}`;
+      }else if(ordState.sub==="dict"){
+        bodyHtml=`
+          <div class="row" style="margin-bottom:12px;">
+            <input type="search" id="dictSearch" placeholder="Sök bland ${words.length} ord eller betydelser..." value="${esc(ordState.search)}" style="flex:1;min-width:200px;"/>
+            <span class="small muted" id="dictMeta"></span>
+          </div>
+          <div class="table-scroll"><table><thead><tr><th>Ord</th><th>Betydelse</th><th>Status</th></tr></thead><tbody id="dictBody"></tbody></table></div>
+          <div class="between" style="margin-top:12px;"><button class="btn btn-sm" type="button" id="dictPrev">← Föregående</button><span class="small muted" id="dictPage"></span><button class="btn btn-sm" type="button" id="dictNext">Nästa →</button></div>`;
+      }else{
+        bodyHtml=`
+          <h3>Lägg till ett ord</h3>
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div><label for="nW">Ord</label><input type="text" id="nW" placeholder="t.ex. koncis"/></div>
+            <div><label for="nM">Betydelse</label><input type="text" id="nM" placeholder="kortfattad och kärnfull"/></div>
+            <div><label for="nE">Exempelmening (valfritt)</label><input type="text" id="nE" placeholder="En koncis text..."/></div>
+          </div>
+          <button class="btn btn-primary btn-sm" type="button" id="btnOneW" style="margin-bottom:20px;">Spara ord</button>
+          <h3>Lägg till flera ord på en gång</h3>
+          <p class="small muted">Stödjer radformaten <code>ord;betydelse</code>, <code>ord;betydelse;exempel</code>, tab-separerad text från kalkylark samt JSON-listor. Dubbletter hoppas över automatiskt.</p>
+          <textarea id="bulkTxt" placeholder="abrupt;plötslig, tvär&#10;salient;framträdande, påfallande"></textarea>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-primary" type="button" id="btnBulk">Importera text</button>
+            <label class="btn" style="margin:0;color:var(--text);">Ladda upp fil (.txt, .csv, .json)<input type="file" id="bulkFile" accept=".txt,.csv,.tsv,.json" class="hidden"/></label>
+            ${(p.customWords||[]).length?`<button class="btn btn-sm btn-bad" type="button" id="btnClrCustom">Rensa egna ord (${p.customWords.length})</button>`:""}
+          </div>`;
+      }
+
+      v.innerHTML=`
+        <div class="page-intro">
+          <h1>Ordförråd</h1>
+          <p>Träna ord med anpassade repetitionsintervall, sök i hela ordlistan eller lägg till egna glosor.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="kpi"><div class="kpi-label">Att repetera nu</div><div class="kpi-val">${dueList.length}</div></div>
+          <div class="kpi"><div class="kpi-label">Behärskade (14+ dgr)</div><div class="kpi-val">${mastered.length}</div></div>
+          <div class="kpi"><div class="kpi-label">Totalt i ordlistan</div><div class="kpi-val">${words.length}</div><div class="kpi-sub">${(p.customWords||[]).length} egna ord</div></div>
+        </div>
+        <div class="card">
+          <div class="row" style="margin-bottom:16px;">
+            <button class="btn btn-sm ${ordState.sub==="cards"?"btn-primary":""}" type="button" data-osub="cards">Gloskort</button>
+            <button class="btn btn-sm ${ordState.sub==="dict"?"btn-primary":""}" type="button" data-osub="dict">Ordlista (${words.length})</button>
+            <button class="btn btn-sm ${ordState.sub==="import"?"btn-primary":""}" type="button" data-osub="import">Lägg till ord</button>
+          </div>
+          ${bodyHtml}
+        </div>`;
+
+      v.querySelectorAll("[data-osub]").forEach(b=>b.addEventListener("click",()=>{ordState.sub=b.dataset.osub;renderView();}));
+      if(ordState.sub==="cards"){
+        v.querySelectorAll("[data-of]").forEach(b=>b.addEventListener("click",()=>{ordState.filter=b.dataset.of;ordState.currentWord=null;ordState.revealed=false;renderView();}));
+        const fc=$("#flashCard");if(fc)fc.addEventListener("click",()=>{ordState.revealed=!ordState.revealed;renderView();});
+        const rv=$("#btnRev");if(rv)rv.addEventListener("click",()=>{ordState.revealed=true;renderView();});
+        v.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
+          const q=Number(b.dataset.q);p.sm2[cw.w]=sm2Next(p.sm2[cw.w],q);recordStudyActivity(p,q===0?2:8,1);ordState.revealed=false;
+          const up=allWords(p),nx=ordState.filter==="due"?up.filter(x=>!p.sm2[x.w]||p.sm2[x.w].due<=Date.now()):list.filter(x=>x.w!==cw.w);
+          ordState.currentWord=nx[0]||null;renderView();
+        }));
+      }else if(ordState.sub==="dict"){
+        const paint=()=>{
+          const q=ordState.search.trim().toLowerCase();
+          const filtered=q?words.filter(x=>x.w.toLowerCase().includes(q)||x.m.toLowerCase().includes(q)):words;
+          const per=50,maxP=Math.max(0,Math.ceil(filtered.length/per)-1);
+          ordState.page=Math.min(ordState.page,maxP);
+          const slice=filtered.slice(ordState.page*per,(ordState.page+1)*per);
+          $("#dictMeta").textContent=`${filtered.length} träffar`;
+          $("#dictPage").textContent=`Sida ${ordState.page+1} / ${maxP+1}`;
+          $("#dictBody").innerHTML=slice.map(x=>{const m=p.sm2[x.w];return`<tr><td><strong>${esc(x.w)}</strong>${x.custom?` <span class="chip small">Eget</span>`:""}</td><td>${esc(x.m)}</td><td class="small muted">${m?`${m.interval} dgr`:"Ny"}</td></tr>`;}).join("")||`<tr><td colspan="3" class="muted">Inga ord matchade sökningen.</td></tr>`;
+        };
+        paint();
+        $("#dictSearch").addEventListener("input",e=>{ordState.search=e.target.value;ordState.page=0;paint();});
+        $("#dictPrev").addEventListener("click",()=>{if(ordState.page>0){ordState.page-=1;paint();}});
+        $("#dictNext").addEventListener("click",()=>{ordState.page+=1;paint();});
+      }else{
+        const addBulk=items=>{
+          const have=new Set(allWords(p).map(x=>x.w.toLowerCase()));let added=0,skip=0;
+          items.forEach(it=>{const k=it.w.toLowerCase();if(!k||have.has(k)){skip++;return;}have.add(k);p.customWords.push(it);added++;});
+          saveState();updateHeader();toast(`Lade till ${added} nya ord (${skip} dubbletter hoppades över).`);renderView();
+        };
+        $("#btnOneW").addEventListener("click",()=>{const w=$("#nW").value.trim(),m=$("#nM").value.trim(),ex=$("#nE").value.trim();if(!w||!m){toast("Fyll i både ord och betydelse.");return;}addBulk([{w,m,ex}]);});
+        $("#btnBulk").addEventListener("click",()=>{const parsed=parseBulkWords($("#bulkTxt").value);if(!parsed.length){toast("Hittade inga giltiga ordpar.");return;}addBulk(parsed);});
+        $("#bulkFile").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{const parsed=parseBulkWords(String(r.result));if(!parsed.length){toast("Kunde inte tolka filen.");return;}addBulk(parsed);};r.readAsText(f);});
+        const cc=$("#btnClrCustom");if(cc)cc.addEventListener("click",()=>{if(!confirm("Rensa alla egna ord i den här profilen?"))return;p.customWords=[];saveState();updateHeader();renderView();});
+      }
+    }
+
+    // ======== 5. RESULTATLOGG ========
+    function renderLog(v){
+      const p=prof(),sorted=[...p.scoreLog].sort((a,b)=>a.date.localeCompare(b.date));
+      const normRows=sorted.filter(x=>x.normScore!==""&&x.normScore!=null),norms=normRows.map(x=>Number(x.normScore));
+      const best=norms.length?Math.max(...norms):null,avg=norms.length?norms.reduce((a,b)=>a+b,0)/norms.length:null;
+      let chart=`<p class="muted" style="margin:0;">Lägg in minst ett prov med normerad poäng (0,00–2,00) för att se din utvecklingskurva.</p>`;
+      if(normRows.length){
+        const W=560,H=180,pL=42,pR=16,pT=18,pB=30,pW=W-pL-pR,pH=H-pT-pB;let body="";
+        [0,0.5,1,1.5,2].forEach(val=>{const y=pT+pH-(val/2)*pH;body+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="currentColor" stroke-opacity=".15"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".7">${fmtNum(val,1)}</text>`;});
+        const yT=pT+pH-(p.targetScore/2)*pH;body+=`<line x1="${pL}" y1="${yT}" x2="${W-pR}" y2="${yT}" stroke="var(--warn)" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-pR-2}" y="${Math.max(12,yT-4)}" text-anchor="end" font-size="10" fill="var(--warn)">Mål ${fmtNum(p.targetScore,2)}</text>`;
+        const pts=normRows.map((r,i)=>({x:normRows.length===1?pL+pW/2:pL+i/(normRows.length-1)*pW,y:pT+pH-(Math.max(0,Math.min(2,Number(r.normScore)))/2)*pH,r}));
+        if(pts.length>1)body+=`<polyline points="${pts.map(c=>`${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.5"/>`;
+        pts.forEach(c=>{body+=`<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.5" fill="var(--accent)"/><text x="${c.x.toFixed(1)}" y="${(c.y-8).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">${fmtNum(c.r.normScore,2)}</text><text x="${c.x.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10" fill="currentColor" opacity=".7">${esc(c.r.date.slice(5))}</text>`;});
+        chart=`<svg class="svg-chart" viewBox="0 0 ${W} ${H}">${body}</svg>`;
+      }
+      v.innerHTML=`
+        <div class="page-intro">
+          <h1>Resultatlogg</h1>
+          <p>Spara dina resultat från gamla högskoleprov eller egna pass och se hur du närmar dig ditt mål.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="kpi"><div class="kpi-label">Bästa normerade</div><div class="kpi-val">${best!=null?fmtNum(best,2):"–"}</div></div>
+          <div class="kpi"><div class="kpi-label">Snitt (normerat)</div><div class="kpi-val">${avg!=null?fmtNum(avg,2):"–"}</div></div>
+          <div class="kpi"><div class="kpi-label">Kvar till mål (${fmtNum(p.targetScore,2)})</div><div class="kpi-val">${best!=null?fmtNum(Math.max(0,p.targetScore-best),2):"–"}</div></div>
+        </div>
+        <div class="card">
+          <h2>Utvecklingskurva</h2>
+          ${chart}
+          <p class="small muted" style="margin:8px 0 0;">Normeringstabellen skiljer sig mellan provtillfällen — hämta normerad poäng hos <a href="https://www.studera.nu/" target="_blank" rel="noopener noreferrer">studera.nu</a> (UHR).</p>
+        </div>
+        <div class="card">
+          <h2>Lägg till provresultat</h2>
+          <div class="grid-4" style="margin-bottom:12px;">
+            <div><label for="lDate">Datum</label><input type="date" id="lDate" value="${todayStr()}"/></div>
+            <div><label for="lLabel">Prov (t.ex. VT 2026)</label><input type="text" id="lLabel" placeholder="Eget provpass"/></div>
+            <div><label for="lNorm">Normerad (0,00–2,00)</label><input type="number" id="lNorm" min="0" max="2" step="0.05" placeholder="t.ex. 1.35"/></div>
+            <div><label for="lNote">Anteckning</label><input type="text" id="lNote" placeholder="Tidsbrist på DTK"/></div>
+          </div>
+          <div class="grid-4">
+            <div><label for="lXYZ">XYZ (0–24)</label><input type="number" id="lXYZ" min="0" max="24" value="0"/></div>
+            <div><label for="lKVA">KVA (0–20)</label><input type="number" id="lKVA" min="0" max="20" value="0"/></div>
+            <div><label for="lNOG">NOG (0–12)</label><input type="number" id="lNOG" min="0" max="12" value="0"/></div>
+            <div><label for="lDTK">DTK (0–24)</label><input type="number" id="lDTK" min="0" max="24" value="0"/></div>
+            <div><label for="lORD">ORD (0–20)</label><input type="number" id="lORD" min="0" max="20" value="0"/></div>
+            <div><label for="lLAS">LÄS (0–20)</label><input type="number" id="lLAS" min="0" max="20" value="0"/></div>
+            <div><label for="lMEK">MEK (0–20)</label><input type="number" id="lMEK" min="0" max="20" value="0"/></div>
+            <div><label for="lELF">ELF (0–20)</label><input type="number" id="lELF" min="0" max="20" value="0"/></div>
+          </div>
+          <button class="btn btn-primary" type="button" id="btnAddLog" style="margin-top:16px;">Spara resultat</button>
+        </div>
+        <div class="card">
+          <div class="between" style="margin-bottom:10px;"><h2>Sparade resultat (${p.scoreLog.length})</h2>${p.scoreLog.length?`<button class="btn btn-sm" type="button" id="btnCsv">Exportera CSV</button>`:""}</div>
+          ${p.scoreLog.length?`<div class="table-scroll"><table><thead><tr><th>Datum</th><th>Prov</th><th>Kvant</th><th>Verbal</th><th>Totalt</th><th>Norm</th><th></th></tr></thead><tbody>${[...p.scoreLog].reverse().map(r=>{const kv=r.xyz+r.kva+r.nog+r.dtk,vb=r.ord+r.las+r.mek+r.elf;return`<tr><td>${esc(r.date)}</td><td><strong>${esc(r.label)}</strong>${r.note?`<div class="small muted">${esc(r.note)}</div>`:""}</td><td>${kv}/80</td><td>${vb}/80</td><td><strong>${kv+vb}/160</strong></td><td>${r.normScore!==""&&r.normScore!=null?fmtNum(r.normScore,2):"–"}</td><td><button class="btn btn-sm btn-ghost" type="button" data-dl="${esc(r.id)}">Ta bort</button></td></tr>`;}).join("")}</tbody></table></div>`:`<p class="muted" style="margin:0;">Inga sparade resultat ännu.</p>`}
+        </div>`;
+      $("#btnAddLog").addEventListener("click",()=>{
+        const n=id=>Math.max(0,Number($(id).value)||0),nr=$("#lNorm").value.trim();
+        p.scoreLog.push({id:uid(),date:$("#lDate").value||todayStr(),label:$("#lLabel").value.trim()||"HP-pass",note:$("#lNote").value.trim(),normScore:nr===""?"":Math.min(2,Math.max(0,Number(nr))),xyz:Math.min(24,n("#lXYZ")),kva:Math.min(20,n("#lKVA")),nog:Math.min(12,n("#lNOG")),dtk:Math.min(24,n("#lDTK")),ord:Math.min(20,n("#lORD")),las:Math.min(20,n("#lLAS")),mek:Math.min(20,n("#lMEK")),elf:Math.min(20,n("#lELF"))});
+        saveState();toast("Resultat sparat.");renderView();
+      });
+      v.querySelectorAll("[data-dl]").forEach(b=>b.addEventListener("click",()=>{p.scoreLog=p.scoreLog.filter(x=>x.id!==b.dataset.dl);saveState();renderView();}));
+      const cb=$("#btnCsv");if(cb)cb.addEventListener("click",()=>{
+        const h="Datum,Namn,XYZ,KVA,NOG,DTK,ORD,LAS,MEK,ELF,Totalt,Normerad,Kommentar\n";
+        const b=p.scoreLog.map(r=>[r.date,`"${String(r.label).replace(/"/g,'""')}"`,r.xyz,r.kva,r.nog,r.dtk,r.ord,r.las,r.mek,r.elf,r.xyz+r.kva+r.nog+r.dtk+r.ord+r.las+r.mek+r.elf,r.normScore,`"${String(r.note||"").replace(/"/g,'""')}"`].join(",")).join("\n");
+        downloadFile("hp-labbet-resultat.csv",h+b,"text/csv;charset=utf-8");
+      });
+    }
+
+    // ======== 6. FORMLER & HUVUDRÄKNING ========
+    let drill={active:false,left:60,score:0,q:null,catFilter:"Alla"};
+    function makeDrillQ(){
+      const t=randInt(0,6);
+      if(t===0){const a=randInt(12,29),b=randInt(3,9);return{text:`${a} × ${b} = ?`,ans:a*b};}
+      if(t===1){const p=pick([5,10,15,20,25,30,50]),n=pick([40,60,80,120,160,200,240,320,400]);return{text:`${p} % av ${n} = ?`,ans:p*n/100};}
+      if(t===2){const a=randInt(6,22);return{text:`${a}² = ?`,ans:a*a};}
+      if(t===3){const a=randInt(4,16);return{text:`√${a*a} = ?`,ans:a};}
+      if(t===4){const a=randInt(48,195),b=randInt(19,68);return{text:`${a} + ${b} = ?`,ans:a+b};}
+      if(t===5){const a=randInt(6,15),b=randInt(3,12);return{text:`${a*b} / ${b} = ?`,ans:a};}
+      const a=randInt(90,260),b=randInt(18,75);return{text:`${a} − ${b} = ?`,ans:a-b};
+    }
+    function renderMath(v){
+      const p=prof(),cats=["Alla",...new Set(FORMULAS.map(f=>f.cat))],shown=drill.catFilter==="Alla"?FORMULAS:FORMULAS.filter(f=>f.cat===drill.catFilter);
+      v.innerHTML=`
+        <div class="page-intro">
+          <h1>Formler & huvudräkning</h1>
+          <p>Träna upp räknetempot utan miniräknare och ha de viktigaste sambanden samlade på ett ställe.</p>
+        </div>
+        <div class="card">
+          <div class="between" style="margin-bottom:12px;">
+            <div>
+              <h2>Huvudräkning på 60 sekunder</h2>
+              <div class="small muted">Rekord: <strong>${p.drillBest||0} rätt</strong></div>
+            </div>
+            ${drill.active?`<div class="timer-big" style="font-size:1.8rem;" id="dTime">${drill.left} s</div>`:""}
+          </div>
+          ${!drill.active?`<button class="btn btn-primary" type="button" id="bStD">Starta 60 sek</button>`:`<div class="q-visual" style="text-align:center;"><div class="small muted">Poäng: <strong>${drill.score}</strong></div><div style="font-size:2rem;font-weight:600;margin:10px 0;">${esc(drill.q.text)}</div><div class="row" style="justify-content:center;"><input type="number" id="dIn" style="max-width:160px;text-align:center;font-size:1.2rem;font-weight:600;" autofocus/><button class="btn btn-primary" type="button" id="dSub">Svara</button><button class="btn btn-sm btn-ghost" type="button" id="dStop">Avbryt</button></div></div>`}
+        </div>
+        <div class="card">
+          <div class="between" style="margin-bottom:12px;">
+            <h2>Formelblad</h2>
+            <div class="row">${cats.map(c=>`<button class="btn btn-sm ${drill.catFilter===c?"btn-primary":""}" type="button" data-fc="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+          </div>
+          <div class="formula-grid">${shown.map(f=>`<div class="formula-item"><div class="small muted">${esc(f.cat)}</div><strong>${esc(f.name)}</strong><code>${esc(f.f)}</code></div>`).join("")}</div>
+        </div>`;
+      v.querySelectorAll("[data-fc]").forEach(b=>b.addEventListener("click",()=>{drill.catFilter=b.dataset.fc;renderView();}));
+      const sb=$("#bStD");if(sb)sb.addEventListener("click",()=>{
+        drill.active=true;drill.left=60;drill.score=0;drill.q=makeDrillQ();clearInterval(drillInterval);
+        drillInterval=setInterval(()=>{drill.left-=1;const t=$("#dTime");if(t)t.textContent=drill.left+" s";if(drill.left<=0){clearInterval(drillInterval);drill.active=false;if(drill.score>(p.drillBest||0)){p.drillBest=drill.score;toast(`Nytt rekord: ${drill.score} rätt.`);}else toast(`Tiden är ute: ${drill.score} rätt.`);recordStudyActivity(p,drill.score*3,0);renderView();}},1000);
+        renderView();setTimeout(()=>{const i=$("#dIn");if(i)i.focus();},20);
+      });
+      if(drill.active){
+        const sub=()=>{const val=Number($("#dIn").value);if(val===drill.q.ans)drill.score+=1;else toast(`Fel — rätt svar: ${drill.q.ans}`);drill.q=makeDrillQ();renderView();setTimeout(()=>{const i=$("#dIn");if(i)i.focus();},10);};
+        $("#dSub").addEventListener("click",sub);$("#dIn").addEventListener("keydown",e=>{if(e.key==="Enter")sub();});
+        $("#dStop").addEventListener("click",()=>{clearInterval(drillInterval);drill.active=false;renderView();});
+      }
+    }
+
+    // ======== 7. STUDIEPLAN & TIMER ========
+    let pomo={secs:55*60,mode:55,running:false};
+    function renderPlan(v){
+      const p=prof();let dl="Ange provdatum nedan";
+      if(p.examDate){const d=Math.ceil((new Date(p.examDate+"T09:00:00")-new Date())/86400000);dl=d>0?`${d} dagar kvar`:(d===0?"Provdag idag":"Datumet har passerat");}
+      v.innerHTML=`
+        <div class="page-intro">
+          <h1>Studieplan & timer</h1>
+          <p>Håll koll på tiden fram till provdagen, arbeta i koncentrerade pass och bocka av veckans uppgifter.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h2>Mål & nedräkning</h2>
+            <div class="timer-big" style="color:var(--accent);font-size:1.9rem;margin-bottom:14px;">${esc(dl)}</div>
+            <div class="grid-2">
+              <div><label for="plD">Provdatum</label><input type="date" id="plD" value="${esc(p.examDate||"")}"/></div>
+              <div><label for="plG">Målpoäng (0–2)</label><input type="number" id="plG" min="0" max="2" step="0.05" value="${esc(p.targetScore)}"/></div>
+              <div><label for="plQ">Dagligt frågemål</label><input type="number" id="plQ" min="1" max="200" value="${esc(p.dailyGoal)}"/></div>
+              <div><label for="plH">Timmar per vecka</label><input type="number" id="plH" min="1" max="40" value="${esc(p.weeklyHours)}"/></div>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" style="margin-top:14px;" id="bSP">Spara inställningar</button>
+          </div>
+          <div class="card" style="text-align:center;">
+            <h2>Provpass- & fokustimer</h2>
+            <div class="timer-big" id="pomoClk" style="margin:18px 0;">${formatClock(pomo.secs)}</div>
+            <div class="row" style="justify-content:center;margin-bottom:12px;">
+              <button class="btn btn-sm ${pomo.mode===55?"btn-primary":""}" type="button" data-pm="55">55 min (provpass)</button>
+              <button class="btn btn-sm ${pomo.mode===25?"btn-primary":""}" type="button" data-pm="25">25 min</button>
+              <button class="btn btn-sm ${pomo.mode===10?"btn-primary":""}" type="button" data-pm="10">10 min paus</button>
+            </div>
+            <div class="row" style="justify-content:center;">
+              <button class="btn btn-primary" type="button" id="bPT">${pomo.running?"Pausa":"Starta"}</button>
+              <button class="btn" type="button" id="bPR">Nollställ</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Checklista</h2>
+          <div class="row" style="margin-bottom:12px;">
+            <input type="text" id="ntT" placeholder="Ny studieuppgift..." style="flex:1;min-width:180px;"/>
+            <input type="text" id="ntG" placeholder="Delprov" style="width:120px;"/>
+            <button class="btn btn-primary" type="button" id="bAT">Lägg till</button>
+          </div>
+          ${p.planTasks.map(t=>`<div class="check-row ${t.done?"done":""}"><input type="checkbox" data-ch="${esc(t.id)}" ${t.done?"checked":""}/><span style="flex:1;">${esc(t.title)}</span>${t.tag?`<span class="chip">${esc(t.tag)}</span>`:""}<button class="btn btn-sm btn-ghost" type="button" data-dt="${esc(t.id)}" aria-label="Ta bort uppgift">×</button></div>`).join("")}
+          <button class="btn btn-sm btn-ghost" type="button" id="bRT" style="margin-top:8px;">Avmarkera alla</button>
+        </div>`;
+      $("#bSP").addEventListener("click",()=>{p.examDate=$("#plD").value;p.targetScore=Math.min(2,Math.max(0,Number($("#plG").value)||1.5));p.dailyGoal=Math.min(200,Math.max(1,Number($("#plQ").value)||20));p.weeklyHours=Math.min(40,Math.max(1,Number($("#plH").value)||6));saveState();toast("Inställningar sparade.");renderView();});
+      v.querySelectorAll("[data-pm]").forEach(b=>b.addEventListener("click",()=>{clearInterval(pomoInterval);pomo.running=false;pomo.mode=Number(b.dataset.pm);pomo.secs=pomo.mode*60;renderView();}));
+      $("#bPT").addEventListener("click",()=>{pomo.running=!pomo.running;clearInterval(pomoInterval);if(pomo.running)pomoInterval=setInterval(()=>{pomo.secs-=1;const c=$("#pomoClk");if(c)c.textContent=formatClock(pomo.secs);if(pomo.secs<=0){clearInterval(pomoInterval);pomo.running=false;pomo.secs=0;toast("Timern är klar.");renderView();}},1000);renderView();});
+      $("#bPR").addEventListener("click",()=>{clearInterval(pomoInterval);pomo.running=false;pomo.secs=pomo.mode*60;renderView();});
+      $("#bAT").addEventListener("click",()=>{const ti=$("#ntT").value.trim();if(!ti)return;p.planTasks.push({id:uid(),title:ti,tag:$("#ntG").value.trim(),done:false});saveState();renderView();});
+      v.querySelectorAll("[data-ch]").forEach(c=>c.addEventListener("change",()=>{const t=p.planTasks.find(x=>x.id===c.dataset.ch);if(t){t.done=c.checked;t.done?recordStudyActivity(p,5,0):saveState();renderView();}}));
+      v.querySelectorAll("[data-dt]").forEach(b=>b.addEventListener("click",()=>{p.planTasks=p.planTasks.filter(x=>x.id!==b.dataset.dt);saveState();renderView();}));
+      $("#bRT").addEventListener("click",()=>{p.planTasks.forEach(x=>x.done=false);saveState();renderView();});
+    }
+
+    // ======== 8. PROFILER & SÄKERHETSKOPIA ========
+    function downloadFile(name,content,type){const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);}
+    function renderData(v){
+      const p=prof();
+      v.innerHTML=`
+        <div class="page-intro">
+          <h1>Profiler & säkerhetskopia</h1>
+          <p>Skapa olika studieprofiler på samma enhet eller spara ner en säkerhetskopia av din statistik och dina egna ord.</p>
+        </div>
+        <div class="card">
+          <h2>Lokala profiler (${state.profiles.length})</h2>
+          <p class="muted">Allt lagras lokalt på den här enheten. Skriv aldrig in lösenord eller känsliga personuppgifter.</p>
+          <div class="row" style="margin:12px 0 16px;">
+            <input type="text" id="npN" placeholder="Namn på ny profil" style="max-width:260px;"/>
+            <button class="btn btn-primary" type="button" id="bAP">Skapa profil</button>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Namn</th><th>Nivå</th><th>Egna ord</th><th>Prov</th><th></th></tr></thead>
+              <tbody>
+                ${state.profiles.map(x=>`<tr><td><strong>${esc(x.name)}</strong> ${x.id===p.id?`<span class="chip chip-ok">Aktiv</span>`:""}</td><td>${x.xp||0} XP (nivå ${getLevel(x.xp||0)})</td><td>${(x.customWords||[]).length}</td><td>${(x.scoreLog||[]).length}</td><td class="row">${x.id!==p.id?`<button class="btn btn-sm" type="button" data-sw="${esc(x.id)}">Växla</button>`:""}<button class="btn btn-sm" type="button" data-rn="${esc(x.id)}">Byt namn</button>${state.profiles.length>1?`<button class="btn btn-sm btn-ghost" type="button" data-dp="${esc(x.id)}">Radera</button>`:""}</td></tr>`).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Säkerhetskopia</h2>
+          <p class="muted">Ladda ner en kopia av dina framsteg med jämna mellanrum om du byter webbläsare eller rensar webbplatsdata.</p>
+          <div class="row" style="margin-top:12px;">
+            <button class="btn btn-primary" type="button" id="bExJ">Exportera backup (.json)</button>
+            <label class="btn" style="margin:0;color:var(--text);">Importera backup (.json)<input type="file" id="iJ" accept=".json,application/json" class="hidden"/></label>
+            <button class="btn btn-bad" type="button" id="bWp">Återställ all data</button>
+          </div>
+        </div>`;
+      $("#bAP").addEventListener("click",()=>{const nm=$("#npN").value.trim();if(!nm){toast("Skriv ett profilnamn.");return;}const np=makeEmptyProfile(nm.slice(0,32));state.profiles.push(np);state.activeProfileId=np.id;saveState();updateHeader();renderView();toast(`Skapade profilen "${np.name}".`);});
+      v.querySelectorAll("[data-sw]").forEach(b=>b.addEventListener("click",()=>{state.activeProfileId=b.dataset.sw;saveState();updateHeader();renderView();}));
+      v.querySelectorAll("[data-rn]").forEach(b=>b.addEventListener("click",()=>{const t=state.profiles.find(x=>x.id===b.dataset.rn);if(!t)return;const nn=prompt("Nytt namn:",t.name);if(nn&&nn.trim()){t.name=nn.trim().slice(0,32);saveState();updateHeader();renderView();}}));
+      v.querySelectorAll("[data-dp]").forEach(b=>b.addEventListener("click",()=>{const t=state.profiles.find(x=>x.id===b.dataset.dp);if(!t||!confirm(`Radera profilen "${t.name}"?`))return;state.profiles=state.profiles.filter(x=>x.id!==t.id);if(state.activeProfileId===t.id)state.activeProfileId=state.profiles[0].id;saveState();updateHeader();renderView();}));
+      $("#bExJ").addEventListener("click",()=>{downloadFile(`hp-labbet-backup-${todayStr()}.json`,JSON.stringify(state,null,2),"application/json");toast("Säkerhetskopia nedladdad.");});
+      $("#iJ").addEventListener("change",e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(!d||!Array.isArray(d.profiles)||!d.profiles.length)throw 0;if(!confirm("Ersätta nuvarande profiler med backupen?"))return;state=d;if(!state.profiles.some(x=>x.id===state.activeProfileId))state.activeProfileId=state.profiles[0].id;saveState();updateHeader();renderView();toast("Backup återställd.");}catch(err){toast("Ogiltig backup-fil.");}};r.readAsText(f);});
+      $("#bWp").addEventListener("click",()=>{if(!confirm("Rensa all lokal data och börja om från början?"))return;localStorage.removeItem(STORAGE_KEY);state=loadState();updateHeader();renderView();toast("All data återställd.");});
+    }
+
+    // ======== GLOBALA LYSSNARE ========
+    $("#brandLink").addEventListener("click",e=>{e.preventDefault();stopAllTimers();currentTab="dash";renderNav();renderView();window.scrollTo({top:0});});
+    $("#profileSelect").addEventListener("change",e=>{state.activeProfileId=e.target.value;saveState();updateHeader();renderView();});
+    $("#themeToggle").addEventListener("click",()=>{state.theme=state.theme==="dark"?"light":"dark";saveState();updateHeader();});
+    document.addEventListener("keydown",e=>{
+      if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
+      if(currentTab==="practice"&&sess&&!sess.finished){
+        const k=e.key.toLowerCase(),mp={"1":0,"2":1,"3":2,"4":3,"5":4,a:0,b:1,c:2,d:3,e:4};
+        if(!sess.answered&&k in mp&&mp[k]<sess.qs[sess.idx].opts.length)answerQ(mp[k]);
+        else if(sess.answered&&(e.key==="Enter"||e.key===" ")){e.preventDefault();nextQ();}
+        else if(k==="k"){sess.scratchOpen=!sess.scratchOpen;renderView();}
+      }else if(currentTab==="ord"&&ordState.sub==="cards"&&ordState.currentWord&&e.key===" "){e.preventDefault();ordState.revealed=!ordState.revealed;renderView();}
+    });
+
+    updateHeader();renderNav();renderView();
+  })();
+  </script>
+</body>
+</html>
